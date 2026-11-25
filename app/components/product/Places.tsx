@@ -1,0 +1,75 @@
+/* For the people and places you love.
+   Markup ported from the static site (index.html); the original vanilla JS runs from ./behaviours via useDomBehaviour. */
+import {useRef} from 'react';
+import {SiteImage} from '~/components/SiteImage';
+import {useDomBehaviour} from '~/lib/useDomBehaviour';
+import initPlaces from './behaviours/places';
+
+export function Places() {
+  const ref = useRef<HTMLDivElement>(null);
+  useDomBehaviour(ref, initPlaces, 'Places');
+  return (
+    <div ref={ref} className="pp-pl-trk" id="pp-pl-trk">
+      <section className="pp-pl" id="p-places" aria-labelledby="pp-pl-h">
+        <div className="pp-pl-head">
+          <h2 id="pp-pl-h">
+            For the people and
+            <br />
+            places you love.
+          </h2>
+          {" "}
+          <div className="pp-pl-nav" aria-hidden="true">
+            <button type="button" className="pp-pl-btn" data-d="-1" tabIndex={-1}>
+              <svg viewBox="0 0 24 24">
+                <path d="M15 5l-7 7 7 7" />
+              </svg>
+            </button>
+            {" "}
+            <button type="button" className="pp-pl-btn" data-d="1" tabIndex={-1}>
+              <svg viewBox="0 0 24 24">
+                <path d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        {" "}
+        <div className="pp-pl-row" id="pp-pl-row">
+          <figure className="pl-card pl-film">
+            <video className="pl-vid" muted loop playsInline preload="none" poster="/videos/pp-topdown.jpg" data-src="/videos/pp-topdown.mp4" aria-label="The Alaro Indoor Cam on a wooden shelf, filmed from above as the camera glides past" />
+          </figure>
+          {" "}
+          <div className="pl-card pl-col">
+            <figure className="pl-pic">
+              <SiteImage src="/images/pp-pl-access.webp" alt="An Alaro Indoor Cam mounted on a wall beside a window, in warm evening light" loading="lazy" />
+            </figure>
+            {" "}
+            <div className="pl-copy">
+              <h3>
+                Home, in your pocket.
+              </h3>
+              {" "}
+              <p>
+                Open the alaro app to see your home or shop live, talk through the camera, and scroll back through the day to find the moments that matter.
+              </p>
+            </div>
+          </div>
+          {" "}
+          <figure className="pl-card pl-dn" id="pl-dn" aria-label="The same Alaro Indoor Cam outdoors, by day and by night">
+            <SiteImage className="pl-day" src="/images/pp-dn-day.webp" alt="An Alaro Indoor Cam on an outside wall under a blue daytime sky" loading="lazy" />
+            {" "}
+            <SiteImage className="pl-night" src="/images/pp-dn-night.webp" alt="The same Alaro Indoor Cam on the same wall at night" loading="lazy" />
+            {" "}
+            <span className="pl-tag" aria-hidden="true">
+              <i className="t-day">
+                Day
+              </i>
+              <i className="t-night">
+                Night
+              </i>
+            </span>
+          </figure>
+        </div>
+      </section>
+    </div>
+  );
+}

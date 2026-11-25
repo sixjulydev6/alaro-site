@@ -1,11 +1,20 @@
-import {useLoaderData, data, type HeadersFunction} from 'react-router';
+import {useEffect, useRef, useState} from 'react';
+import {data, Link, redirect, useLoaderData, type HeadersFunction} from 'react-router';
 import type {Route} from './+types/cart';
 import type {CartQueryDataReturn} from '@shopify/hydrogen';
-import {CartForm} from '@shopify/hydrogen';
-import {CartMain} from '~/components/CartMain';
+import {CartForm, useOptimisticCart, type OptimisticCartLine} from '@shopify/hydrogen';
+import type {AlaroProductFragment, AlaroVariantFragment, CartApiQueryFragment} from 'storefrontapi.generated';
+import {ALARO_PRODUCT_QUERY} from '~/graphql/alaro';
+import {isMockShop, PRODUCT_PATH} from '~/config/site';
+import {goToCheckout} from '~/lib/checkout';
+import {formatMoney, money} from '~/lib/money';
+import {bundleLabel, bundleOption, colourKey, colourOption, swatchColour} from '~/lib/product-content';
+import cartPageStyles from '~/styles/cart-page.css?url';
+
+export const links: Route.LinksFunction = () => [{rel: 'stylesheet', href: cartPageStyles}];
 
 export const meta: Route.MetaFunction = () => {
-  return [{title: `Hydrogen | Cart`}];
+  return [{title: `Cart · alaro`}, {name: 'robots', content: 'noindex'}];
 };
 
 export const headers: HeadersFunction = ({actionHeaders}) => actionHeaders;
@@ -96,18 +105,728 @@ export async function action({request, context}: Route.ActionArgs) {
   );
 }
 
+type CartLine = OptimisticCartLine<CartApiQueryFragment>;
+
+/**
+ * The full cart page (the static site's cart.html). The first line is shown large, with its colour and pack
+ * editable in place (cartLinesUpdate with a new merchandiseId); any other lines are listed under it.
+ * The camera product is loaded for the first line's options, so adjacentVariants holds exactly the variants
+ * one tap away: the other colours in the same pack, and the other packs in the same colour.
+ */
 export async function loader({context}: Route.LoaderArgs) {
-  const {cart} = context;
-  return await cart.get();
+  const {cart, storefront, env} = context;
+  // mock.shop carts hold borrowed clothing items: keep the drawer there
+  if (isMockShop(env)) return redirect('/?cart=open');
+  const current = (await cart.get()) as CartApiQueryFragment | null;
+  const first = current?.lines?.nodes?.[0];
+  let product: AlaroProductFragment | null = null;
+  if (first) {
+    const r = await storefront
+      .query(ALARO_PRODUCT_QUERY, {
+        variables: {handle: first.merchandise.product.handle, selectedOptions: first.merchandise.selectedOptions},
+        cache: storefront.CacheShort(),
+      })
+      .catch(() => null);
+    product = r?.product ?? null;
+  }
+  return {cart: current, product};
 }
 
-export default function Cart() {
-  const cart = useLoaderData<typeof loader>();
+const ARROW = (
+  <svg className="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+const TRUCK = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3v3H14" />
+    <circle cx="7" cy="17.5" r="1.8" />
+    <circle cx="17" cy="17.5" r="1.8" />
+  </svg>
+);
+const GST = 0.18;
+const PACK_INFO: Record<string, {note: string; tag?: string; best?: boolean}> = {
+  '1': {note: 'Single purchase'},
+  '2': {note: 'Bundle offer', tag: 'Bundle offer'},
+  '4': {note: 'Best-value bundle', tag: 'Best value', best: true},
+};
+
+const amount = (m?: {amount?: string | null} | null) => Number(m?.amount ?? 0);
+const optionValue = (opts: Array<{name: string; value: string}>, names: RegExp) => opts.find((o) => names.test(o.name))?.value;
+const COLOUR_RE = /^colou?r$/i;
+const BUNDLE_RE = /^(bundle|pack|pack size)$/i;
+
+export default function CartPage() {
+  const {cart: original, product} = useLoaderData<typeof loader>();
+  const cart = useOptimisticCart(original);
+  const lines = (cart?.lines?.nodes ?? []) as CartLine[];
+  const count = cart?.totalQuantity ?? 0;
+  const [sheetOpen, setSheetOpen] = useState(false);
+
+  if (!lines.length) {
+    return (
+      <main className="cart-page" id="main">
+        <section aria-labelledby="cart-h">
+          <div className="wrap">
+            <div className="empty">
+              <h2 id="cart-h">Your cart is empty.</h2>
+              <p>The Alaro Indoor Cam is waiting where you left it.</p>
+              <Link className="btn" to={PRODUCT_PATH} prefetch="intent">
+                Continue shopping {ARROW}
+              </Link>
+            </div>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  const [line, ...others] = lines;
+  const currency = cart?.cost?.totalAmount?.currencyCode ?? line.cost?.totalAmount?.currencyCode ?? 'INR';
+  const fmt = (n: number) => formatMoney(money(n, currency));
+  const unitOf = (l: CartLine) => amount(l.cost?.amountPerQuantity);
+  const compareOf = (l: CartLine) => Math.max(unitOf(l), amount(l.cost?.compareAtAmountPerQuantity));
+
+  // order summary: prices include 18% GST; the rows show it split out, as in the design
+  const mrp = lines.reduce((s, l) => s + compareOf(l) * l.quantity, 0);
+  const total = amount(cart?.cost?.totalAmount) || lines.reduce((s, l) => s + unitOf(l) * l.quantity, 0);
+  const subtotal = Math.round(total / (1 + GST));
+  const saved = Math.max(0, mrp - total);
+
+  const colourName = optionValue(line.merchandise.selectedOptions, COLOUR_RE);
+  const bundle = optionValue(line.merchandise.selectedOptions, BUNDLE_RE);
 
   return (
-    <div className="cart">
-      <h1>Cart</h1>
-      <CartMain layout="page" cart={cart} />
+    <main className="cart-page" id="main">
+      <section aria-labelledby="cart-h">
+        <div className="wrap">
+          <div className="pdp">
+            <Gallery colour={colourName} title={line.merchandise.product.title} />
+
+            <div className="pd">
+              <p className="pd-kicker">
+                <span>Your cart</span>
+                <span className="dot" aria-hidden="true" />
+                <span className="num">
+                  {count} item{count === 1 ? '' : 's'}
+                </span>
+              </p>
+              <h1 id="cart-h">{line.merchandise.product.title}</h1>
+              <p className="lede">See more. Miss less.</p>
+              <p className="pd-price">
+                <b className="num">{fmt(unitOf(line))}</b>
+                {compareOf(line) > unitOf(line) && <s className="num">{fmt(compareOf(line))}</s>}
+                <small>Inclusive of 18% GST</small>
+              </p>
+
+              <div className={`pd-sec pd-row${line.isOptimistic ? ' is-busy' : ''}`}>
+                <div className="pd-col">
+                  <p className="pd-label">
+                    Colour {colourName && <span>{colourName}</span>}
+                  </p>
+                  <Swatches line={line} product={product} />
+                </div>
+                <div className="pd-col">
+                  <p className="pd-label">Quantity</p>
+                  <div className="pd-qty">
+                    <Qty line={line} />
+                    <CartForm route="/cart" action={CartForm.ACTIONS.LinesRemove} inputs={{lineIds: [line.id]}}>
+                      <button className="link remove" type="submit" disabled={line.isOptimistic}>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M4 7h16M9 7V5h6v2M6.5 7l1 12.5h9l1-12.5" />
+                        </svg>
+                        Remove
+                      </button>
+                    </CartForm>
+                  </div>
+                </div>
+              </div>
+
+              {bundle && <Packs line={line} product={product} current={bundle} fmt={fmt} />}
+
+              {others.length > 0 && (
+                <div className="pd-sec pd-more">
+                  <p className="pd-label">Also in your cart</p>
+                  <ul>
+                    {others.map((l) => (
+                      <li key={l.id} className={l.isOptimistic ? 'is-busy' : undefined}>
+                        <span>
+                          {l.merchandise.product.title}
+                          <small>
+                            {l.merchandise.selectedOptions
+                              .filter((o) => o.value !== 'Default Title')
+                              .map((o) => (BUNDLE_RE.test(o.name) ? bundleLabel(o.value) : o.value))
+                              .join(' · ')}
+                          </small>
+                        </span>
+                        <span className="pd-qty">
+                          <Qty line={l} />
+                          <b className="num">{fmt(unitOf(l) * l.quantity)}</b>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              <div className="pd-ai">
+                <span className="ic" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M17.79 7.30L17.34 7.07 16.97 6.94 16.44 6.84 15.78 6.82 15.57 6.74 15.42 6.64 15.28 6.47 15.19 6.27 15.17 6.12 15.15 5.49 15.04 4.96 14.90 4.59 14.69 4.18 14.40 3.80 14.01 3.42 13.56 3.11 13.07 2.89 12.55 2.75 12.00 2.70 11.46 2.75 10.93 2.88 10.44 3.11 9.99 3.42 9.60 3.80 9.30 4.21 11.29 8.48 12.00 7.77 13.52 9.29ZM6.21 12.70L6.66 12.93 7.03 13.06 7.56 13.16 8.22 13.18 8.40 13.24 8.58 13.36 8.72 13.53 8.81 13.73 8.83 13.88 8.85 14.51 8.96 15.04 9.10 15.41 9.31 15.82 9.60 16.20 9.99 16.58 10.43 16.88 10.93 17.11 11.45 17.25 12.00 17.30 12.54 17.25 13.07 17.12 13.56 16.89 14.01 16.58 14.40 16.20 14.70 15.79 12.71 11.52 12.00 12.23 10.48 10.71Z" />
+                    <path
+                      d="M8.83 6.15L8.77 6.37 8.68 6.53 8.56 6.66 8.40 6.76 8.19 6.82 7.57 6.84 7.10 6.92 6.59 7.10 6.11 7.36 5.74 7.65 5.42 7.99 5.15 8.37 4.94 8.79 4.84 9.08 4.76 9.38 4.70 9.92 4.73 10.46 4.86 10.99 5.07 11.49 5.38 11.96 5.75 12.36 6.21 12.70 10.48 10.71 9.77 10.00 11.29 8.48 9.30 4.21 9.07 4.66 8.92 5.11 8.84 5.57ZM14.70 15.79L14.93 15.34 15.06 14.97 15.16 14.44 15.18 13.78 15.26 13.57 15.36 13.42 15.53 13.28 15.73 13.19 15.88 13.17 16.51 13.15 17.04 13.04 17.41 12.90 17.82 12.69 18.20 12.40 18.58 12.01 18.88 11.57 19.11 11.07 19.25 10.55 19.30 10.00 19.25 9.46 19.12 8.93 18.89 8.44 18.58 7.99 18.20 7.60 17.79 7.30 13.52 9.29 14.23 10.00 12.71 11.52Z"
+                      fillOpacity=".72"
+                    />
+                  </svg>
+                </span>
+                <div className="ai-txt">
+                  <div className="ai-head">
+                    <b>1 month of Alaro AI Pro included</b>
+                    <span className="ai-price">
+                      <s>₹299/month</s>
+                      <span className="free">Free</span>
+                    </span>
+                  </div>
+                  <p>Starts when you set up your camera in the alaro app. Nothing extra to pay today.</p>
+                </div>
+              </div>
+              <p className="ai-note">After the 1-month trial, some features require a paid subscription plan.</p>
+              <ul className="pd-perks" aria-label="Included with your order">
+                <li>{TRUCK}Free shipping</li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M12 3 5 5.5v5.8c0 4.3 2.9 7.6 7 9.2 4.1-1.6 7-4.9 7-9.2V5.5z" />
+                    <path d="M9 12l2 2 4-4" />
+                  </svg>
+                  1-year warranty
+                </li>
+              </ul>
+
+              <div className="pd-sec pd-sum" aria-label="Order summary">
+                <p className="pd-label">Order summary</p>
+                <dl className="rows">
+                  {lines.map((l) => (
+                    <div className="row" key={`m-${l.id}`}>
+                      <dt>
+                        MRP ({l.quantity} × {fmt(compareOf(l))})
+                      </dt>
+                      <dd>{compareOf(l) > unitOf(l) ? <s>{fmt(compareOf(l) * l.quantity)}</s> : fmt(compareOf(l) * l.quantity)}</dd>
+                    </div>
+                  ))}
+                  {lines.map((l) => (
+                    <div className="row" key={`p-${l.id}`}>
+                      <dt>
+                        Price ({l.quantity} × {fmt(Math.round(unitOf(l) / (1 + GST)))})
+                      </dt>
+                      <dd>{fmt(Math.round((unitOf(l) * l.quantity) / (1 + GST)))}</dd>
+                    </div>
+                  ))}
+                  <div className="row">
+                    <dt>Subtotal</dt>
+                    <dd>{fmt(subtotal)}</dd>
+                  </div>
+                  <div className="row">
+                    <dt>GST (18%)</dt>
+                    <dd>{fmt(total - subtotal)}</dd>
+                  </div>
+                  <div className="row">
+                    <dt>Alaro AI Pro, 1 month</dt>
+                    <dd className="free">Included</dd>
+                  </div>
+                  <div className="row total">
+                    <dt>
+                      Total payable<small>Including GST</small>
+                    </dt>
+                    <dd className="num">{fmt(total)}</dd>
+                  </div>
+                  {saved > 0 && (
+                    <div className="row saving">
+                      <dt>Your total savings</dt>
+                      <dd>{fmt(saved)}</dd>
+                    </div>
+                  )}
+                </dl>
+                <div className="pd-eta">
+                  {TRUCK}
+                  <div>
+                    <b>Delivery in 3–7 business days</b>
+                    <p>Estimated arrival dates are indicative and not guaranteed.</p>
+                  </div>
+                </div>
+                <div className="actions">
+                  <button className="btn lg block" type="button" disabled={!cart?.checkoutUrl} aria-haspopup="dialog" onClick={() => setSheetOpen(true)}>
+                    Proceed to checkout {ARROW}
+                  </button>
+                </div>
+              </div>
+
+              <Accordion />
+            </div>
+          </div>
+        </div>
+      </section>
+      <CheckoutSheet
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+        cart={cart}
+        lines={lines}
+        product={product}
+        count={count}
+        fmt={fmt}
+        unitOf={unitOf}
+        compareOf={compareOf}
+        totals={{mrp, total, subtotal, saved}}
+      />
+    </main>
+  );
+}
+
+/** One large photo over two smaller ones, in the line's colour (design photos from the static site). */
+function Gallery({colour, title}: {colour?: string; title: string}) {
+  const key = colourKey(colour);
+  const shots = [
+    {file: 'col-highangle', alt: `The ${title} from a high angle, under a soft band of light`},
+    {file: 'col-front', alt: `The ${title} from the front`},
+    {file: 'col-side', alt: `The ${title} from the side`},
+  ];
+  const [main, setMain] = useState(0);
+  const thumbs = shots.map((_, i) => i).filter((i) => i !== main);
+  return (
+    <div className="gal" aria-label={`${title} photos`}>
+      <figure className="gal-main">
+        <img src={`/images/${shots[main].file}-${key}.jpg`} alt={shots[main].alt} />
+      </figure>
+      <div className="gal-thumbs">
+        {thumbs.map((i) => (
+          <button type="button" key={shots[i].file} onClick={() => setMain(i)} aria-label={`Show ${shots[i].file.replace('col-', '')} view`}>
+            <img src={`/images/${shots[i].file}-${key}.jpg`} alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Qty({line}: {line: CartLine}) {
+  const {id, quantity, isOptimistic} = line;
+  return (
+    <div className="qty" role="group" aria-label="Quantity">
+      <CartForm route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id, quantity: Math.max(0, quantity - 1)}]}}>
+        <button type="submit" aria-label="Remove one" disabled={isOptimistic || quantity <= 1}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M6 12h12" />
+          </svg>
+        </button>
+      </CartForm>
+      <output aria-live="polite">{quantity}</output>
+      <CartForm route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id, quantity: quantity + 1}]}}>
+        <button type="submit" aria-label="Add one" disabled={isOptimistic}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+            <path d="M12 6v12M6 12h12" />
+          </svg>
+        </button>
+      </CartForm>
+    </div>
+  );
+}
+
+/** The variant that matches the line on every option except `name`, where it has `value`. */
+function variantWith(product: AlaroProductFragment | null, line: CartLine, name: string, value: string): AlaroVariantFragment | undefined {
+  if (!product) return undefined;
+  const want = line.merchandise.selectedOptions.map((o) => (o.name === name ? {name, value} : o));
+  const all = [product.selectedOrFirstAvailableVariant, ...(product.adjacentVariants ?? [])].filter(Boolean) as AlaroVariantFragment[];
+  return all.find((v) => want.every((w) => v.selectedOptions.some((o) => o.name === w.name && o.value === w.value)));
+}
+
+/** Swap the line to another variant, keeping its quantity. */
+function SwapForm({line, variant, children}: {line: CartLine; variant?: AlaroVariantFragment; children: (disabled: boolean) => React.ReactNode}) {
+  const usable = !!variant && variant.availableForSale && variant.id !== line.merchandise.id;
+  if (!usable) return <>{children(!variant?.availableForSale)}</>;
+  return (
+    <CartForm route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id: line.id, merchandiseId: variant.id, quantity: line.quantity}]}}>
+      {children(false)}
+    </CartForm>
+  );
+}
+
+function Swatches({line, product}: {line: CartLine; product: AlaroProductFragment | null}) {
+  const opt = product && colourOption(product.options);
+  const current = optionValue(line.merchandise.selectedOptions, COLOUR_RE);
+  if (!opt) return null;
+  return (
+    <div className="sw">
+      <div role="radiogroup" aria-label="Colour">
+        {opt.optionValues.map((v) => {
+          const variant = variantWith(product, line, opt.name, v.name);
+          const on = v.name === current;
+          return (
+            <SwapForm key={v.name} line={line} variant={variant}>
+              {(disabled) => (
+                <button
+                  type={on || disabled ? 'button' : 'submit'}
+                  role="radio"
+                  aria-checked={on}
+                  aria-disabled={!on && disabled}
+                  aria-label={`${v.name}${!on && disabled ? ', sold out' : ''}`}
+                  title={`${v.name}${!on && disabled ? ' (sold out)' : ''}`}
+                  style={{'--sw': swatchColour(v)} as React.CSSProperties}
+                />
+              )}
+            </SwapForm>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function Packs({line, product, current, fmt}: {line: CartLine; product: AlaroProductFragment | null; current: string; fmt: (n: number) => string}) {
+  const opt = product && bundleOption(product.options);
+  if (!opt) return null;
+  return (
+    <div className={`pd-sec pd-packs${line.isOptimistic ? ' is-busy' : ''}`}>
+      <p className="pd-label">Choose your pack</p>
+      <div className="packs" role="radiogroup" aria-label="Pack size">
+        {opt.optionValues.map((v) => {
+          const variant = variantWith(product, line, opt.name, v.name);
+          const info = PACK_INFO[v.name] ?? {note: bundleLabel(v.name)};
+          const n = Number(v.name) || 1;
+          const price = amount(variant?.price);
+          const compare = Math.max(price, amount(variant?.compareAtPrice));
+          const on = v.name === current;
+          return (
+            <SwapForm key={v.name} line={line} variant={variant}>
+              {(disabled) => (
+                <button
+                  type={on || disabled ? 'button' : 'submit'}
+                  className={`pk${info.best ? ' pk-best' : ''}`}
+                  role="radio"
+                  aria-checked={on}
+                  aria-disabled={!on && disabled}
+                >
+                  {info.tag && <span className="pk-tag">{info.tag}</span>}
+                  <span className="pk-n">
+                    {n} Camera{n === 1 ? '' : 's'}
+                  </span>
+                  <span className="pk-note">{info.note}</span>
+                  {variant && (
+                    <span className="pk-price">
+                      <b className="num">{fmt(price)}</b>
+                      {compare > price && <s className="num">{fmt(compare)}</s>}
+                    </span>
+                  )}
+                  {compare > price && <span className="pk-save">You save {fmt(compare - price)}</span>}
+                  {n > 1 && <span className="pk-note pk-soon">Bundle discount coming soon</span>}
+                  {!on && disabled && <span className="pk-note pk-soon">Sold out</span>}
+                </button>
+              )}
+            </SwapForm>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+const ACC = [
+  {
+    id: 'specs',
+    title: 'Key specifications',
+    rows: [
+      ['Video', '4MP, 2K'],
+      ['Field of view', 'Around 110°'],
+      ['Pan', '355°'],
+      ['Tilt', '75°'],
+      ['Night vision', 'Colour night vision'],
+      ['Two-way talk', 'Built-in microphone and speaker'],
+      ['Wi-Fi', 'Single-band'],
+    ],
+  },
+  {id: 'box', title: 'In the box', items: ['Alaro Indoor Cam', 'Power adapter', 'Mount', 'Quick-start card']},
+  {id: 'war', title: 'Warranty information', items: ['1-year product warranty']},
+  {
+    id: 'ship',
+    title: 'Shipping details',
+    items: ['Free shipping on every order.', 'Pre-orders ship as soon as they are ready.', 'Customers receive an email notification before dispatch.'],
+  },
+] as const;
+
+/** Product information, collapsed by default. */
+function Accordion() {
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <div className="pd-acc">
+      {ACC.map((a) => {
+        const on = open === a.id;
+        return (
+          <div className={`acc-item${on ? ' open' : ''}`} key={a.id}>
+            <h3>
+              <button type="button" aria-expanded={on} aria-controls={`acc-${a.id}`} id={`acc-${a.id}-b`} onClick={() => setOpen(on ? null : a.id)}>
+                {a.title}
+                <i aria-hidden="true" />
+              </button>
+            </h3>
+            <div className="acc-panel" id={`acc-${a.id}`} role="region" aria-labelledby={`acc-${a.id}-b`}>
+              <div>
+                {'rows' in a ? (
+                  <dl>
+                    {a.rows.map(([k, v]) => (
+                      <div key={k}>
+                        <dt>{k}</dt>
+                        <dd>{v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                ) : (
+                  <ul>
+                    {a.items.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+const X = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+    <path d="M6 6l12 12M18 6 6 18" />
+  </svg>
+);
+
+/**
+ * "Proceed to checkout" opens this sheet (the checkout drawer design from the static site's cart.html, .cd-* in
+ * cart-drawer.css): the camera, quantity and pack, the AI Pro note, the price breakdown and the total.
+ * "Continue to payment" goes on to checkout (goToCheckout, the GoKwik swap point).
+ */
+function CheckoutSheet({
+  open,
+  onClose,
+  cart,
+  lines,
+  product,
+  count,
+  fmt,
+  unitOf,
+  compareOf,
+  totals,
+}: {
+  open: boolean;
+  onClose: () => void;
+  cart: ReturnType<typeof useOptimisticCart<CartApiQueryFragment | null>>;
+  lines: CartLine[];
+  product: AlaroProductFragment | null;
+  count: number;
+  fmt: (n: number) => string;
+  unitOf: (l: CartLine) => number;
+  compareOf: (l: CartLine) => number;
+  totals: {mrp: number; total: number; subtotal: number; saved: number};
+}) {
+  const panel = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    document.documentElement.classList.add('cd-lock');
+    const last = document.activeElement as HTMLElement | null;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    const t = window.setTimeout(() => panel.current?.querySelector<HTMLElement>('.cd-x')?.focus(), 60);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.clearTimeout(t);
+      document.documentElement.classList.remove('cd-lock');
+      last?.focus?.();
+    };
+  }, [open, onClose]);
+
+  // the last line was removed while the sheet was open: nothing left to check out
+  useEffect(() => {
+    if (open && !lines.length) onClose();
+  }, [open, lines.length, onClose]);
+
+  const [first] = lines;
+  const bundle = first && optionValue(first.merchandise.selectedOptions, BUNDLE_RE);
+  const busy = lines.some((l) => l.isOptimistic);
+
+  return (
+    <div
+      className={`cd-veil co-veil${open ? ' on' : ''}`}
+      aria-hidden={!open}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <aside className="cd" ref={panel} role="dialog" aria-modal="true" aria-labelledby="co-h" inert={!open}>
+        <header className="cd-top">
+          <div>
+            <h2 id="co-h">Your cart</h2>
+            <small>
+              {count} item{count === 1 ? '' : 's'}
+            </small>
+          </div>
+          <button className="cd-x" type="button" onClick={onClose} aria-label="Close">
+            {X}
+          </button>
+        </header>
+
+        <div className="cd-body" data-lenis-prevent>
+          <ul className="cd-lines">
+            {lines.map((l) => {
+              const colour = optionValue(l.merchandise.selectedOptions, COLOUR_RE);
+              const pack = optionValue(l.merchandise.selectedOptions, BUNDLE_RE);
+              return (
+                <li className={`cd-item${l.isOptimistic ? ' is-busy' : ''}`} key={l.id}>
+                  <div className="cd-th">
+                    <img src={`/images/col-highangle-${colourKey(colour)}.jpg`} alt="" />
+                  </div>
+                  <div className="cd-info">
+                    <b>{l.merchandise.product.title}</b>
+                    <small>
+                      {colour && <i className="cd-sw" style={{background: swatchColour({name: colour})}} />}
+                      {[colour, l !== first && pack ? bundleLabel(pack) : null].filter(Boolean).join(' · ')}
+                    </small>
+                    <div className="cd-qty" role="group" aria-label="Quantity">
+                      <CartForm route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id: l.id, quantity: Math.max(1, l.quantity - 1)}]}}>
+                        <button type="submit" aria-label="Remove one" disabled={l.isOptimistic || l.quantity <= 1}>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                            <path d="M6 12h12" />
+                          </svg>
+                        </button>
+                      </CartForm>
+                      <output aria-live="polite">{l.quantity}</output>
+                      <CartForm route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id: l.id, quantity: l.quantity + 1}]}}>
+                        <button type="submit" aria-label="Add one" disabled={l.isOptimistic}>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                            <path d="M12 6v12M6 12h12" />
+                          </svg>
+                        </button>
+                      </CartForm>
+                    </div>
+                  </div>
+                  <div className="cd-pr">
+                    <b className="num">{fmt(unitOf(l) * l.quantity)}</b>
+                    {compareOf(l) > unitOf(l) && <s className="num">{fmt(compareOf(l) * l.quantity)}</s>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {first && bundle && <SheetPacks line={first} product={product} current={bundle} fmt={fmt} />}
+
+          <div className="cd-ai">
+            <span className="cd-ai-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="#ffffff">
+                <path d="M17.79 7.30L17.34 7.07 16.97 6.94 16.44 6.84 15.78 6.82 15.57 6.74 15.42 6.64 15.28 6.47 15.19 6.27 15.17 6.12 15.15 5.49 15.04 4.96 14.90 4.59 14.69 4.18 14.40 3.80 14.01 3.42 13.56 3.11 13.07 2.89 12.55 2.75 12.00 2.70 11.46 2.75 10.93 2.88 10.44 3.11 9.99 3.42 9.60 3.80 9.30 4.21 11.29 8.48 12.00 7.77 13.52 9.29ZM6.21 12.70L6.66 12.93 7.03 13.06 7.56 13.16 8.22 13.18 8.40 13.24 8.58 13.36 8.72 13.53 8.81 13.73 8.83 13.88 8.85 14.51 8.96 15.04 9.10 15.41 9.31 15.82 9.60 16.20 9.99 16.58 10.43 16.88 10.93 17.11 11.45 17.25 12.00 17.30 12.54 17.25 13.07 17.12 13.56 16.89 14.01 16.58 14.40 16.20 14.70 15.79 12.71 11.52 12.00 12.23 10.48 10.71Z" />
+                <path
+                  d="M8.83 6.15L8.77 6.37 8.68 6.53 8.56 6.66 8.40 6.76 8.19 6.82 7.57 6.84 7.10 6.92 6.59 7.10 6.11 7.36 5.74 7.65 5.42 7.99 5.15 8.37 4.94 8.79 4.84 9.08 4.76 9.38 4.70 9.92 4.73 10.46 4.86 10.99 5.07 11.49 5.38 11.96 5.75 12.36 6.21 12.70 10.48 10.71 9.77 10.00 11.29 8.48 9.30 4.21 9.07 4.66 8.92 5.11 8.84 5.57ZM14.70 15.79L14.93 15.34 15.06 14.97 15.16 14.44 15.18 13.78 15.26 13.57 15.36 13.42 15.53 13.28 15.73 13.19 15.88 13.17 16.51 13.15 17.04 13.04 17.41 12.90 17.82 12.69 18.20 12.40 18.58 12.01 18.88 11.57 19.11 11.07 19.25 10.55 19.30 10.00 19.25 9.46 19.12 8.93 18.89 8.44 18.58 7.99 18.20 7.60 17.79 7.30 13.52 9.29 14.23 10.00 12.71 11.52Z"
+                  fillOpacity=".72"
+                />
+              </svg>
+            </span>
+            <div>
+              <b>1 month of Alaro AI Pro included</b>
+              <small>Starts when you set up your camera in the alaro app.</small>
+            </div>
+            <span className="cd-free">Free</span>
+          </div>
+
+          <div className="cd-sec">
+            <p className="cd-label">Price details</p>
+            <dl className="cd-rows">
+              {lines.map((l) => (
+                <div key={`m-${l.id}`}>
+                  <dt>
+                    MRP <span>({l.quantity} × {fmt(compareOf(l))})</span>
+                  </dt>
+                  <dd>{fmt(compareOf(l) * l.quantity)}</dd>
+                </div>
+              ))}
+              {lines.map((l) => (
+                <div key={`p-${l.id}`}>
+                  <dt>
+                    Price <span>({l.quantity} × {fmt(Math.round(unitOf(l) / (1 + GST)))})</span>
+                  </dt>
+                  <dd>{fmt(Math.round((unitOf(l) * l.quantity) / (1 + GST)))}</dd>
+                </div>
+              ))}
+              <div>
+                <dt>Subtotal</dt>
+                <dd>{fmt(totals.subtotal)}</dd>
+              </div>
+              <div>
+                <dt>GST (18%)</dt>
+                <dd>{fmt(totals.total - totals.subtotal)}</dd>
+              </div>
+              <div>
+                <dt>Shipping</dt>
+                <dd className="free">Free</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        <footer className="cd-foot">
+          <p className="cd-save">{totals.saved > 0 ? `You save ${fmt(totals.saved)} on MRP` : ''}</p>
+          <div className="cd-tot">
+            <span>
+              Total payable<small>Including GST</small>
+            </span>
+            <b className="num">{fmt(totals.total)}</b>
+          </div>
+          <button className="cd-go" type="button" disabled={!cart?.checkoutUrl || busy} onClick={() => goToCheckout(cart)}>
+            Continue to payment {ARROW}
+          </button>
+          <p className="cd-sec-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="4.5" y="10.5" width="15" height="10" rx="2.5" />
+              <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+            </svg>
+            Secure payment with GoKwik
+          </p>
+        </footer>
+      </aside>
+    </div>
+  );
+}
+
+/** The pack cards in the checkout sheet: the same swap as the page's "Choose your pack", in the drawer's card style. */
+function SheetPacks({line, product, current, fmt}: {line: CartLine; product: AlaroProductFragment | null; current: string; fmt: (n: number) => string}) {
+  const opt = product && bundleOption(product.options);
+  if (!opt) return null;
+  return (
+    <div className={`cd-sec${line.isOptimistic ? ' is-busy' : ''}`}>
+      <p className="cd-label">Packs</p>
+      <div className="cd-packs" role="radiogroup" aria-label="Pack size">
+        {opt.optionValues.map((v) => {
+          const variant = variantWith(product, line, opt.name, v.name);
+          const n = Number(v.name) || 1;
+          const price = amount(variant?.price);
+          const compare = Math.max(price, amount(variant?.compareAtPrice));
+          const on = v.name === current;
+          return (
+            <SwapForm key={v.name} line={line} variant={variant}>
+              {(disabled) => (
+                <button type={on || disabled ? 'button' : 'submit'} className="cd-pk" role="radio" aria-checked={on} aria-disabled={!on && disabled}>
+                  <b>
+                    {n} Camera{n === 1 ? '' : 's'}
+                  </b>
+                  {variant && <span className="num">{fmt(price)}</span>}
+                  {compare > price && <s className="num">{fmt(compare)}</s>}
+                  {!on && disabled && <em>Sold out</em>}
+                </button>
+              )}
+            </SwapForm>
+          );
+        })}
+      </div>
     </div>
   );
 }

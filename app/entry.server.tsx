@@ -19,6 +19,11 @@ export default async function handleRequest(
       checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN,
       storeDomain: context.env.PUBLIC_STORE_DOMAIN,
     },
+    // alaro: the hero film plays from a blob: URL; Bunny Stream (HLS via hls.js) serves from *.b-cdn.net
+    mediaSrc: ["'self'", 'blob:', 'data:', 'https://cdn.shopify.com', 'https://*.b-cdn.net', 'https://*.mediadelivery.net'],
+    imgSrc: ["'self'", 'blob:', 'data:', 'https://cdn.shopify.com', 'https://*.b-cdn.net', 'http://localhost:*'],
+    connectSrc: ["'self'", 'https://monorail-edge.shopifysvc.com', 'http://localhost:*', 'ws://localhost:*', 'ws://127.0.0.1:*', 'https://*.b-cdn.net', 'https://*.mediadelivery.net'],
+    workerSrc: ["'self'", 'blob:'],
   });
 
   const body = await renderToReadableStream(

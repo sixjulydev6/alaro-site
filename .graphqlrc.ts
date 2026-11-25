@@ -1,5 +1,10 @@
 import type {IGraphQLConfig} from 'graphql-config';
-import {getSchema} from '@shopify/hydrogen-codegen';
+import {getSchema as hydrogenSchema} from '@shopify/hydrogen-codegen';
+
+// Schema paths are read as glob patterns: escape glob characters such as the parentheses in a folder
+// name like "alaro home (Copy)", or codegen cannot find the schema.
+const getSchema = (api: Parameters<typeof hydrogenSchema>[0]) =>
+  hydrogenSchema(api).replace(/([()[\]{}!*?])/g, '\\$1');
 
 /**
  * GraphQL Config
@@ -13,7 +18,7 @@ const graphqlConfig: IGraphQLConfig = {
       documents: [
         './*.{ts,tsx,js,jsx}',
         './app/**/*.{ts,tsx,js,jsx}',
-        '!./app/graphql/**/*.{ts,tsx,js,jsx}',
+        '!./app/graphql/customer-account/**/*.{ts,tsx,js,jsx}',
       ],
     },
 

@@ -1,0 +1,466 @@
+/* Styles for pieces the static site did not have: the product photo gallery from Shopify, the pre-order page and
+   the error page. They reuse the site's tokens (cream #FEF7EA, orange #FF6400, Open Sauce Two, card corners). */
+
+/* product photo gallery (.pp-gal3 cards come from the original CSS) */
+.pp-gal3 figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.pp-gal3 figure { background: #F3EEE6; }
+.pp-gal-n { display: none; margin: 12px 0 0; text-align: center; font-size: .8125rem; color: #5c5249; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .pp-gal-n { display: block; } }
+
+/* pre-order page */
+.po-page { padding-top: clamp(84px, 8vw, 110px); }
+.po-intro { margin: var(--cg, 10px) var(--cg, 10px) 0; padding: clamp(48px, 7vw, 110px) clamp(20px, 4vw, 64px); border-radius: var(--cr, 30px);
+  background: linear-gradient(#F0B98A, #F7DCC4 62%, #ffffff); text-align: center; }
+.po-intro .po-k { margin: 0 0 12px; font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #FF6400; }
+.po-intro h1 { margin: 0 auto; max-width: 14em; font-size: clamp(2.4rem, 1.4rem + 4vw, 5.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.05em; color: #111111; }
+.po-intro p:last-child { margin: 18px auto 0; max-width: 34em; font-size: clamp(1rem, .9rem + .3vw, 1.1875rem); line-height: 1.5; color: #5c5249; }
+.po-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--cg, 10px); margin: var(--cg, 10px) var(--cg, 10px) 0; padding: 0; list-style: none; }
+.po-steps li { padding: clamp(22px, 2.4vw, 34px); border-radius: var(--cr, 30px); background: #ffffff; box-shadow: inset 0 0 0 1px rgb(82 38 0 / .07); }
+.po-steps b { display: block; font-size: 1.125rem; font-weight: 500; letter-spacing: -0.02em; }
+.po-steps span { display: block; margin-top: 6px; font-size: .9375rem; line-height: 1.5; color: #5c5249; }
+.po-steps i { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-bottom: 14px; border-radius: 11px; background: #FFF0E6; color: #FF6400; font-style: normal; font-weight: 500; }
+@media (max-width: 760px) { .po-steps { grid-template-columns: 1fr; } }
+
+/* error page */
+.alaro-error { min-height: 70svh; display: grid; place-content: center; gap: 12px; padding: 120px 24px 60px; text-align: center; font-family: "Open Sauce Two", system-ui, sans-serif; }
+.alaro-error h1 { margin: 0; font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem); font-weight: 500; letter-spacing: -0.04em; }
+.alaro-error a { justify-self: center; padding: 12px 22px; border-radius: 999px; background: #111111; color: #ffffff; text-decoration: none; }
+
+/* placeholder pages (ComingSoon): they reuse the product page's `.pp` wrapper, which alaro.css hides unless
+   <html> has `on-product`; without this they rendered as an empty page with only the footer */
+main.pp.po-page { display: block; }
+.po-intro h1 + p { margin: 18px auto 0; max-width: 34em; font-size: clamp(1rem, .9rem + .3vw, 1.1875rem); line-height: 1.5; color: #5c5249; }
+.cs-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 28px auto 0 !important; max-width: none !important; }
+.cs-actions .cd-go { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #111111; color: #ffffff; font-weight: 500; text-decoration: none; }
+.cs-link { display: inline-flex; align-items: center; height: 48px; padding: 0 24px; border-radius: 999px; background: #ffffff; color: #111111; font-weight: 500; text-decoration: none; box-shadow: inset 0 0 0 1px rgb(17 17 17 / .12); }
+
+/* small phones (iPhone SE 1st gen, older Androids): the pill nav needs ~300px for logo + Pre-order + Menu, so the
+   Menu button was cut off at the right edge. Tighten its side margins, gaps and button padding below 360px. */
+@media (max-width: 359px) {
+  .nav { left: calc(env(safe-area-inset-left, 0px) + 10px); right: calc(env(safe-area-inset-right, 0px) + 10px); }
+  .nav-bar { gap: 8px; padding-left: 14px; padding-right: 6px; }
+  .nav-end { gap: 6px; }
+  .nav .cta { padding: 0 12px; }
+  .menu-btn { padding: 0 12px; }
+}
+
+/* "Watching over the ones you love": on desktop the prev/next arrows sit absolutely at the heading's bottom-right.
+   Once the centred heading fills the width they landed on top of the text (and one off-screen), so put them in
+   the flow, centred under the heading. */
+@media (max-width: 900px) {
+  html.v2 #every-moment .ak-top { flex-direction: column; align-items: center; }
+  html.v2 #every-moment .ak-nav { position: static; width: auto; justify-content: center; }
+}
+
+/* "Stories from real life" on phones/tablets: the play button is hidden below 900px, so the caption no longer needs
+   76px of right padding (it squeezed the quote into a ~140px column over the person's face) */
+@media (max-width: 900px) {
+  .v1s-row .st.on figcaption, .v1s-row .st figcaption { padding: 20px 22px 24px; text-align: left; }
+}
+@media (max-width: 560px) {
+  .v1s-row .st { flex-basis: 78vw; }
+  .v1s-row figcaption b { font-size: 1.125rem; }
+}
+
+/* Product page "Small camera. Big on detail.": the media box is `overflow: visible` on purpose (its tags float out),
+   but the design overlay's sheen sweeps far past it. While it animated, phones widened the layout viewport to ~810px,
+   which stretched the fixed nav and buy bar off-screen (Pre-order/Menu vanished). Clip sideways at the section edge;
+   `clip` (not hidden) keeps it from becoming a scroll container. */
+html.on-product #p-fx { overflow-x: clip; }
+
+/* product page sticky buy bar: keep "Buy now" on one line on phones */
+.pp-buynow { white-space: nowrap; }
+
+/* camera card buy row (home, pre-order): "Pre-book now" wrapped onto two lines next to the quantity picker on phones */
+.v1c-buy { white-space: nowrap; }
+.v1c-copy, .v1c-buyrow > * { min-width: 0; }
+@media (max-width: 420px) {
+  .v1c-buyrow { grid-template-columns: auto minmax(0, 1fr); }
+  .v1c-buyrow .v1c-qty select { padding: 0 34px 0 14px; }
+  .v1c-buyrow .v1c-buy { justify-content: center; padding-inline: 14px; }
+}
+
+/* policy pages: long URLs in the Shopify policy text must wrap instead of widening the page on small phones */
+.policy { overflow-wrap: anywhere; }
+
+/* sold-out colours: note, Notify me button and pop-up (styles from the static site's site-chrome.js) */
+
+.sw-sold { position: relative; }
+.so-note { margin: 10px 0 0; display: flex; align-items: center; gap: 8px; font: 400 13px/1.35 "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; letter-spacing: 0; text-transform: none; color: currentColor; }
+.so-note[hidden] { display: none; }
+.so-note.so-float { position: absolute; z-index: 1; margin: 0; white-space: nowrap; }
+.so-vis { visibility: hidden !important; }
+.so-note span { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: #FE424B; color: #ffffff; font-size: 11px; font-weight: 500; letter-spacing: .02em; }
+.so-hide { display: none !important; }
+.so-row { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.so-row.so-block { display: flex; width: 100%; } .so-row.so-block > * { flex: 1 1 0; width: auto !important; min-width: 0; }
+.so-row[hidden] { display: none !important; }
+.so-row .so-bell { gap: 8px; }
+.so-row .so-bell svg { width: 17px !important; height: 17px !important; translate: none !important; }
+.so-veil { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 20px; background: rgb(20 12 6 / .4); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility 0s linear .25s; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; }
+.so-veil.on { opacity: 1; visibility: visible; transition: opacity .25s ease, visibility 0s; }
+.so-pop { position: relative; width: min(400px, 100%); box-sizing: border-box; padding: 26px 24px 22px; border-radius: 26px; background: #ffffff; color: #111111;
+  box-shadow: 0 30px 80px -30px rgb(30 15 0 / .5); transform: translateY(12px) scale(.98); transition: transform .35s cubic-bezier(.2,.8,.2,1); text-align: left; }
+.so-veil.on .so-pop { transform: none; }
+.so-x { position: absolute; right: 14px; top: 14px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #F3F0EB; color: #111111; display: grid; place-items: center; cursor: pointer; }
+.so-x svg { width: 16px; height: 16px; }
+.so-sw { display: inline-block; width: 22px; height: 22px; border-radius: 50%; margin-bottom: 14px; box-shadow: inset 0 0 0 1px rgb(17 17 17 / .12); }
+.so-pop h2 { margin: 0; padding-right: 40px; font-size: 22px; font-weight: 500; line-height: 1.15; letter-spacing: -0.035em; }
+.so-pop p.so-sub { margin: 8px 0 18px; font-size: 14px; line-height: 1.45; color: #5c5249; }
+.so-lab { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 500; color: #111111; }
+.so-ph { display: flex; height: 52px; border-radius: 14px; background: #F7F5F1; box-shadow: inset 0 0 0 1px #ece6dc; overflow: hidden; }
+.so-ph:focus-within { box-shadow: inset 0 0 0 1.5px #FF6400; }
+.so-ph.bad { box-shadow: inset 0 0 0 1.5px #FE424B; }
+.so-ph select { flex: none; border: 0; padding: 0 8px 0 14px; background: transparent; font: inherit; font-size: 15px; font-weight: 500; color: #111111; border-right: 1px solid #ece6dc; outline: 0; cursor: pointer; }
+.so-ph input { flex: 1; min-width: 0; border: 0; padding: 0 14px; background: transparent; font: inherit; font-size: 16px; color: #111111; outline: 0; letter-spacing: .02em; }
+.so-err { margin: 8px 2px 0; font-size: 12.5px; color: #B4232B; } .so-err:empty { display: none; }
+.so-go { margin-top: 16px; width: 100%; height: 52px; border: 0; border-radius: 999px; background: #FF6400; color: #ffffff; font: inherit; font-size: 16px; font-weight: 500; cursor: pointer; transition: background-color .2s ease; }
+.so-go:hover { background: #D75000; }
+.so-fine { margin: 12px 0 0; font-size: 12px; line-height: 1.4; color: #85827a; text-align: center; }
+.so-ok { display: none; text-align: center; padding: 8px 4px 4px; }
+.so-pop.so-done form, .so-pop.so-done .so-head { display: none; } .so-pop.so-done .so-ok { display: block; }
+.so-ok i { display: grid; place-items: center; width: 52px; height: 52px; margin: 0 auto 14px; border-radius: 50%; background: #E6F8EE; color: #0A7A3F; }
+.so-ok i svg { width: 24px; height: 24px; }
+.so-ok h2 { padding: 0; }
+.so-ok p { margin: 8px 0 18px; font-size: 14px; line-height: 1.45; color: #5c5249; }
+@media (max-width: 560px) { .so-veil { align-items: end; padding: 0; } .so-pop { width: 100%; border-radius: 24px 24px 0 0; padding-bottom: calc(22px + env(safe-area-inset-bottom)); } }
+
+/* "See more, miss less" phone: the frame's corner (6.4cqw) and bezel (1.75cqw) are measured from the frame's own width
+   (the wrapper is the size container; cqw on the container element itself would fall back to the window width), and the
+   screen's corner is the frame's corner minus the bezel, expressed in the screen's units (the frame's content box,
+   1 - 2 x 1.75% of the frame width), so the picture follows the bezel exactly at every width. */
+.pw-ph-box { container-type: inline-size; width: min(1078px, 100%); margin: 0 auto; }
+.pw-ph-box > .pw-ph { width: 100%; }
+#pw-ph .pw-scr {
+  border-radius: calc((6.4 - 1.75) / (1 - 2 * 0.0175) * 1cqw) !important;
+  clip-path: inset(0 round calc((6.4 - 1.75) / (1 - 2 * 0.0175) * 1cqw)) !important;
+}
+
+/* ===================== Motion: one easing for the whole site =====================
+   --ease-smooth (easeOutQuint) for things that enter, --ease-exit for things that leave. Everything that opens,
+   closes or changes state uses these, on phones and desktop alike. Reduced-motion turns them off at the end. */
+:root { --ease-smooth: cubic-bezier(.22, 1, .36, 1); --ease-exit: cubic-bezier(.4, 0, .6, 1); }
+
+/* ---- Phone menu: fades and scales down from the nav, links follow one after another ---- */
+.menu {
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px) scale(.97);
+  transform-origin: 85% 0;
+  pointer-events: none;
+  box-shadow: 0 30px 70px -30px rgb(30 15 0 / .35);
+  transition: opacity .25s var(--ease-exit), transform .3s var(--ease-exit), visibility 0s linear .3s;
+}
+.menu.on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  pointer-events: auto;
+  transition: opacity .35s var(--ease-smooth), transform .55s var(--ease-smooth), visibility 0s;
+}
+.menu > a {
+  opacity: 0;
+  transform: translateY(8px);
+  border-radius: 16px;
+  transition: opacity .2s ease, transform .2s ease, background-color .25s ease;
+}
+.menu.on > a {
+  opacity: 1;
+  transform: none;
+  transition: opacity .45s var(--ease-smooth), transform .6s var(--ease-smooth), background-color .25s ease;
+  transition-delay: calc(60ms + var(--i, 0) * 40ms);
+}
+.menu > a:hover, .menu > a:focus-visible, .menu > a[aria-current="page"] { background: rgb(17 17 17 / .05); }
+.menu.on > a:hover { transition-delay: 0s; }
+/* the page behind dims and blurs while the menu is open (phones and tablets only: the menu exists there) */
+.menu-veil {
+  position: fixed; z-index: 29; inset: 0;
+  background: rgb(20 12 6 / .18);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  opacity: 0; visibility: hidden;
+  transition: opacity .3s var(--ease-exit), visibility 0s linear .3s;
+}
+.menu-veil.on { opacity: 1; visibility: visible; transition: opacity .45s var(--ease-smooth), visibility 0s; }
+@media (min-width: 981px) { .menu, .menu-veil { display: none; } }
+/* Menu button: a round icon button; its two lines turn into an ✕ when the menu is open */
+.menu-btn { display: none; }
+@media (max-width: 980px) {
+  .nav .menu-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+    transition: background-color .3s var(--ease-smooth), color .3s var(--ease-smooth), transform .3s var(--ease-smooth); }
+  .nav .menu-btn:active { transform: scale(.94); }
+  .menu-btn .mb-ic { position: relative; display: block; width: 18px; height: 12px; }
+  .menu-btn .mb-ic i { position: absolute; left: 0; width: 100%; height: 1.75px; border-radius: 2px; background: currentColor;
+    transition: transform .5s var(--ease-smooth), top .5s var(--ease-smooth); }
+  .menu-btn .mb-ic i:first-child { top: 1px; }
+  .menu-btn .mb-ic i:last-child { top: 9px; }
+  .menu-btn[data-open] .mb-ic i:first-child { top: 5px; transform: rotate(45deg); }
+  .menu-btn[data-open] .mb-ic i:last-child { top: 5px; transform: rotate(-45deg); }
+}
+/* Pre-order on phones: a slimmer pill without the arrow, so the bar stays light */
+@media (max-width: 760px) {
+  .nav .cta { height: 40px; padding: 0 16px; font-size: .875rem; }
+  .nav .cta svg { display: none; }
+  .nav .menu-btn { width: 40px; height: 40px; }
+}
+@media (max-width: 359px) { .nav .cta { padding: 0 13px; } }
+
+/* ---- Overlays: open on the smooth curve, close a little quicker ---- */
+.cd { transition: transform .6s var(--ease-smooth); }
+.cd-veil:not(.on) .cd { transition: transform .4s var(--ease-exit); }
+.cd-veil { transition: opacity .4s var(--ease-smooth), visibility 0s linear .4s; }
+.cd-veil.on { transition: opacity .4s var(--ease-smooth), visibility 0s; }
+.wr { transition: transform .55s var(--ease-smooth), opacity .4s var(--ease-smooth); opacity: 0; }
+.wr-veil.on .wr { opacity: 1; }
+.wr-veil { transition: opacity .35s var(--ease-smooth), visibility 0s linear .35s; }
+.wr-veil.on { transition: opacity .35s var(--ease-smooth), visibility 0s; }
+.so-pop { transition: transform .5s var(--ease-smooth), opacity .35s var(--ease-smooth); opacity: 0; }
+.so-veil.on .so-pop { opacity: 1; }
+@media (max-width: 560px) { .so-pop { transform: translateY(100%); } .so-veil.on .so-pop { transform: none; } }
+
+/* ---- Toast: slides in, fades out ---- */
+.pp-toast { animation: pp-toast .5s var(--ease-smooth) both; }
+.pp-toast.out { opacity: 0; translate: -50% 10px; transition: opacity .3s var(--ease-exit), translate .3s var(--ease-exit); }
+
+/* ---- Hover and press: colours ease everywhere an element doesn't set its own transition ---- */
+:where(a, button, [role="button"], summary, input, select, textarea) {
+  transition-property: color, background-color, border-color, box-shadow, text-decoration-color, outline-color;
+  transition-duration: .3s;
+  transition-timing-function: var(--ease-smooth);
+}
+
+/* ---- Page change: the new page fades in softly (opacity only, so pinned and fixed parts are untouched) ---- */
+.route-in { animation: route-in .55s var(--ease-smooth) backwards; }  /* backwards: no lasting stacking context once it ends */
+@keyframes route-in { from { opacity: 0; } }
+
+/* ---- Cart page: swatches, packs and accordions on the same curve ---- */
+.cart-page .pk, .cart-page .sw button, .cart-page .qty button { transition: box-shadow .35s var(--ease-smooth), background-color .35s var(--ease-smooth), transform .35s var(--ease-smooth), opacity .3s ease; }
+.cart-page .acc-panel { transition: grid-template-rows .5s var(--ease-smooth); }
+.cart-page .acc-item button i { transition: transform .45s var(--ease-smooth); }
+.cart-page .gal-main img { animation: cart-img .6s var(--ease-smooth) both; }
+@keyframes cart-img { from { opacity: 0; transform: scale(1.02); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .menu, .menu.on, .menu > a, .menu.on > a, .menu-veil, .menu-btn .mb-ic i, .cd, .cd-veil, .wr, .wr-veil, .so-pop, .so-veil, .pp-toast, .pp-toast.out,
+  .route-in, .cart-page .gal-main img { transition: none !important; animation: none !important; transition-delay: 0s !important; }
+}
+
+/* ---- Floating buy bars (homepage #v2bar, product #pp-bar): never squeeze the price ----
+   On phones the button took the room and "Inclusive of 18% GST" wrapped onto three lines. The price text now stays
+   on one line, and on phones the button is a compact pill. */
+.v2b-price, .pp-bar-txt { flex: none; min-width: max-content; }
+.v2b-price .px-gst, .pp-bar-txt .px-gst, .v2b-price strong { white-space: nowrap; }
+.v2b-btn, .pp-bar .pp-buynow { white-space: nowrap; }
+@media (max-width: 640px) {
+  /* the bar fits its content; the button stays compact instead of stretching */
+  html.v2:not(.on-product) .v2bar, html.on-product .pp-bar { max-width: calc(100% - 24px); box-sizing: border-box; gap: 10px; }
+  .v2bar .v2b-btn, html.on-product .pp-bar .pp-buynow { flex: none; height: 42px; padding: 0 18px; font-size: .875rem; }
+}
+@media (max-width: 359px) {
+  .v2b-thumb, .pp-bar .pp-mini { display: none; }
+  html.v2:not(.on-product) .v2bar, html.on-product .pp-bar { padding-left: 16px; }
+}
+
+/* For Family / For Business: the storefront's <main> has 10px side padding (for the homepage layout), but the original
+   pages had none (their sections carry their own 10px margin). Cancel it around the ported sections only, so the
+   colour picker and FAQ between them keep the homepage spacing. */
+.v2 main.fam-page > .fam,
+.v2 main.biz-page > .biz { margin-inline: calc(-1 * max(10px, env(safe-area-inset-left, 0px))) calc(-1 * max(10px, env(safe-area-inset-right, 0px))); }
+
+/* For Family / For Business story cards: the open card keeps the same flex-basis as the others and only grows, so the
+   width animates the whole way (flex-basis to "auto" can't be animated, which made the card jump before expanding) */
+:is(.fam, .biz) .fs-row .fs-card.on { flex-basis: 140px; }
+@media (max-width: 1023px) { :is(.fam, .biz) .fs-row .fs-card.on { flex-basis: 72px; } }
+@media (max-width: 639px) { :is(.fam, .biz) .fs-row .fs-card.on { flex-basis: 420px; } }
+
+/* Business + Our Story on the same edge as the homepage: content starts var(--edge) (110px at 1440) from the
+   SCREEN edge. Boxed sections sit 10px in (20px for the colour box), so their padding is reduced by that. */
+@media (min-width: 1024px) {
+  .biz #install, .biz #stories { --pad-x: calc(var(--edge) - 10px) !important; }
+  main.biz-page #v1-colour { padding-inline: calc(var(--edge) - 20px) !important; }
+
+  .sto main.as { --gx: var(--edge) !important; }
+  .sto .as-team, .sto .as-team2 { --gx: calc(var(--edge) - 10px); }
+  .sto .as-how { padding-inline: calc(var(--edge) - 10px) !important; }
+  .sto .as-fs2-b { padding-inline: calc(var(--edge) - 10px) !important; }
+}
+
+/* Contact on the same edge: content var(--edge) (110px at 1440) from the screen edge */
+@media (min-width: 1024px) {
+  .ctc .cu-page { --page-x: var(--edge) !important; }
+}
+
+/* the colour section's buy button is a <button>: no browser border around it */
+.v1c-buy { border: 0; }
+
+/* Product page, "Small camera. Big on detail." on phones and tablets: the pinned card is one screen tall, but a full-width
+   square film plus the feature list was taller than that, so the centred content spilled up over the privacy card above.
+   The film now shares the screen with the list, and anything still too tall overflows downward, never up. */
+@media (max-width: 860px) {
+  html.on-product .pp-fx .fx-in { align-content: safe center; padding-block: 40px; }
+  html.on-product .pp-fx .fx-list button { padding: 14px 0 !important; }
+  /* the film gets the height the heading and the six features leave (about 600px with the padding) */
+  html.on-product .fx-media { width: clamp(200px, 100svh - 600px, 100%); justify-self: center; }
+  /* the light sweep is much wider than the smaller film and showed as a grey band at the card's edge. It is left out here
+     (clipping its layer also cut the labels that sit past the film's edge, like "Soft matte finish") */
+  html.on-product .fx-media .fx-sheen { display: none; }
+}
+
+/* Footer: the copyright line sits centred on phones and tablets */
+@media (max-width: 1023px) {
+  .fp-ft-legal { justify-content: center; align-items: center; text-align: center; }
+}
+
+
+/* Nav Pre-order (all sizes): the bag icon, then "Pre-order". With items in the cart, the count sits as a small orange
+   badge on the bag's corner. The pill keeps its colours (white over the hero, black on the frosted bar). */
+.nav .cta { gap: 11px; }
+.nav .cta .cta-bag { position: relative; display: inline-grid; place-items: center; width: 18px; height: 18px; flex: none; }
+.nav .cta svg.cta-ic { display: block !important; width: 18px; height: 18px; }
+.nav .cta .cta-badge {
+  position: absolute; top: -6px; right: -7px; display: grid; place-items: center; min-width: 14px; height: 14px; padding: 0 3px;
+  box-sizing: border-box; border-radius: 999px; background: #FF6400; color: #ffffff;
+  font-size: 9px; font-weight: 600; line-height: 1; letter-spacing: 0; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+/* on hover (the pill turns orange): the count drops its orange circle and sits as a plain white number by the bag */
+.nav .cta .cta-badge { transition: background-color .25s ease, color .25s ease; }
+.nav .cta:hover .cta-badge { background: transparent; color: #ffffff; font-size: 11px; font-weight: 500; }
+
+/* ---------- Product page: plans (Standard vs Premium) and the "Get the Alaro app" card ---------- */
+#p-plans { margin: var(--cg, 10px) var(--cg, 10px) 0; padding: clamp(56px, 6vw, 96px) clamp(16px, 4vw, 40px); background: #ffffff; color: #111111; }
+#p-plans .plan-card { max-width: 980px; margin: 0 auto; border: 1px solid #ECE8E2; border-radius: 22px; overflow: hidden; background: #ffffff; }
+#p-plans .plan-row { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); }
+#p-plans .plan-row > * { padding: 10px 22px; font-size: 13px; line-height: 1.35; display: flex; align-items: center; }
+#p-plans .plan-row > :not(:first-child) { justify-content: center; text-align: center; }
+#p-plans .plan-row + .plan-row, #p-plans [role="rowgroup"] > .plan-row:first-child { border-top: 1px solid #F1EEE9; }
+#p-plans .plan-premium { background: #FDF4EE; }
+#p-plans .plan-row b { font-weight: 500; }
+
+/* header: title on the left, a column per plan */
+#p-plans .plan-head > * { padding: 28px 22px 24px; align-items: stretch; flex-direction: column; justify-content: center; text-align: left !important; }
+#p-plans .plan-head > :not(:first-child) { border-left: 1px solid #F1EEE9; }
+#p-plans .plan-intro h2 { margin: 0; font-size: clamp(20px, 1.6vw, 24px); font-weight: 400; line-height: 1.12; letter-spacing: -0.04em; }
+#p-plans .plan-intro p { margin: 12px 0 0; font-size: 12.5px; color: rgb(17 17 17 / .6); }
+#p-plans .plan-name { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 500; }
+#p-plans .plan-tag { padding: 3px 8px; border-radius: 999px; background: #FFE3D1; color: #C2410C; font-size: 10.5px; font-weight: 500; white-space: nowrap; }
+#p-plans .plan-price { margin: 6px 0 14px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+#p-plans .plan-price b { font-size: clamp(24px, 2.1vw, 30px); font-weight: 500; letter-spacing: -0.04em; }
+#p-plans .plan-price span { font-size: 11.5px; color: rgb(17 17 17 / .5); }
+#p-plans .plan-cta { display: flex; align-items: center; justify-content: center; height: 38px; border: 1px solid #111111; border-radius: 999px; color: #111111; font-size: 13px; font-weight: 500; text-decoration: none; }
+#p-plans .plan-cta.pri { border-color: #F26B21; background: #F26B21; color: #ffffff; }
+
+/* group rows: a beige band with the category's icon */
+#p-plans .plan-group > * { padding-block: 9px; background: #F7F4EF; }
+#p-plans .plan-group > .plan-premium { background: #F6EDE5; }
+#p-plans .plan-group > :first-child { gap: 10px; font-size: 10.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgb(17 17 17 / .6); }
+#p-plans .plan-group svg { width: 15px; height: 15px; flex: none; }
+#p-plans .plan-tick { width: 15px; height: 15px; color: #111111; }
+#p-plans .plan-dash { color: rgb(17 17 17 / .3); }
+
+/* the app card */
+#p-plans .plan-app { max-width: 980px; margin: 18px auto 0; box-sizing: border-box; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 14px 28px 14px 28px; border: 1px solid #ECE8E2; border-radius: 22px; background: #ffffff; }
+#p-plans .plan-phone { width: 64px; height: 124px; margin: -4px 0; box-sizing: border-box; padding: 4px; border-radius: 14px; background: #1a1a1a; box-shadow: 0 18px 26px -16px rgb(0 0 0 / .45); }
+#p-plans .plan-screen { height: 100%; border-radius: 10px; background: #FFF4EA; display: grid; place-items: center; align-content: center; gap: 8px; }
+#p-plans .plan-qr { width: 36px; height: 36px; fill: #111111; }
+#p-plans .plan-brand { font-size: 9px; font-weight: 600; color: #FF6400; letter-spacing: -0.02em; }
+#p-plans .plan-app-txt h3 { margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 400; letter-spacing: -0.04em; }
+#p-plans .plan-app-txt p { margin: 4px 0 0; font-size: 12.5px; color: rgb(17 17 17 / .6); }
+#p-plans .plan-stores { display: flex; gap: 8px; }
+#p-plans .plan-store { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 11px; border-radius: 9px; background: #111111; color: #ffffff; text-decoration: none; }
+#p-plans .plan-store svg { width: 18px; height: 18px; flex: none; }
+#p-plans .plan-store span { display: grid; font-size: 13px; font-weight: 500; line-height: 1.05; letter-spacing: -0.01em; }
+#p-plans .plan-store small { font-size: 8.5px; font-weight: 400; opacity: .85; }
+
+@media (min-width: 1024px) {
+  #p-plans { padding-inline: var(--edge); }
+}
+@media (max-width: 760px) {
+  /* phones: the title spans the top, then the two plans side by side; rows keep three tight columns */
+  #p-plans .plan-row { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); }
+  #p-plans .plan-head > .plan-intro { grid-column: 1 / -1; grid-row: 1; padding-bottom: 16px; }
+  #p-plans .plan-head > .plan-standard { grid-column: 2; grid-row: 2; border-top: 1px solid #F1EEE9; }
+  #p-plans .plan-head > .plan-premium { grid-column: 3; grid-row: 2; border-top: 1px solid #F1EEE9; }
+  #p-plans .plan-head > :not(.plan-intro) { padding: 16px 10px; }
+  #p-plans .plan-price { margin: 4px 0 12px; }
+  #p-plans .plan-price b { font-size: 22px; }
+  #p-plans .plan-price span { font-size: 9.5px; white-space: nowrap; }
+  #p-plans .plan-cta { height: 34px; padding: 0 6px; font-size: 11.5px; white-space: nowrap; }
+  #p-plans .plan-tag { padding: 2px 6px; font-size: 9.5px; }
+  /* the category bands run the full width so their names stay on one line */
+  #p-plans .plan-group > :first-child { grid-column: 1 / -1; }
+  #p-plans .plan-group > :not(:first-child) { display: none; }
+  #p-plans .plan-row > * { padding: 9px 10px; font-size: 12px; }
+  #p-plans .plan-name { flex-wrap: wrap; gap: 6px; }
+  #p-plans .plan-app { grid-template-columns: auto 1fr; gap: 16px; padding: 16px; }
+  #p-plans .plan-stores { grid-column: 1 / -1; }
+  #p-plans .plan-store { flex: 1; justify-content: center; }
+}
+
+/* ---------- Product page: "Watching is easy. Understanding takes intelligence." (Figma 3782:2686) ---------- */
+#p-why { margin: var(--cg, 10px) var(--cg, 10px) 0; padding: 120px clamp(16px, 4vw, 40px) 120px; border-radius: 31.68px; background: #F8F4EE; color: #111111; }
+#p-why .why-head { max-width: 820px; margin: 0 auto 63px; text-align: center; }
+#p-why .why-eye { margin: 0 0 17.5px; font-size: 13px; font-weight: 500; line-height: 19.5px; letter-spacing: .14em; text-transform: uppercase; color: #5C5249; }
+#p-why .why-head h2 { margin: 0; font-size: clamp(30px, 1.4rem + 1.9vw, 44px); font-weight: 400; line-height: 1.2; letter-spacing: -0.03em; color: #111111; }
+#p-why .why-t { width: 100%; max-width: 1040px; margin: 0 auto; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+#p-why .why-t :is(th, td) { padding: 0; font-weight: 400; text-align: left; vertical-align: middle; }
+#p-why .why-t tbody :is(th, td) { height: 68px; box-sizing: border-box; border-bottom: 1px solid #ECEAE6; font-size: 17px; line-height: 22.95px; }
+#p-why .why-t tbody th { padding-left: 18px; color: #2A2420; }
+
+/* header row */
+#p-why .why-t thead th { height: 220px; vertical-align: top; border-bottom: 1px solid #ECEAE6; }
+#p-why .why-t thead .why-f { padding: 146px 0 0 18px; font-size: 24px; font-weight: 600; line-height: 20px; letter-spacing: -0.02em; }
+#p-why .why-t thead .why-a { border: 1px solid #EFD9C5; border-bottom: 0; border-radius: 26px 26px 0 0; overflow: hidden; }
+#p-why .why-pic { display: flex; justify-content: center; height: 128px; padding-top: 18px; box-sizing: border-box; background: #F5E0CD; }
+#p-why .why-pic img { width: 65px; height: 92px; object-fit: cover; }
+#p-why .why-brand { display: flex; flex-direction: column; align-items: center; gap: 7.5px; padding-top: 18px; }
+#p-why .why-brand img { width: 67px; height: 20px; }
+#p-why .why-brand b { font-size: 18px; font-weight: 600; line-height: 24.3px; letter-spacing: -0.01em; }
+#p-why .why-t thead .why-o { padding-top: 18px; text-align: center; }
+#p-why .why-t thead .why-o img { display: block; width: 74px; height: 92px; margin: 0 auto 36px; }
+#p-why .why-t thead .why-o span { font-size: 16px; font-weight: 500; line-height: 20px; letter-spacing: .04em; text-transform: uppercase; }
+
+/* the Alaro column: tinted, outlined, rounded at the bottom */
+#p-why .why-t .why-a { background: #F9E9DA; }
+#p-why .why-t tbody .why-a { padding-left: 19px; border-left: 1px solid #EFD9C5; border-right: 1px solid #EFD9C5; border-bottom-color: #EFD9C5; color: #111111; }
+#p-why .why-t tbody tr:last-child .why-a { border-radius: 0 0 26px 26px; }
+#p-why .why-t tbody .why-o { padding-left: 46px; color: #85827A; }
+#p-why .why-c { display: flex; align-items: center; gap: 12px; }
+#p-why .why-o .why-c { gap: 16px; padding-left: 4px; }
+#p-why .why-c > img { flex: none; width: 14px; height: 14px; }
+#p-why .why-ok { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; background: #ffffff; filter: drop-shadow(0 1px 1.5px rgb(120 60 20 / .14)); }
+#p-why .why-ok img { width: 12px; height: 12px; }
+
+@media (max-width: 1023px) {
+  #p-why { padding-block: 80px; }
+  #p-why .why-t tbody :is(th, td) { font-size: 15px; }
+  #p-why .why-t tbody .why-o { padding-left: 24px; }
+}
+@media (max-width: 760px) {
+  /* phones: the feature names move above each row; Alaro and Others sit side by side */
+  #p-why { padding: 64px 12px 56px; border-radius: 24px; }
+  #p-why .why-head { margin-bottom: 36px; }
+  #p-why .why-t thead .why-f { display: none; }
+  #p-why .why-t thead th { height: auto; padding-bottom: 14px; }
+  #p-why .why-pic { height: 96px; padding-top: 12px; }
+  #p-why .why-pic img { width: 50px; height: 71px; }
+  #p-why .why-brand { padding-top: 12px; }
+  #p-why .why-brand b { font-size: 15px; }
+  #p-why .why-t thead .why-o { padding-top: 12px; }
+  #p-why .why-t thead .why-o img { width: 57px; height: 71px; margin-bottom: 30px; }
+  #p-why .why-t thead .why-o span { font-size: 13px; }
+  #p-why .why-t tbody tr { display: grid; grid-template-columns: 1fr 1fr; }
+  #p-why .why-t tbody th { grid-column: 1 / -1; height: auto; padding: 14px 4px 6px; border-bottom: 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #85827A; }
+  #p-why .why-t tbody td { height: auto; min-height: 58px; padding: 10px 12px !important; font-size: 13.5px; line-height: 1.3; display: flex; align-items: center; }
+  #p-why .why-c { gap: 8px; align-items: flex-start; }
+  #p-why .why-o .why-c { gap: 8px; padding-left: 0; }
+  #p-why .why-c > img { margin-top: 2px; }
+  #p-why .why-ok { width: 18px; height: 18px; }
+  #p-why .why-ok img { width: 10px; height: 10px; }
+  #p-why .why-t thead tr { display: grid; grid-template-columns: 1fr 1fr; }
+}
+/* plans: the table and the app card a little wider than first built (980px), centred */
+#p-plans .plan-card, #p-plans .plan-app { max-width: 1120px; }
+
+/* Footer: the big alaro wordmark in solid cream, not the faint 7% tint */
+.fp-ft-mark { color: #FEF7EA !important; }

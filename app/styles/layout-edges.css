@@ -1,0 +1,126 @@
+/* One left/right edge for the homepage.
+   Every section's heading and content start the same distance from the section's own edge: 110px on a 1440px+
+   screen, scaling down with the window (7.64vw) on smaller desktops. Phones and tablets keep their own layouts.
+   Loaded after alaro.css; !important because the original rules are long, high-specificity selectors. */
+:root {
+  --edge: clamp(24px, 7.64vw, 110px);
+}
+
+/* The page is hidden by an inline style in root.tsx until this last stylesheet applies (no unstyled flash). */
+html {
+  visibility: visible;
+  animation: none;
+}
+
+@media (min-width: 1024px) {
+  /* For the people and places you love */
+  #pick .pick { padding-inline: var(--edge) !important; max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+
+  /* Small camera. Notices everything: the bento grid */
+  #features .ft-body { padding-inline: var(--edge) !important; }
+  #features #bento-h { width: auto !important; max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+
+  /* Introducing the alaro AI */
+  #ai-intro .aii-card { padding-inline: var(--edge) !important; }
+  #ai-intro .aii-grid { max-width: none !important; }
+
+  /* Every moment: the header block (the pinned row itself is centred by design) */
+  #every-moment .ak-top { padding-inline: var(--edge) !important; }
+
+  /* Never far from home */
+  #never-far .nf-top { padding-inline: var(--edge) !important; }
+  #never-far .nf-talk { margin-inline: var(--edge) !important; }
+
+  /* Every colour is a vibe */
+  #v1-colour { padding-inline: var(--edge) !important; }
+  #v1-colour .v1c-wrap { max-width: none !important; }
+
+  /* Stories from real life */
+  #v1-stories { padding-inline: var(--edge) !important; }
+  #v1-stories .v1s-row { max-width: none !important; }
+
+  /* A little more about the camera (journal) */
+  #journal { padding-inline: var(--edge) !important; }
+  #journal .jn-in { width: auto !important; max-width: none !important; }
+
+  /* Frequently asked questions */
+  /* measured from the screen edge, not the box: the box sits 20px in (10px page padding + 10px margin) */
+  #fp-faq { padding-inline: calc(var(--edge) - 20px) !important; }
+  #fp-faq .fp-fq-in { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+
+  /* Footer */
+  #foot { padding-inline: var(--edge) !important; }
+  #foot .fp-ft-top, #foot .fp-ft-legal { width: auto !important; max-width: none !important; }
+}
+
+/* The product page (and pre-order) on the same edge as the homepage: every section's heading and content start
+   var(--edge) from the section's own edge. "See more, miss less" (the phone mock-up) stays centred by design. */
+@media (min-width: 1024px) {
+  /* For the people and places you love: heading and the sideways row (cards still run off the right edge) */
+  html.on-product #p-places { --plx: var(--edge) !important; }
+  html.on-product #p-places .pp-pl-head,
+  html.on-product #p-places .pp-pl-row { padding-inline: var(--edge) !important; scroll-padding-inline: var(--edge) !important; }
+
+  /* Made for every room */
+  html.on-product #p-near { padding-inline: var(--edge) !important; }
+  html.on-product #p-near .pn-in { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+
+  /* Small camera. Big on detail. */
+  html.on-product #p-fx .fx-in { padding-inline: var(--edge) !important; }
+
+  /* Product details (specs tabs) */
+  html.on-product #p-specs { padding-inline: var(--edge) !important; }
+
+  /* Every colour is a vibe */
+  html.on-product #p-camera { padding-inline: var(--edge) !important; }
+  html.on-product #p-camera .v1c-wrap { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+
+  /* Your footage stays yours (privacy card) */
+  html.on-product #p-privacy { padding-inline: var(--edge) !important; }
+  html.on-product #p-privacy .pv2 { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+
+  /* Frequently asked questions */
+  html.on-product #p-faq { padding-inline: var(--edge) !important; }
+  html.on-product #p-faq .fp-fq-in { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+}
+
+/* Every page is at most 1920px wide: on bigger screens the page sits centred and the sides show the page colour.
+   The fixed nav and phone menu are pulled in to the same 1920px column. */
+@media (min-width: 1921px) {
+  body { max-width: 1920px; margin-inline: auto !important; position: relative; }
+  .nav, .menu {
+    left: calc((100vw - 1920px) / 2 + var(--gutter) + 10px) !important;
+    right: calc((100vw - 1920px) / 2 + 26px) !important;
+  }
+}
+
+/* Cart page on the same edge: content var(--edge) (110px at 1440) from the screen edge, not a centred 1200px column */
+@media (min-width: 1024px) {
+  main.cart-page { padding-inline: var(--edge) !important; }
+  main.cart-page .wrap { width: auto !important; max-width: none !important; margin-inline: 0 !important; }
+}
+
+/* Cart page on tablets and phones: the same side room as the other pages (40px tablet, 20px phone) */
+@media (max-width: 1023px) {
+  main.cart-page { padding-inline: max(40px, env(safe-area-inset-left, 0px)) max(40px, env(safe-area-inset-right, 0px)) !important; }
+}
+@media (max-width: 639px) {
+  main.cart-page { padding-inline: max(20px, env(safe-area-inset-left, 0px)) max(20px, env(safe-area-inset-right, 0px)) !important; }
+}
+
+/* Everything you can click shows the hand cursor: links, buttons, tabs, toggles, dropdowns, form choices.
+   !important because some components reset their buttons (all: unset) or set cursor: default. Disabled controls and
+   story cards that are already open (a click there does nothing) keep the normal cursor. */
+:is(
+  a[href], button, [role="button"], [role="tab"], [role="link"], [role="menuitem"], [role="option"], [role="switch"],
+  summary, label[for], select, [data-cart],
+  input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"], [type="file"], [type="color"], [type="range"])
+):not(:disabled, [aria-disabled="true"], .fs-card.on) {
+  cursor: pointer !important;
+}
+:is(button, input, select):disabled { cursor: not-allowed !important; }
+/* cards that a script makes clickable (they are not links or buttons): the hand cursor only where a click does something */
+#v1s-row .st:not(.on), #v1s-row .st-vid,
+#every-moment:not(.scroll) .ak-card:not(.on),
+#pick .slide:not(.active) { cursor: pointer !important; }
+:is(.fam, .biz) .zw, :is(.fam, .biz) .zw .zw-send { cursor: pointer !important; }
