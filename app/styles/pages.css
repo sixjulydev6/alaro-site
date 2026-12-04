@@ -284,13 +284,13 @@ html.on-product #p-fx { overflow-x: clip; }
 
   .sto main.as { --gx: var(--edge) !important; }
   .sto .as-team, .sto .as-team2 { --gx: calc(var(--edge) - 10px); }
-  .sto .as-how { padding-inline: calc(var(--edge) - 10px) !important; }
-  .sto .as-fs2-b { padding-inline: calc(var(--edge) - 10px) !important; }
+  .sto .as-how { padding-inline: 120px !important; }
+  .sto .as-fs2-a, .sto .as-fs2-b, .sto .as-crew, .sto .as-inv { padding-inline: 130px !important; }
 }
 
 /* Contact on the same edge: content var(--edge) (110px at 1440) from the screen edge */
 @media (min-width: 1024px) {
-  .ctc .cu-page { --page-x: var(--edge) !important; }
+  .ctc .cu-page { --page-x: 130px !important; }
 }
 
 /* the colour section's buy button is a <button>: no browser border around it */

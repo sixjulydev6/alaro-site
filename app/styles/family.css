@@ -1137,7 +1137,7 @@
   .fam .mf-tog { position: absolute; left: 50%; bottom: 9%; translate: -50% 0; display: inline-flex; align-items: center; gap: 14px; padding: 10px 12px 10px 20px; border-radius: 99px; background: #fff; box-shadow: 0 14px 30px -18px rgb(10 60 30 / .5); font-size: max(12px, 2.5cqw); color: #111; }
   .fam .mf-sw { position: relative; width: 46px; height: 28px; border-radius: 99px; background: #D5DAD7; }
   .fam .mf-sw b { position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 5px rgb(0 0 0 / .25); }
-  @media (max-width: 760px) { .fam .mf-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 760px) { .fam .mf-grid { grid-template-columns: 1fr; } .fam .mf-tog > span { white-space: nowrap; } }
 
 
   /* privacy: a small, simple panel right under the phone, 980px wide */

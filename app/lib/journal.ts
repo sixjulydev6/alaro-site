@@ -34,6 +34,31 @@ export const FEATURE: Story = {
   pos: '50% 55%',
 };
 
+const SMART_HOME_CONTENT: Pick<Story, 'lead' | 'body'> = {
+  lead: 'We tend to think of a smart home as a collection of devices: lights that dim, speakers that answer, plugs that switch themselves off. But the homes that feel truly smart are the ones that understand the rhythm of the people living in them.',
+  body: [
+    {
+      h: 'Every home has a rhythm',
+      p: [
+        'Morning tea at seven. The school bus at quarter past eight. A nap after lunch, the evening walk, the dog waiting by the door at six. These small patterns are what make a house a home, and they are also what tell you, quietly, that everything is fine.',
+        'alaro learns these rhythms over time, so it can tell the difference between an ordinary afternoon and one that deserves a closer look.',
+      ],
+    },
+    {
+      h: 'Small signals, big reassurance',
+      p: [
+        'Noticing the little things means paying attention to what usually goes unseen: a door that stays open longer than it should, a room that has been quiet all morning, a pet pacing near the window. On their own they are small. Seen together, they tell a story.',
+        'Instead of watching a live feed, you get the story in a sentence.',
+      ],
+    },
+    {img: '/fhp/hero-dog.jpg', alt: 'A man sitting on the living room floor with his golden retriever'},
+    {
+      h: 'Smart, but never intrusive',
+      p: ['The point is not to watch more. It is to worry less. A smarter home gives you just enough to feel connected, then gets out of the way so you can get on with your day.'],
+    },
+  ],
+};
+
 export const STORIES: Story[] = [
   {
     slug: 'smarter-home',
@@ -46,28 +71,7 @@ export const STORIES: Story[] = [
     author: 'Arjun Mehta',
     date: 'Nov 5, 2026',
     read: '5 min read',
-    lead: 'We tend to think of a smart home as a collection of devices: lights that dim, speakers that answer, plugs that switch themselves off. But the homes that feel truly smart are the ones that understand the rhythm of the people living in them.',
-    body: [
-      {
-        h: 'Every home has a rhythm',
-        p: [
-          'Morning tea at seven. The school bus at quarter past eight. A nap after lunch, the evening walk, the dog waiting by the door at six. These small patterns are what make a house a home, and they are also what tell you, quietly, that everything is fine.',
-          'alaro learns these rhythms over time, so it can tell the difference between an ordinary afternoon and one that deserves a closer look.',
-        ],
-      },
-      {
-        h: 'Small signals, big reassurance',
-        p: [
-          'Noticing the little things means paying attention to what usually goes unseen: a door that stays open longer than it should, a room that has been quiet all morning, a pet pacing near the window. On their own they are small. Seen together, they tell a story.',
-          'Instead of watching a live feed, you get the story in a sentence.',
-        ],
-      },
-      {img: '/fhp/hero-dog.jpg', alt: 'A man sitting on the living room floor with his golden retriever'},
-      {
-        h: 'Smart, but never intrusive',
-        p: ['The point is not to watch more. It is to worry less. A smarter home gives you just enough to feel connected, then gets out of the way so you can get on with your day.'],
-      },
-    ],
+    ...SMART_HOME_CONTENT,
   },
   {
     slug: 'moments-remember',
@@ -136,4 +140,7 @@ export const STORIES: Story[] = [
   },
 ];
 
-export const storyBySlug = (slug?: string) => [FEATURE, ...STORIES].find((s) => s.slug === slug);
+export const storyBySlug = (slug?: string) => {
+  const story = [FEATURE, ...STORIES].find((s) => s.slug === slug);
+  return story && story.slug !== 'smarter-home' ? {...story, ...SMART_HOME_CONTENT} : story;
+};
