@@ -138,14 +138,23 @@ export function EveryMoment() {
                 </div>
                 {" "}
                 <div className="mc-sv" aria-hidden="true">
-                  <div className="mc-prog">
-                    <i>
-                      <b />
-                    </i>
+                  <div className="mc-svhead">
+                    <small>
+                      <i>✦</i>
+                      Last month
+                    </small>
+                    <b>Family moment</b>
                   </div>
-                  <video muted playsInline preload="none" poster="/videos/k5-family.jpg">
-                    <source src="/videos/k5-family.mp4" type="video/mp4" />
-                  </video>
+                  <div className="mc-svbox">
+                    <video muted playsInline preload="none" poster="/videos/k5-family.jpg">
+                      <source src="/videos/k5-family.mp4" type="video/mp4" />
+                    </video>
+                    <div className="mc-prog">
+                      <i>
+                        <b />
+                      </i>
+                    </div>
+                  </div>
                   <p className="mc-svcap">
                     <b>
                       Pillow Fort

@@ -637,6 +637,7 @@ export const FAMILY_A_BEHAVIOURS: DomBehaviour[] = [
     stage.style.setProperty('--pr', pr + 'px'); stage.style.setProperty('--pad', pad + 'px');
     stage.style.setProperty('--hy', hy + 'px');
     stage.style.setProperty('--px', px + 'px'); stage.style.setProperty('--py', py + 'px'); stage.style.setProperty('--pw', pw + 'px'); stage.style.setProperty('--phh', ph + 'px');
+    sec.style.setProperty('--sd-gap', Math.max(0, H - py - ph) + 'px');   /* empty space under the phone; the privacy card below tucks up into it */
     /* the screen inside the phone picture */
     const sx = px + pad, sy = py + pad, sw = pw - pad * 2, sh = ph - pad * 2, sr = pr - pad;   /* exactly the CSS phone's screen */
     stage.style.setProperty('--fx', lerp(0, sx, e) + 'px'); stage.style.setProperty('--fy', lerp(0, sy, e) + 'px');

@@ -137,15 +137,16 @@ export function Plans() {
 
       <div className="plan-app" id="p-app">
         <div className="plan-phone" aria-hidden="true">
-          <div className="plan-screen">
-            {/* placeholder pattern until the real download QR code is supplied */}
+          <span className="plan-island" />
+          {/* placeholder pattern until the real download QR code is supplied */}
+          <span className="plan-qr-tile">
             <svg className="plan-qr" viewBox="0 0 21 21" shapeRendering="crispEdges">
               {QR.map(([x, y]) => (
                 <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" />
               ))}
             </svg>
-            <span className="plan-brand">alaro</span>
-          </div>
+          </span>
+          <img className="plan-brand" src="/images/why/logo-fill.svg" width="34" height="10" alt="" />
         </div>
         <div className="plan-app-txt">
           <h3>Get the Alaro app</h3>

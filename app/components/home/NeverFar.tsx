@@ -1,9 +1,10 @@
 /* Never far from home: two-way talk.
    Markup ported from the static site (index.html); the original vanilla JS runs from ./behaviours via useDomBehaviour. */
-import {useRef} from 'react';
+import {useRef, type CSSProperties} from 'react';
 import {SiteImage} from '~/components/SiteImage';
 import {useDomBehaviour} from '~/lib/useDomBehaviour';
 import initNeverFar from './behaviours/never-far';
+import {IMG} from './behaviours/assets';
 
 export function NeverFar() {
   const ref = useRef<HTMLElement>(null);
@@ -18,14 +19,14 @@ export function NeverFar() {
             from home.
           </span>
           <span className="nf-t2">
-            Talk to home,
+            Quietly there,
             <br />
-            from anywhere.
+            always noticing.
           </span>
         </h2>
         {" "}
         <p className="nf-p2">
-          Say it into the alaro app and your voice plays from the camera at home. They can talk right back.
+          alaro sits in a corner of the room and notices the little things, like a cuddle on the sofa, so they are there whenever you want to look back.
         </p>
         <p className="nf-p1">
           Out for coffee or across town, ask alaro and the moment comes back to you in seconds.
@@ -36,58 +37,46 @@ export function NeverFar() {
         A short loop: someone on their sofa taps Ask alaro and asks whether Ava got home. alaro answers 3:42 PM, Ava came home through the front door, and the clip is saved to the family album. Peace of mind, made easy.
       </p>
       {" "}
-      <div className="nf-talk" aria-hidden="true">
-        <div className="ta-tile ta-l" data-st="idle">
-          <SiteImage src="/images/ta-lady.jpg" alt="" loading="lazy" decoding="async" />
-          <span className="ta-speak">
+      <div className="nf-kept" aria-hidden="true" data-st="idle">
+        <div className="nk-tile nk-l">
+          <SiteImage src={IMG.corner2} alt="" loading="lazy" decoding="async" />
+          <div className="lens-rings nk-lens">
             <i />
             <i />
             <i />
-            <i />
-            <i />
-          </span>
-          {" "}
-          <div className="ta-bub">
-            <i className="ta-mic">
-              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="9" y="3" width="6" height="11" rx="3" />
-                <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" />
-              </svg>
-            </i>
-            <span className="ta-txt" data-t="Hi Papa, don’t forget your evening medicine!" />
-            <span className="ta-wave">
-              <i />
-              <i />
-              <i />
-              <i />
-            </span>
           </div>
         </div>
         {" "}
-        <div className="ta-tile ta-r">
-          <SiteImage src="/images/ta-cam.jpg" alt="" loading="lazy" decoding="async" />
-          {" "}
-          <span className="ta-rip">
-            <i />
-            <i />
-            <i />
-          </span>
-          {" "}
-          <span className="ta-chip">
-            <span className="ta-bars">
-              <i />
-              <i />
-              <i />
-              <i />
-              <i />
+        <div className="nk-tile nk-r">
+          <SiteImage src={IMG.close} alt="" loading="lazy" decoding="async" />
+          <span className="nk-dim" />
+          <span className="nk-ring" />
+          <div className="kn nk-note">
+            <div className="kf-nh">
+              <i className="kf-ic">
+                <span className="ai-b" style={{"--c": "#FF6400"} as CSSProperties}>
+                  <svg viewBox="0 0 24 24">
+                    <path d="M17.2 9.8L16.6 9.5 15.6 9.4 15.3 9.2 15.1 8.9 15.0 7.8 14.7 7.2 14.1 6.5 13.3 6.1 12.4 5.9 11.6 6.1 10.8 6.5 10.2 7.2 11.8 10.8 12.4 10.2 13.7 11.4ZM7.6 14.3L8.3 14.6 9.3 14.7 9.6 14.8 9.8 15.2 9.9 16.3 10.2 16.9 10.8 17.5 11.5 18.0 12.4 18.1 13.3 18.0 14.1 17.5 14.7 16.9 13.0 13.3 12.4 13.9 11.2 12.6Z" fill="#fff" />
+                    <path d="M9.8 8.8L9.7 9.1 9.4 9.3 8.3 9.5 7.5 9.8 6.9 10.4 6.5 11.0 6.3 11.9 6.5 12.9 6.9 13.7 7.6 14.3 11.2 12.6 10.6 12.0 11.8 10.8 10.2 7.2 9.9 8.0ZM14.7 16.8L15.0 16.2 15.1 15.2 15.3 14.9 15.6 14.7 16.7 14.6 17.3 14.3 17.9 13.7 18.4 12.9 18.5 12.0 18.4 11.2 17.9 10.4 17.3 9.8 13.7 11.4 14.3 12.0 13.0 13.3Z" fill="#fff" fillOpacity=".72" />
+                  </svg>
+                </span>
+              </i>
+              <div>
+                <p className="kf-meta">
+                  <span>Moment found</span>
+                  <small>2min</small>
+                </p>
+                <p className="kf-ans">Mom cuddling with Mira</p>
+              </div>
+            </div>
+            <span className="kk-th">
+              <SiteImage src={IMG.close} alt="" />
             </span>
-            Playing on Bedroom camera
-          </span>
+          </div>
         </div>
       </div>
-      {" "}
       <p className="sr-only nf-p2">
-        Two-way audio: a woman speaks into the alaro app on her phone, saying Hi Papa, don’t forget your evening medicine. Her voice plays from the Alaro Indoor Cam on the bedside table at home.
+        An alaro camera sits in the corner of a living room. It notices a mother cuddling her daughter Mira on the sofa and saves the moment, shown as a note: Moment found, Mom cuddling with Mira.
       </p>
       {" "}
       <div className="nf-stage" aria-hidden="true">

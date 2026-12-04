@@ -18,6 +18,7 @@ import cartStyles from '~/styles/cart-drawer.css?url';
 import pageStyles from '~/styles/pages.css?url';
 import edgeStyles from '~/styles/layout-edges.css?url';
 import {PageLayout} from './components/PageLayout';
+import {useNoOrphans} from '~/lib/no-orphans';
 import {ALARO_COUPONS_QUERY} from '~/graphql/alaro';
 import {couponsFromMetaobjects} from '~/lib/product-content';
 import {SITE, isMockShop} from '~/config/site';
@@ -122,6 +123,7 @@ export function Layout({children}: {children?: React.ReactNode}) {
 
 export default function App() {
   const data = useRouteLoaderData<RootLoader>('root');
+  useNoOrphans();
   if (!data) return <Outlet />;
   return (
     <Analytics.Provider cart={data.cart} shop={data.shop} consent={data.consent}>

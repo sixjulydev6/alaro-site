@@ -19,26 +19,22 @@ export default function initPick(dom: DomScope) {
   }
   const SETS = {
     family: [{
-      title: 'Every moment, kept.',
-      body: 'alaro sits in a corner of the room and notices the little things, like a cuddle on the sofa, so they are there whenever you want to look back.',
-      panels: [['corner2', '60% 40%'], ['close', '55% 50%']],
-      fx: 'highlight',
-      box: [0.42, 0.16, 0.67, 0.66],
-      boxPanel: 1,
-      lens: [638 / 1086, 684 / 1448, 40 / 1086],
-      chip: 'Cuddles on the sofa \u00b7 6.20 PM',
+      title: 'Talk to home, from anywhere.',
+      body: 'Say it into the alaro app and your voice plays from the camera at home. They can talk right back.',
+      panels: [['talkL', '62% 40%'], ['talkR', '62% 50%']],
+      fx: 'talk',
+      chip: 'Playing on Bedroom camera \u00b7 Live',
       pc: '#FF6400',
       flow: {
-        kind: 'kept',
-        title: 'Quietly there, always noticing.',
-        side: 'corner2',
-        sidePos: '50% 50%',
-        img: 'close',
-        pos: '50% 50%',
-        box: [0.42, 0.16, 0.67, 0.66],
-        place: 'Moment found',
-        ago: '2min',
-        answer: 'Mom cuddling with Mira'
+        kind: 'talk',
+        title: 'Talk to home, from anywhere.',
+        side: 'talkL',
+        sidePos: '62% 40%',
+        img: 'talkR',
+        pos: '62% 50%',
+        cam: [0.625, 0.59],
+        chip: 'Playing on Bedroom camera',
+        say: 'Hi Papa, don\u2019t forget your evening medicine!'
       }
     }, {
       title: 'Check in on your grandparents.',
@@ -141,8 +137,12 @@ export default function initPick(dom: DomScope) {
     pet2: [1400, 788],
     close: [1500, 996],
     cafe: [1254, 1254],
-    godown: [1498, 1050]
+    godown: [1498, 1050],
+    talkL: [1200, 800],
+    talkR: [1774, 887]
   };
+  IMG.talkL = '/images/ta-lady.jpg';
+  IMG.talkR = '/images/ta-cam.jpg';
   IMG.godown = "/images/godown-deliveries-clean.png"; /* the loading dock: deliveries coming in (no camera in the picture) */
   IMG.cafe = "/images/uc-staff-cafe-2.png"; /* the For Business attendance café, reused as is */
   const SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
@@ -207,6 +207,36 @@ export default function initPick(dom: DomScope) {
         const pr = v.play();
         if (pr && pr.catch) pr.catch(() => {});
       }
+      return;
+    }
+    if (fig.classList.contains('ktalk')) {
+      /* she speaks: the words land one by one at the camera while it plays her voice, then it settles and loops */
+      const ws = [...fig.querySelectorAll('.kt-t > span')];
+      if (reduce.matches) {
+        ws.forEach(w => w.classList.add('on'));
+        fig.dataset.st = 'said';
+        return;
+      }
+      ws.forEach(w => w.classList.remove('on'));
+      fig.dataset.st = 'idle';
+      let t = 700;
+      at(t, () => {
+        fig.dataset.st = 'talk';
+      });
+      t += 250;
+      ws.forEach((w, i) => {
+        at(t, () => w.classList.add('on'));
+        t += 170 + i % 3 * 30;
+      });
+      at(t + 900, () => {
+        fig.dataset.st = 'said';
+      });
+      at(t + 900 + 2200, () => {
+        fig.dataset.st = 'out';
+      });
+      at(t + 900 + 2200 + 700, () => {
+        if (fig.classList.contains('active')) kfRun(fig);
+      });
       return;
     }
     if (fig.classList.contains('kalert') || fig.classList.contains('kkept')) {
@@ -279,7 +309,7 @@ export default function initPick(dom: DomScope) {
       const kf = d.flow && kfOn(),
         kind = kf ? d.flow.kind || 'ask' : '';
       if (kf) fig.classList.add('kflow', 'k' + kind);
-      const pList = !kf ? d.panels : kind === 'kept' ? [[d.flow.side, d.flow.sidePos], [d.flow.img, d.flow.pos]] : kind === 'video' ? [['__video', d.flow.pos]] : [[d.flow.img, d.flow.pos]];
+      const pList = !kf ? d.panels : kind === 'kept' || kind === 'talk' ? [[d.flow.side, d.flow.sidePos], [d.flow.img, d.flow.pos]] : kind === 'video' ? [['__video', d.flow.pos]] : [[d.flow.img, d.flow.pos]];
       pList.forEach(([name, pos], i) => {
         const p = document.createElement('div');
         p.className = 'panel';
@@ -295,6 +325,12 @@ export default function initPick(dom: DomScope) {
       } else if (kf && kind === 'kept') {
         first.insertAdjacentHTML('beforeend', '<div class="lens-rings kk-lens" aria-hidden="true"><i></i><i></i><i></i></div>');
         last.insertAdjacentHTML('beforeend', `<span class="kk-dim" aria-hidden="true"></span><span class="kf-ring kk-ring" aria-hidden="true"></span>` + note(d.flow, '#FF6400', `<span class="kk-th"><img alt="" src="${IMG[d.flow.img]}"></span>`));
+        fig.dataset.st = 'idle';
+      } else if (kf && kind === 'talk') {
+        const F = d.flow,
+          bars = '<i></i><i></i><i></i><i></i><i></i>';
+        first.insertAdjacentHTML('beforeend', `<span class="kt-speak" aria-hidden="true">${bars}</span>`);
+        last.insertAdjacentHTML('beforeend', `<span class="kt-rip" aria-hidden="true"><i></i><i></i><i></i></span><span class="kt-chip" aria-hidden="true"><span class="kt-bars">${bars}</span>${F.chip}</span>` + `<div class="kt-say" aria-hidden="true"><i class="kt-ic">${aiIcon('#FF6400')}</i><span class="kt-t">${F.say.split(' ').map(w => '<span>' + w + '</span>').join(' ')}</span></div>`);
         fig.dataset.st = 'idle';
       } else if (kf && kind === 'video') {} else if (kf) {
         const F = d.flow,
@@ -313,7 +349,7 @@ export default function initPick(dom: DomScope) {
         what = parts.join(' \u00b7 ');
       const chipInner = `<i class="pc">${pillIcon('#FF6400')}</i>` + `<span class="pt"><b>${what}</b><small>${kind === 'video' ? '<span class="dot rec"></span>Live' : d.fx === 'rec' ? '<span class="dot rec"></span>Live &middot; <span class="t">0:00</span>' : when}</small></span>`;
       fig.insertAdjacentHTML('beforeend', `<span class="chip" data-c="${d.pc || '#FF6400'}" style="--c:${d.pc || '#FF6400'}" aria-hidden="true"${d.chip ? '' : ' hidden'}>${chipInner}</span>`);
-      fig.insertAdjacentHTML('beforeend', `<div class="cap-scrim" aria-hidden="true"></div><div class="cap" aria-hidden="true"><h3>${kind === 'kept' ? d.flow.title : d.title}</h3>` + (kind === 'ask' ? `<p class="kf-body"><span class="kf-b1">${d.flow.body1}</span><span class="kf-b2">${d.flow.body2}</span></p>` : kind === 'kept' ? '' : `<p>${kind === 'alert' ? d.flow.body : d.body}</p>`) + `</div>`);
+      fig.insertAdjacentHTML('beforeend', `<div class="cap-scrim" aria-hidden="true"></div><div class="cap" aria-hidden="true"><h3>${kind === 'kept' || kind === 'talk' ? d.flow.title : d.title}</h3>` + (kind === 'ask' ? `<p class="kf-body"><span class="kf-b1">${d.flow.body1}</span><span class="kf-b2">${d.flow.body2}</span></p>` : kind === 'kept' || kind === 'talk' ? '' : `<p>${kind === 'alert' ? d.flow.body : d.body}</p>`) + `</div>`);
       dom.on(fig, 'click', e => {
         if (i !== active && !e.target.closest('button')) go(i);
       });
@@ -394,6 +430,13 @@ export default function initPick(dom: DomScope) {
     }
     if (s.classList.contains('kflow')) {
       chip.hidden = true;
+      if (s.classList.contains('ktalk')) {
+        const p = [...s.querySelectorAll('.panel')].pop(),
+          c = coverBox(p, d.flow.img, d.flow.pos, [d.flow.cam[0], d.flow.cam[1], d.flow.cam[0], d.flow.cam[1]]);
+        p.style.setProperty('--cx', c.x + 'px');
+        p.style.setProperty('--cy', c.y + 'px');
+        p.style.setProperty('--cs', c.s + 'px');
+      }
       if (s.classList.contains('kkept')) {
         const lp = s.querySelector('.panel'),
           lb = coverBox(lp, d.flow.side, d.flow.sidePos, [d.lens[0], d.lens[1], d.lens[0] + d.lens[2], d.lens[1]]),

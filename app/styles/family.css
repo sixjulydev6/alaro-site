@@ -16,7 +16,7 @@
   }
   @media (max-width: 1279px) { .fam { --pad-x: 80px; } }
   @media (max-width: 1023px) { .fam { --pad-x: 40px; } }
-  @media (max-width: 639px)  { .fam { --pad-x: 16px; --nav-h: 64px; } }
+  @media (max-width: 639px)  { .fam { --pad-x: 20px; --nav-h: 64px; } }
   .fam *, .fam *::before, .fam *::after { box-sizing: border-box; }
   .fam { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
   .fam { margin: 0; background: #ffffff; color: var(--ink); font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; overflow-x: clip; }
@@ -532,7 +532,7 @@
   }
   @media (max-width: 1279px) { .fam .ec, .fam .ft { --pad-x: 80px; --pad-y: 104px; } }
   @media (max-width: 1023px) { .fam .ec, .fam .ft { --pad-x: 40px; --pad-y: 88px; } }
-  @media (max-width: 639px)  { .fam .ec, .fam .ft { --pad-x: 16px; --pad-y: 72px; } }
+  @media (max-width: 639px)  { .fam .ec, .fam .ft { --pad-x: 20px; --pad-y: 72px; } }
   /* ---------- Footer ---------- */
   .fam .ft { position: relative; z-index: 1; overflow: hidden; background: var(--night); color: var(--cream);
     padding: clamp(56px, 6vw, 88px) max(var(--pad-x), env(safe-area-inset-right, 0px)) 0 max(var(--pad-x), env(safe-area-inset-left, 0px)); }
@@ -1475,3 +1475,33 @@
   .fam header.nav:not(#nav) { top: calc(env(safe-area-inset-top, 0px) + 18px) !important; height: 56px !important; padding-left: 16px !important; }
   .fam header.nav:not(#nav) .nav-buy { height: 40px !important; padding: 0 14px !important; }
 }
+/* Day view: both pills sit the same distance from the top and side edges of the phone screen,
+   far enough in to clear its rounded corners (inset grows with the screen's corner radius --fr) */
+.fam #day-view .sd-live, .fam #day-view .sd-time { top: max(14px, calc((var(--fr, 0px) - 16px) * .3 + 10px)); }
+.fam #day-view .sd-live { left: max(14px, calc((var(--fr, 0px) - 16px) * .3 + 10px)); }
+.fam #day-view .sd-time { right: max(14px, calc((var(--fr, 0px) - 16px) * .3 + 10px)); }
+/* Day view → privacy card: the card moves up into the empty space under the held phone (keeps a small gap below it) */
+.fam #day-view .pv2 { margin-top: calc(-1 * var(--sd-gap, 0px) + 96px); }
+@media (max-width: 639px) { .fam #day-view .pv2 { margin-top: calc(-1 * var(--sd-gap, 0px) + 72px); } }
+/* Day view on phones: smaller heading/sub copy, and the LIVE + time pills shrink so they fit the small phone screen without overlapping */
+@media (max-width: 639px) {
+  .fam #day-view .sd-head h2 { font-size: 30px; margin-bottom: 10px; }
+  .fam #day-view .sd-head p { font-size: 14px; max-width: 320px; }
+  .fam #day-view .sd-live, .fam #day-view .sd-time { top: max(8px, calc((var(--fr, 0px) - 11px) * .3 + 6px)); gap: 5px; padding: 4px 8px; font-size: 10px; letter-spacing: .01em; }
+  .fam #day-view .sd-live { left: max(8px, calc((var(--fr, 0px) - 11px) * .3 + 6px)); }
+  .fam #day-view .sd-time { right: max(8px, calc((var(--fr, 0px) - 11px) * .3 + 6px)); }
+  .fam #day-view .sd-live i { width: 5px; height: 5px; }
+}
+
+/* Memories: the opened memory is now a small framed "Family moment" (Last month) with the clip in a rounded box, instead of full-bleed */
+.fam .mf-mem .mc-sv { background: #FCEEEE; border-radius: inherit; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.4cqw; padding: 4.6cqw 0 4.2cqw; box-sizing: border-box; }
+.fam .mf-mem .mc-sv::after { display: none; }
+.fam .mf-mem .mc-svcap { display: none; }
+.fam .mf-mem .mc-svhead { display: flex; flex-direction: column; align-items: center; gap: .6cqw; text-align: center; line-height: 1.1; }
+.fam .mf-mem .mc-svhead small { display: inline-flex; align-items: center; gap: .8cqw; font-size: max(9px, 1.7cqw); letter-spacing: .06em; text-transform: uppercase; color: #8a7b76; }
+.fam .mf-mem .mc-svhead small i { font-style: normal; color: #E2682A; font-size: 1.1em; }
+.fam .mf-mem .mc-svhead b { font-family: Lora, Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; font-size: max(16px, 4cqw); letter-spacing: -0.01em; color: #3b2f2c; }
+.fam .mf-mem .mc-svbox { position: relative; flex: none; width: min(72cqw, calc((100cqh - 19cqw) * 4 / 3)); height: auto; aspect-ratio: 4 / 3; border-radius: 1.6cqw; overflow: hidden; background: #2a1a10; box-shadow: 0 14px 30px -18px rgb(60 30 20 / .45); }
+.fam .mf-mem .mc-svbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.fam .mf-mem .mc-svbox .mc-prog { top: auto; bottom: 3.6cqw; left: 2.4cqw; right: 2.4cqw; }
+.fam .mf-mem .mc-svbox .mc-prog i { height: 2px; background: rgb(255 255 255 / .22); }

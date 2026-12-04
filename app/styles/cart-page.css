@@ -222,3 +222,67 @@
   .cart-page .pd-ai { align-items: flex-start; }
 }
 
+
+/* ===== Dec 3, to the cart design: compact packs with one note under them, four perks, the item line in the summary, the comparison below ===== */
+.cart-page .pd-packs { padding-bottom: 12px; }
+.cart-page .packs > form, .cart-page .packs > div { display: flex; min-width: 0; }
+.cart-page .packs .pk { width: 100%; gap: 1px; padding: 12px 12px 10px; border-radius: 10px; }
+.cart-page .pk-n { font-size: .9375rem; }
+.cart-page .pk-price { margin-top: 4px; }
+.cart-page .pk-price b { font-size: 1rem; }
+.cart-page .pk-save { font-size: .6875rem; color: #1F8A4C; }
+.cart-page .pk-tag { top: -8px; left: 10px; padding: 1px 7px; font-size: .625rem; }
+.cart-page .pk-foot { margin-top: 10px; font-size: .75rem; color: var(--ink-mute); }
+/* perks: four cells, icon above label */
+.cart-page .pd-perks { grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 4px 0 16px; padding-block: 10px; border-block: 1px solid var(--rule); }
+.cart-page .pd-perks li, .cart-page .pd-perks li:first-child, .cart-page .pd-perks li:last-child { flex-direction: column; justify-content: center; gap: 6px; padding: 4px 6px; font-size: .75rem; text-align: center; white-space: normal; }
+.cart-page .pd-perks svg { width: 18px; height: 18px; }
+.cart-page .pd-perks + .pd-sum { border-top: 0; padding-top: 4px; }
+/* summary: the item line with a bin, then the camera count */
+.cart-page .sum-items { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+.cart-page .sum-items li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: start; gap: 12px; font-size: .9375rem; }
+.cart-page .si-name small { display: block; font-size: .75rem; color: var(--ink-mute); }
+.cart-page .si-price { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3; }
+.cart-page .si-price b { font-weight: 500; }
+.cart-page .si-price s { font-size: .75rem; color: var(--ink-mute); }
+.cart-page .si-del { display: grid; place-items: center; width: 28px; height: 28px; margin-top: -3px; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); cursor: pointer; }
+.cart-page .si-del:hover { background: rgb(17 17 17 / .05); color: var(--ink); }
+.cart-page .si-del svg { width: 16px; height: 16px; }
+.cart-page .sum-count { margin: 12px 0; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+/* the comparison under the cart, in the product page's card style */
+.cart-page .cart-why { margin-top: clamp(48px, 6vw, 80px); }
+.cart-page .cart-why { margin-inline: calc(50% - 50vw + 10px); }
+.cart-page .cart-why #p-why { margin: 0; }
+@media (max-width: 640px) { .cart-page .pd-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 8px; } .cart-page .pd-perks li + li { border-left: 0; } }
+/* perks, to the design: no rule above, thin dividers between, one rule below; bigger icons and labels */
+.cart-page .pd-perks { margin: 8px 0 20px; padding: 6px 0 22px; border-top: 0; border-bottom: 1px solid var(--rule); }
+.cart-page .pd-perks li, .cart-page .pd-perks li:first-child, .cart-page .pd-perks li:last-child { gap: 10px; padding: 8px 6px; font-size: .9375rem; font-weight: 500; }
+.cart-page .pd-perks li + li { border-left: 1px solid var(--rule); }
+.cart-page .pd-perks svg { width: 24px; height: 24px; stroke-width: 1.7; }
+@media (max-width: 640px) {
+  .cart-page .pd-perks li, .cart-page .pd-perks li:first-child, .cart-page .pd-perks li:last-child { font-size: .875rem; }
+  .cart-page .pd-perks li:nth-child(odd) { border-left: 0; }
+  .cart-page .pd-perks li:nth-child(even) { border-left: 1px solid var(--rule); }
+}
+.cart-page .pd-perks li, .cart-page .pd-perks li:first-child, .cart-page .pd-perks li:last-child { justify-content: flex-start; font-size: .875rem; letter-spacing: -0.01em; white-space: nowrap; }
+@media (max-width: 640px) { .cart-page .pd-perks li, .cart-page .pd-perks li:first-child, .cart-page .pd-perks li:last-child { white-space: normal; } }
+@media (max-width: 520px) { .cart-page .pd-perks li, .cart-page .pd-perks li + li, .cart-page .pd-perks li:first-child, .cart-page .pd-perks li:last-child { justify-content: flex-start; padding: 8px 6px; } }
+/* tablet: the details column is too narrow for four perks in a row, so they go two by two */
+@media (min-width: 961px) and (max-width: 1199px) {
+  .cart-page .pd-perks { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 6px; }
+  .cart-page .pd-perks li, .cart-page .pd-perks li:first-child, .cart-page .pd-perks li:last-child { white-space: normal; }
+  .cart-page .pd-perks li:nth-child(odd) { border-left: 0; }
+  .cart-page .pd-perks li:nth-child(even) { border-left: 1px solid var(--rule); }
+}
+/* stacked layout: the two small photos are shorter, so the details aren't pushed far down */
+@media (max-width: 960px) { .cart-page .gal-thumbs button { aspect-ratio: 4 / 3; } }
+
+/* Colour + Quantity row, as in the design: plain swatches (the label names the chosen colour), a borderless − 1 + stepper */
+.cart-page .pd-row .pd-label { margin-bottom: 16px; }
+.cart-page .pd .sw div { gap: 12px; }
+.cart-page .pd .sw button { width: 31px; height: 31px; box-shadow: inset 0 0 0 1px rgb(17 17 17 / .06); }
+.cart-page .pd .sw button[aria-checked="true"] { box-shadow: inset 0 0 0 1px rgb(17 17 17 / .06); }
+.cart-page .pd .sw button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.cart-page .pd-qty .qty { box-shadow: none; gap: 6px; margin-left: -10px; }
+.cart-page .pd-qty .qty output { min-width: 24px; font-size: 1.0625rem; }
+.cart-page .pd-qty { gap: 10px 28px; }

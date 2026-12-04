@@ -9,6 +9,7 @@ import {Pick} from '~/components/home/Pick';
 import {Features} from '~/components/home/Features';
 import {AiIntro} from '~/components/home/AiIntro';
 import {EveryMoment} from '~/components/home/EveryMoment';
+import {Memories} from '~/components/home/Memories';
 import {NeverFar} from '~/components/home/NeverFar';
 import {ColourSection} from '~/components/home/ColourSection';
 import {Stories} from '~/components/home/Stories';
@@ -59,6 +60,7 @@ export default function Homepage() {
         <Features />
         <AiIntro />
         <EveryMoment />
+        <Memories />
         <NeverFar />
         <ColourSection product={product} />
         <Stories />

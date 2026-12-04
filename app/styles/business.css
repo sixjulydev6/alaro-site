@@ -16,7 +16,7 @@
   }
   @media (max-width: 1279px) { .biz { --pad-x: 80px; } }
   @media (max-width: 1023px) { .biz { --pad-x: 40px; } }
-  @media (max-width: 639px)  { .biz { --pad-x: 16px; --nav-h: 64px; } }
+  @media (max-width: 639px)  { .biz { --pad-x: 20px; --nav-h: 64px; } }
   .biz *, .biz *::before, .biz *::after { box-sizing: border-box; }
   .biz { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
   .biz { margin: 0; background: #ffffff; color: var(--ink); font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; overflow-x: clip; }
@@ -802,7 +802,7 @@
   }
   @media (max-width: 1279px) { .biz .ec, .biz .ft { --pad-x: 80px; --pad-y: 104px; } }
   @media (max-width: 1023px) { .biz .ec, .biz .ft { --pad-x: 40px; --pad-y: 88px; } }
-  @media (max-width: 639px)  { .biz .ec, .biz .ft { --pad-x: 16px; --pad-y: 72px; } }
+  @media (max-width: 639px)  { .biz .ec, .biz .ft { --pad-x: 20px; --pad-y: 72px; } }
   /* ---------- Footer ---------- */
   .biz .ft { position: relative; z-index: 1; overflow: hidden; background: var(--night); color: var(--cream);
     padding: clamp(56px, 6vw, 88px) max(var(--pad-x), env(safe-area-inset-right, 0px)) 0 max(var(--pad-x), env(safe-area-inset-left, 0px)); }
@@ -1841,3 +1841,22 @@
   .biz header.nav:not(#nav) { top: calc(env(safe-area-inset-top, 0px) + 18px) !important; height: 56px !important; padding-left: 16px !important; }
   .biz header.nav:not(#nav) .nav-buy { height: 40px !important; padding: 0 14px !important; }
 }
+/* Day view: both pills sit the same distance from the top and side edges of the phone screen,
+   far enough in to clear its rounded corners (inset grows with the screen's corner radius --fr) */
+.biz #day-view .sd-live, .biz #day-view .sd-time { top: max(14px, calc((var(--fr, 0px) - 16px) * .3 + 10px)); }
+.biz #day-view .sd-live { left: max(14px, calc((var(--fr, 0px) - 16px) * .3 + 10px)); }
+.biz #day-view .sd-time { right: max(14px, calc((var(--fr, 0px) - 16px) * .3 + 10px)); }
+/* Day view on phones: smaller heading/sub copy, and smaller pills so they fit the small phone screen */
+@media (max-width: 639px) {
+  .biz #day-view .sd-head h2 { font-size: 30px; margin-bottom: 10px; }
+  .biz #day-view .sd-head h2 br { display: none; }   /* let the heading wrap on its own, no orphaned "shop," line */
+  .biz #day-view .sd-head p { font-size: 14px; max-width: 320px; }
+  .biz #day-view .sd-live, .biz #day-view .sd-time { top: max(8px, calc((var(--fr, 0px) - 11px) * .3 + 6px)); gap: 5px; padding: 4px 8px; font-size: 10px; letter-spacing: .01em; }
+  .biz #day-view .sd-live { left: max(8px, calc((var(--fr, 0px) - 11px) * .3 + 6px)); }
+  .biz #day-view .sd-time { right: max(8px, calc((var(--fr, 0px) - 11px) * .3 + 6px)); }
+  .biz #day-view .sd-live i { width: 5px; height: 5px; }
+}
+
+/* Smart Descriptive Alerts: on wide screens the card gets wider but not taller, and the alert stack (sized in cqw)
+   outgrew it. The stack is now its own container, no wider than 1.4x the card's height, so it scales with both */
+.biz .mf-sda .sda { container-type: size; width: min(100%, 140cqh); left: 0; right: 0; margin-inline: auto; padding: min(4cqw, 5.6cqh) min(6cqw, 8.4cqh); }

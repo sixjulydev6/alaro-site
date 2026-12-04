@@ -1340,11 +1340,26 @@ export const BUSINESS_B_BEHAVIOURS: DomBehaviour[] = [
     const removeEventListener = (t, f, o) => dom.off(globalThis.window, t, f, o);
 
 (() => {
+  const row = document.getElementById('fs-row');
   const cards = [...document.querySelectorAll('#fs-row .fs-card')];
+  if (!row || !cards.length) return;
+  /* auto-play: every 4s the next story opens; paused while the pointer or keyboard focus is on the row, or it is off screen */
+  const STEP = 4000;
+  let auto = 0, inView = false, hovering = false, focused = false;
+  const setOn = (card) => cards.forEach(c => { const on = c === card; c.classList.toggle('on', on); c.setAttribute('aria-expanded', String(on)); });
+  const stop = () => { clearTimeout(auto); auto = 0; };
+  const next = () => { const i = cards.findIndex(c => c.classList.contains('on')); setOn(cards[(i + 1) % cards.length]); schedule(); };
+  const schedule = () => { stop(); if (inView && !hovering && !focused && !document.hidden) auto = setTimeout(next, STEP); };
   cards.forEach(card => {
-    const open = () => cards.forEach(c => { const on = c === card; c.classList.toggle('on', on); c.setAttribute('aria-expanded', String(on)); });
+    const open = () => { setOn(card); schedule(); };
     let hoverT = 0; card.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || (!e.movementX && !e.movementY) || card.classList.contains('on')) return; clearTimeout(hoverT); hoverT = setTimeout(open, 60); }); card.addEventListener('pointerleave', () => clearTimeout(hoverT)); card.addEventListener('focus', open); card.addEventListener('click', open);
   });
+  row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovering = true; stop(); } });
+  row.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+  row.addEventListener('focusin', () => { focused = true; stop(); });
+  row.addEventListener('focusout', e => { if (!row.contains(e.relatedTarget)) { focused = false; schedule(); } });
+  dom.on(globalThis.document, 'visibilitychange', schedule);
+  new IntersectionObserver(es => es.forEach(e => { inView = e.isIntersecting; schedule(); }), { threshold: .3 }).observe(row);
 })();
 
   }

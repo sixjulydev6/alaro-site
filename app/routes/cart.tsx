@@ -10,6 +10,7 @@ import {goToCheckout} from '~/lib/checkout';
 import {formatMoney, money} from '~/lib/money';
 import {bundleLabel, bundleOption, colourKey, colourOption, swatchColour} from '~/lib/product-content';
 import cartPageStyles from '~/styles/cart-page.css?url';
+import {WhyAlaro} from '~/components/product/WhyAlaro';
 
 export const links: Route.LinksFunction = () => [{rel: 'stylesheet', href: cartPageStyles}];
 
@@ -145,6 +146,46 @@ const TRUCK = (
   </svg>
 );
 const GST = 0.18;
+const BIN = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M4 7h16M9 7V5h6v2M6.5 7l1 12.5h9l1-12.5" />
+  </svg>
+);
+const PI = {viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 1.6, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true} as const;
+const PERKS: [string, React.ReactNode][] = [
+  [
+    'COD Available',
+    <svg key="cod" {...PI}>
+      <rect x="3" y="6.5" width="18" height="11" rx="2" />
+      <circle cx="12" cy="12" r="2.4" />
+      <path d="M6.5 9.5v5M17.5 9.5v5" />
+    </svg>,
+  ],
+  [
+    'Free Shipping',
+    <svg key="ship" {...PI}>
+      <path d="M3 6.5h11v9H3zM14 9.5h3.5l3 3v3H14" />
+      <circle cx="7" cy="17.5" r="1.8" />
+      <circle cx="17" cy="17.5" r="1.8" />
+    </svg>,
+  ],
+  [
+    '1-Year Warranty',
+    <svg key="war" {...PI}>
+      <path d="M12 3 5 5.5v5.8c0 4.3 2.9 7.6 7 9.2 4.1-1.6 7-4.9 7-9.2V5.5z" />
+      <path d="M9 12l2 2 4-4" />
+    </svg>,
+  ],
+  [
+    '7-Day Replacement',
+    <svg key="rep" {...PI}>
+      <path d="M20 11a8 8 0 0 0-14.3-4.9L4 8" />
+      <path d="M4 3.5V8h4.5" />
+      <path d="M4 13a8 8 0 0 0 14.3 4.9L20 16" />
+      <path d="M20 20.5V16h-4.5" />
+    </svg>,
+  ],
+];
 const PACK_INFO: Record<string, {note: string; tag?: string; best?: boolean}> = {
   '1': {note: 'Single purchase'},
   '2': {note: 'Bundle offer', tag: 'Bundle offer'},
@@ -242,7 +283,11 @@ export default function CartPage() {
                 </div>
               </div>
 
-              {bundle && <Packs line={line} product={product} current={bundle} fmt={fmt} />}
+              {bundle ? (
+                <Packs line={line} product={product} current={bundle} fmt={fmt} />
+              ) : (
+                <QtyPacks line={line} unit={unitOf(line)} compare={compareOf(line)} fmt={fmt} />
+              )}
 
               {others.length > 0 && (
                 <div className="pd-sec pd-more">
@@ -292,18 +337,43 @@ export default function CartPage() {
               </div>
               <p className="ai-note">After the 1-month trial, some features require a paid subscription plan.</p>
               <ul className="pd-perks" aria-label="Included with your order">
-                <li>{TRUCK}Free shipping</li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M12 3 5 5.5v5.8c0 4.3 2.9 7.6 7 9.2 4.1-1.6 7-4.9 7-9.2V5.5z" />
-                    <path d="M9 12l2 2 4-4" />
-                  </svg>
-                  1-year warranty
-                </li>
+                {PERKS.map(([label, icon]) => (
+                  <li key={label}>
+                    {icon}
+                    {label}
+                  </li>
+                ))}
               </ul>
 
               <div className="pd-sec pd-sum" aria-label="Order summary">
                 <p className="pd-label">Order summary</p>
+                <ul className="sum-items">
+                  {lines.map((l) => (
+                    <li key={`i-${l.id}`} className={l.isOptimistic ? 'is-busy' : undefined}>
+                      <span className="si-name">
+                        {l.quantity} × {l === line ? 'Individual camera' : l.merchandise.product.title}
+                        <small>
+                          {l.quantity} camera{l.quantity === 1 ? '' : 's'}
+                        </small>
+                      </span>
+                      <span className="si-price">
+                        <b className="num">{fmt(unitOf(l) * l.quantity)}</b>
+                        {compareOf(l) > unitOf(l) && <s className="num">{fmt(compareOf(l) * l.quantity)}</s>}
+                      </span>
+                      <CartForm route="/cart" action={CartForm.ACTIONS.LinesRemove} inputs={{lineIds: [l.id]}}>
+                        <button className="si-del" type="submit" aria-label={`Remove ${l.merchandise.product.title}`} disabled={l.isOptimistic}>
+                          {BIN}
+                        </button>
+                      </CartForm>
+                    </li>
+                  ))}
+                </ul>
+                <dl className="rows sum-count">
+                  <div className="row">
+                    <dt>Total cameras</dt>
+                    <dd className="num">{count}</dd>
+                  </div>
+                </dl>
                 <dl className="rows">
                   {lines.map((l) => (
                     <div className="row" key={`m-${l.id}`}>
@@ -330,7 +400,7 @@ export default function CartPage() {
                     <dd>{fmt(total - subtotal)}</dd>
                   </div>
                   <div className="row">
-                    <dt>Alaro AI Pro, 1 month</dt>
+                    <dt>Alaro AI, 1 month</dt>
                     <dd className="free">Included</dd>
                   </div>
                   <div className="row total">
@@ -365,6 +435,11 @@ export default function CartPage() {
           </div>
         </div>
       </section>
+      {product && (
+        <div className="cart-why">
+          <WhyAlaro product={product} />
+        </div>
+      )}
       <CheckoutSheet
         open={sheetOpen}
         onClose={() => setSheetOpen(false)}
@@ -449,6 +524,16 @@ function SwapForm({line, variant, children}: {line: CartLine; variant?: AlaroVar
   );
 }
 
+/** The cart lists the colours White, Black, Red (as in the design); any other colour keeps its place after them. */
+const COLOUR_ORDER = ['white', 'black', 'red'];
+function byColourOrder<T extends {name: string}>(values: T[]): T[] {
+  const rank = (n: string) => {
+    const i = COLOUR_ORDER.findIndex((c) => n.toLowerCase().includes(c));
+    return i < 0 ? COLOUR_ORDER.length : i;
+  };
+  return values.map((v, i) => ({v, i})).sort((a, b) => rank(a.v.name) - rank(b.v.name) || a.i - b.i).map((x) => x.v);
+}
+
 function Swatches({line, product}: {line: CartLine; product: AlaroProductFragment | null}) {
   const opt = product && colourOption(product.options);
   const current = optionValue(line.merchandise.selectedOptions, COLOUR_RE);
@@ -456,7 +541,7 @@ function Swatches({line, product}: {line: CartLine; product: AlaroProductFragmen
   return (
     <div className="sw">
       <div role="radiogroup" aria-label="Colour">
-        {opt.optionValues.map((v) => {
+        {byColourOrder(opt.optionValues).map((v) => {
           const variant = variantWith(product, line, opt.name, v.name);
           const on = v.name === current;
           return (
@@ -487,7 +572,7 @@ function Packs({line, product, current, fmt}: {line: CartLine; product: AlaroPro
     <div className={`pd-sec pd-packs${line.isOptimistic ? ' is-busy' : ''}`}>
       <p className="pd-label">Choose your pack</p>
       <div className="packs" role="radiogroup" aria-label="Pack size">
-        {opt.optionValues.map((v) => {
+        {byColourOrder(opt.optionValues).map((v) => {
           const variant = variantWith(product, line, opt.name, v.name);
           const info = PACK_INFO[v.name] ?? {note: bundleLabel(v.name)};
           const n = Number(v.name) || 1;
@@ -508,7 +593,6 @@ function Packs({line, product, current, fmt}: {line: CartLine; product: AlaroPro
                   <span className="pk-n">
                     {n} Camera{n === 1 ? '' : 's'}
                   </span>
-                  <span className="pk-note">{info.note}</span>
                   {variant && (
                     <span className="pk-price">
                       <b className="num">{fmt(price)}</b>
@@ -516,7 +600,6 @@ function Packs({line, product, current, fmt}: {line: CartLine; product: AlaroPro
                     </span>
                   )}
                   {compare > price && <span className="pk-save">You save {fmt(compare - price)}</span>}
-                  {n > 1 && <span className="pk-note pk-soon">Bundle discount coming soon</span>}
                   {!on && disabled && <span className="pk-note pk-soon">Sold out</span>}
                 </button>
               )}
@@ -524,6 +607,44 @@ function Packs({line, product, current, fmt}: {line: CartLine; product: AlaroPro
           );
         })}
       </div>
+      <p className="pk-foot">Bundle discount coming soon</p>
+    </div>
+  );
+}
+
+/** "Choose your pack" when the product has no pack option: 1, 2 or 4 cameras, chosen by setting the line's quantity. */
+function QtyPacks({line, unit, compare, fmt}: {line: CartLine; unit: number; compare: number; fmt: (n: number) => string}) {
+  return (
+    <div className={`pd-sec pd-packs${line.isOptimistic ? ' is-busy' : ''}`}>
+      <p className="pd-label">Choose your pack</p>
+      <div className="packs" role="radiogroup" aria-label="Pack size">
+        {(['1', '2', '4'] as const).map((k) => {
+          const n = Number(k);
+          const info = PACK_INFO[k];
+          const on = line.quantity === n;
+          const btn = (
+            <button type={on ? 'button' : 'submit'} className={`pk${info.best ? ' pk-best' : ''}`} role="radio" aria-checked={on}>
+              {info.tag && <span className="pk-tag">{info.tag}</span>}
+              <span className="pk-n">
+                {n} Camera{n === 1 ? '' : 's'}
+              </span>
+              <span className="pk-price">
+                <b className="num">{fmt(unit * n)}</b>
+                {compare > unit && <s className="num">{fmt(compare * n)}</s>}
+              </span>
+              {compare > unit && <span className="pk-save">You save {fmt((compare - unit) * n)}</span>}
+            </button>
+          );
+          return on ? (
+            <div key={k}>{btn}</div>
+          ) : (
+            <CartForm key={k} route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id: line.id, quantity: n}]}}>
+              {btn}
+            </CartForm>
+          );
+        })}
+      </div>
+      <p className="pk-foot">Bundle discount coming soon</p>
     </div>
   );
 }
@@ -805,7 +926,7 @@ function SheetPacks({line, product, current, fmt}: {line: CartLine; product: Ala
     <div className={`cd-sec${line.isOptimistic ? ' is-busy' : ''}`}>
       <p className="cd-label">Packs</p>
       <div className="cd-packs" role="radiogroup" aria-label="Pack size">
-        {opt.optionValues.map((v) => {
+        {byColourOrder(opt.optionValues).map((v) => {
           const variant = variantWith(product, line, opt.name, v.name);
           const n = Number(v.name) || 1;
           const price = amount(variant?.price);

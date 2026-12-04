@@ -159,87 +159,66 @@ export default function initNeverFar(dom: DomScope) {
     })();
   }
   {
-    /* ---- from s36_L9410.js ---- */
-
-    /* two-way audio: words land one by one as she speaks; while her voice plays, the camera's speaker ripples */
+    /* Quietly there, always noticing: the camera in the corner ripples; on the right the moment is highlighted, then kept as a note */
     (() => {
       const sec = document.getElementById('never-far'),
-        l = sec && sec.querySelector('.ta-l');
-      if (!l) return;
-      const t = l.querySelector('.ta-txt'),
-        words = t.dataset.t.split(' '),
-        wait = ms => new Promise(r => dom.setTimeout(r, ms));
-      let seen = false,
-        run = 0;
+        box = sec && sec.querySelector('.nf-kept');
+      if (!box) return;
+      const L = box.querySelector('.nk-l'),
+        R = box.querySelector('.nk-r'),
+        lens = box.querySelector('.nk-lens'),
+        ring = box.querySelector('.nk-ring');
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      /* where a box inside an object-fit: cover image lands, in px (images are centred: object-position 50% 50%) */
+      const cover = (el, [iw, ih], b) => {
+        const W = el.clientWidth,
+          H = el.clientHeight,
+          s = Math.max(W / iw, H / ih),
+          dw = iw * s,
+          dh = ih * s,
+          ox = (W - dw) / 2,
+          oy = (H - dh) / 2;
+        return {x: ox + b[0] * dw, y: oy + b[1] * dh, w: (b[2] - b[0]) * dw, h: (b[3] - b[1]) * dh};
+      };
+      const place = () => {
+        const l = cover(L, [1086, 1448], [638 / 1086, 684 / 1448, 678 / 1086, 684 / 1448]);
+        lens.style.setProperty('--lx', l.x + 'px');
+        lens.style.setProperty('--ly', l.y + 'px');
+        lens.style.setProperty('--lr', Math.max(10, l.w) + 'px');
+        const r = cover(R, [1500, 996], [0.42, 0.16, 0.67, 0.66]);
+        Object.assign(ring.style, {left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px'});
+      };
+      place();
+      new dom.ResizeObserver(place).observe(box);
+      let run = 0,
+        seen = false;
+      const wait = ms => new Promise(r => dom.setTimeout(r, ms));
       async function loop() {
         const id = ++run,
-          ok = () => id === run && seen && document.documentElement.classList.contains('v2');
+          ok = () => id === run && seen;
         while (ok()) {
-          l.dataset.st = 'idle';
-          t.innerHTML = '';
-          sec.classList.remove('ta-on');
+          box.dataset.st = 'idle';
           await wait(700);
           if (!ok()) return;
-          t.innerHTML = words.map(w => '<span>' + w + '</span>').join(' '); /* the whole line is laid out, hidden, so nothing shifts */
-          const ws = [...t.children];
-          l.dataset.st = 'talk';
-          sec.classList.add('ta-on');
-          await wait(250);
-          for (let i = 0; i < ws.length; i++) {
-            ws[i].classList.add('on');
-            await wait(170 + i % 3 * 30);
-            if (!ok()) return;
-          }
-          await wait(900);
+          box.dataset.st = 'ring';
+          await wait(1600);
           if (!ok()) return;
-          l.dataset.st = 'said';
-          await wait(1300);
-          sec.classList.remove('ta-on');
-          await wait(900);
-          if (!ok()) return;
-          l.dataset.st = 'out';
-          await wait(600);
+          box.dataset.st = 'done';
+          await wait(7200);
         }
       }
       new dom.IntersectionObserver(es => es.forEach(e => {
         const was = seen;
         seen = e.isIntersecting;
+        if (reduce.matches) {
+          box.dataset.st = 'done';
+          return;
+        }
         if (seen && !was) loop();
         if (!seen) run++;
       }), {
         threshold: 0.35
-      }).observe(sec.querySelector('.nf-talk'));
-    })();
-  }
-  {
-    /* ---- from s44_L10090.js ---- */
-
-    /* the camera speaks the reminder: the label at the camera follows her words and the left tile's timing */
-    (() => {
-      const sec = document.getElementById('never-far');
-      if (!sec) return;
-      const l = sec.querySelector('.ta-l'),
-        r = sec.querySelector('.ta-r'),
-        src = l && l.querySelector('.ta-txt');
-      if (!r || !src) return;
-      const say = document.createElement('div');
-      say.className = 'ta-say';
-      say.setAttribute('aria-hidden', 'true');
-      say.dataset.st = 'idle';
-      say.innerHTML = '<i class="ta-say-ic"><svg viewBox="0 0 24 24"><path d="M17.2 9.8L16.6 9.5 15.6 9.4 15.3 9.2 15.1 8.9 15.0 7.8 14.7 7.2 14.1 6.5 13.3 6.1 12.4 5.9 11.6 6.1 10.8 6.5 10.2 7.2 11.8 10.8 12.4 10.2 13.7 11.4ZM7.6 14.3L8.3 14.6 9.3 14.7 9.6 14.8 9.8 15.2 9.9 16.3 10.2 16.9 10.8 17.5 11.5 18.0 12.4 18.1 13.3 18.0 14.1 17.5 14.7 16.9 13.0 13.3 12.4 13.9 11.2 12.6Z" fill="#fff"/><path d="M9.8 8.8L9.7 9.1 9.4 9.3 8.3 9.5 7.5 9.8 6.9 10.4 6.5 11.0 6.3 11.9 6.5 12.9 6.9 13.7 7.6 14.3 11.2 12.6 10.6 12.0 11.8 10.8 10.2 7.2 9.9 8.0ZM14.7 16.8L15.0 16.2 15.1 15.2 15.3 14.9 15.6 14.7 16.7 14.6 17.3 14.3 17.9 13.7 18.4 12.9 18.5 12.0 18.4 11.2 17.9 10.4 17.3 9.8 13.7 11.4 14.3 12.0 13.0 13.3Z" fill="#fff" fill-opacity=".72"/></svg></i><span class="ta-say-t"></span>';
-      r.appendChild(say);
-      const t = say.querySelector('.ta-say-t');
-      const sync = () => {
-        say.dataset.st = l.dataset.st || 'idle';
-        t.innerHTML = src.innerHTML || src.dataset.t || '';
-      };
-      sync();
-      new dom.MutationObserver(sync).observe(l, {
-        attributes: true,
-        attributeFilter: ['data-st', 'class'],
-        subtree: true,
-        childList: true
-      });
+      }).observe(box);
     })();
   }
 }

@@ -11,7 +11,7 @@
   }
   @media (max-width: 1279px) { .sto { --pad-x: 80px; } }
   @media (max-width: 1023px) { .sto { --pad-x: 40px; } }
-  @media (max-width: 639px)  { .sto { --pad-x: 16px; --nav-h: 64px; } }
+  @media (max-width: 639px)  { .sto { --pad-x: 20px; --nav-h: 64px; } }
   .sto *, .sto *::before, .sto *::after { box-sizing: border-box; }
   .sto { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + 16px); }
   .sto { margin: 0; background: #ffffff; color: var(--ink); font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; -webkit-font-smoothing: antialiased; overflow-x: clip; overflow-x: clip; }
@@ -49,7 +49,7 @@
   }
   @media (max-width: 1279px) { .sto .ec, .sto .ft { --pad-x: 80px; --pad-y: 104px; } }
   @media (max-width: 1023px) { .sto .ec, .sto .ft { --pad-x: 40px; --pad-y: 88px; } }
-  @media (max-width: 639px)  { .sto .ec, .sto .ft { --pad-x: 16px; --pad-y: 72px; } }
+  @media (max-width: 639px)  { .sto .ec, .sto .ft { --pad-x: 20px; --pad-y: 72px; } }
   /* ---------- Footer ---------- */
   .sto .ft { position: relative; z-index: 1; overflow: hidden; background: var(--night); color: var(--cream);
     padding: clamp(56px, 6vw, 88px) max(var(--pad-x), env(safe-area-inset-right, 0px)) 0 max(var(--pad-x), env(safe-area-inset-left, 0px)); }
@@ -518,7 +518,7 @@
   .sto .cu-page { --page-x: 120px; padding: calc(env(safe-area-inset-top, 0px) + 168px) max(var(--page-x), env(safe-area-inset-right, 0px)) clamp(88px, 8vw, 120px) max(var(--page-x), env(safe-area-inset-left, 0px)); }
   @media (max-width: 1279px) { .sto .cu-page { --page-x: 80px; } }
   @media (max-width: 1023px) { .sto .cu-page { --page-x: 40px; } }
-  @media (max-width: 639px)  { .sto .cu-page { --page-x: 16px; } }
+  @media (max-width: 639px)  { .sto .cu-page { --page-x: 20px; } }
   .sto .cu { display: grid; grid-template-columns: minmax(0, 427fr) minmax(0, 773fr); align-items: start; }
   .sto .cu-intro { padding-right: 32px; }
   .sto .cu-intro h1 { margin: 0; font-size: clamp(2.25rem, 1.1rem + 2.6vw, 3.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.045em; color: #111111; }

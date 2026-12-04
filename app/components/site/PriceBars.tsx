@@ -25,7 +25,7 @@ export function V2Bar({product}: {product: AlaroProductFragment}) {
   const notify = useNotify();
   useDomBehaviour(ref, initV2Bar, 'V2Bar');
   return (
-    <div className="v2bar" id="v2bar" role="region" aria-label="Pre-book alaro" ref={ref}>
+    <div className="v2bar" id="v2bar" role="region" aria-label="Pre-order alaro" ref={ref}>
       <span className="v2b-thumb" aria-hidden="true">
         <SiteImage alt="" src="/fhp/24-784fd5ab96.png" />
       </span>
@@ -35,7 +35,7 @@ export function V2Bar({product}: {product: AlaroProductFragment}) {
         <small className="px-gst">Inclusive of 18% GST</small>
       </span>
       {variant?.availableForSale ? (
-        <BuyButton variantId={variant.id} selectedVariant={variant} className="v2b-btn" label="Pre-book now" onAdded={open} bare />
+        <BuyButton variantId={variant.id} selectedVariant={variant} className="v2b-btn" label="Pre-order now" onAdded={open} bare />
       ) : (
         // the colour chosen on the page is sold out: Notify me, as on the static site
         <span className="so-row">
@@ -67,7 +67,7 @@ export function ProductBar({product}: {product: AlaroProductFragment}) {
         <small className="px-gst">Inclusive of 18% GST</small>
       </span>
       {variant?.availableForSale ? (
-        <BuyButton variantId={variant.id} selectedVariant={variant} className="pp-buynow" label="Buy now" onAdded={open} bare />
+        <BuyButton variantId={variant.id} selectedVariant={variant} className="pp-buynow" label="Pre-order now" onAdded={open} bare />
       ) : (
         // the colour chosen on the page is sold out: Notify me, as on the static site
         <span className="so-row">

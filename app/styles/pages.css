@@ -252,6 +252,8 @@ html.on-product #p-fx { overflow-x: clip; }
 .v2b-price, .pp-bar-txt { flex: none; min-width: max-content; }
 .v2b-price .px-gst, .pp-bar-txt .px-gst, .v2b-price strong { white-space: nowrap; }
 .v2b-btn, .pp-bar .pp-buynow { white-space: nowrap; }
+/* the home bar's button is a real <button>: drop the browser's default 2px outset border */
+.v2bar .v2b-btn { border: 0; -webkit-appearance: none; appearance: none; font-family: inherit; cursor: pointer; }
 @media (max-width: 640px) {
   /* the bar fits its content; the button stays compact instead of stretching */
   html.v2:not(.on-product) .v2bar, html.on-product .pp-bar { max-width: calc(100% - 24px); box-sizing: border-box; gap: 10px; }
@@ -360,10 +362,12 @@ html.on-product #p-fx { overflow-x: clip; }
 
 /* the app card */
 #p-plans .plan-app { max-width: 980px; margin: 18px auto 0; box-sizing: border-box; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding: 14px 28px 14px 28px; border: 1px solid #ECE8E2; border-radius: 22px; background: #ffffff; }
-#p-plans .plan-phone { width: 64px; height: 124px; margin: -4px 0; box-sizing: border-box; padding: 4px; border-radius: 14px; background: #1a1a1a; box-shadow: 0 18px 26px -16px rgb(0 0 0 / .45); }
-#p-plans .plan-screen { height: 100%; border-radius: 10px; background: #FFF4EA; display: grid; place-items: center; align-content: center; gap: 8px; }
-#p-plans .plan-qr { width: 36px; height: 36px; fill: #111111; }
-#p-plans .plan-brand { font-size: 9px; font-weight: 600; color: #FF6400; letter-spacing: -0.02em; }
+#p-plans .plan-phone { position: relative; flex: none; width: 76px; height: 150px; box-sizing: border-box; margin: -6px 0; border: 2.5px solid #1C1A18; border-radius: 20px; background: #FDF3EA;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 18px 22px -12px rgb(0 0 0 / .4); }
+#p-plans .plan-island { position: absolute; top: 7px; left: 50%; translate: -50% 0; width: 24px; height: 7px; border-radius: 999px; background: #1C1A18; }
+#p-plans .plan-qr-tile { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 9px; background: #ffffff; }
+#p-plans .plan-qr { width: 38px; height: 38px; fill: #111111; }
+#p-plans .plan-brand { width: 34px; height: 10px; }
 #p-plans .plan-app-txt h3 { margin: 0; font-size: clamp(18px, 1.5vw, 22px); font-weight: 400; letter-spacing: -0.04em; }
 #p-plans .plan-app-txt p { margin: 4px 0 0; font-size: 12.5px; color: rgb(17 17 17 / .6); }
 #p-plans .plan-stores { display: flex; gap: 8px; }
@@ -410,7 +414,7 @@ html.on-product #p-fx { overflow-x: clip; }
 /* header row */
 #p-why .why-t thead th { height: 220px; vertical-align: top; border-bottom: 1px solid #ECEAE6; }
 #p-why .why-t thead .why-f { padding: 146px 0 0 18px; font-size: 24px; font-weight: 600; line-height: 20px; letter-spacing: -0.02em; }
-#p-why .why-t thead .why-a { border: 1px solid #EFD9C5; border-bottom: 0; border-radius: 26px 26px 0 0; overflow: hidden; }
+#p-why .why-t thead .why-a { border: 1px solid #EFD9C5; border-bottom: 1px solid #EFD9C5;   /* the line above Price runs through the alaro column too */ border-radius: 26px 26px 0 0; overflow: hidden; }
 #p-why .why-pic { display: flex; justify-content: center; height: 128px; padding-top: 18px; box-sizing: border-box; background: #F5E0CD; }
 #p-why .why-pic img { width: 65px; height: 92px; object-fit: cover; }
 #p-why .why-brand { display: flex; flex-direction: column; align-items: center; gap: 7.5px; padding-top: 18px; }
@@ -462,5 +466,53 @@ html.on-product #p-fx { overflow-x: clip; }
 /* plans: the table and the app card a little wider than first built (980px), centred */
 #p-plans .plan-card, #p-plans .plan-app { max-width: 1120px; }
 
-/* Footer: the big alaro wordmark in solid cream, not the faint 7% tint */
-.fp-ft-mark { color: #FEF7EA !important; }
+
+/* ---------- Phones: plans + "why Alaro" tables reflowed (no wasted first column, no 3-line labels) ---------- */
+@media (max-width: 760px) {
+  /* plans: header = title on top, then the two plans as equal halves */
+  #p-plans { padding-inline: 12px; }
+  #p-plans .plan-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #p-plans .plan-head > .plan-intro { padding: 24px 16px 18px; }
+  #p-plans .plan-head > .plan-standard { grid-column: 1; border-left: 0; }
+  #p-plans .plan-head > .plan-premium { grid-column: 2; }
+  #p-plans .plan-head > :not(.plan-intro) { justify-content: flex-start; padding: 16px 12px; }
+  #p-plans .plan-name { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 40px; font-size: 14px; }
+  #p-plans .plan-cta { margin-top: auto; }
+  /* feature rows: the label sits across the top, the two values below line up with the plan columns */
+  #p-plans .plan-row:not(.plan-head):not(.plan-group) > [role="rowheader"] { grid-column: 1 / -1; padding: 12px 16px 2px; font-size: 13px; color: rgb(17 17 17 / .75);
+    background: #ffffff; overflow-wrap: anywhere; }
+  #p-plans .plan-row:not(.plan-head):not(.plan-group) > [role="cell"] { padding: 6px 12px 12px; font-size: 13px; }
+  #p-plans .plan-group > :first-child { padding: 10px 16px; }
+  #p-plans .plan-row > [role="cell"] { min-width: 0; overflow-wrap: anywhere; }
+  #p-plans .plan-row:not(.plan-head) > .plan-premium { background: transparent; }
+  #p-plans .plan-price span { white-space: normal; }
+  /* app card: a smaller phone mock-up so the text gets the room */
+  #p-plans .plan-app { gap: 14px; padding: 14px 16px 16px; }
+  #p-plans .plan-phone { width: 54px; height: 106px; margin: 0; border-width: 2px; border-radius: 15px; gap: 6px; box-shadow: 0 12px 16px -10px rgb(0 0 0 / .35); }
+  #p-plans .plan-island { top: 5px; width: 18px; height: 5px; }
+  #p-plans .plan-qr-tile { width: 36px; height: 36px; border-radius: 7px; }
+  #p-plans .plan-qr { width: 27px; height: 27px; }
+  #p-plans .plan-brand { width: 26px; height: 8px; }
+  #p-plans .plan-app-txt h3 { font-size: 18px; }
+  #p-plans .plan-app-txt p { font-size: 12.5px; }
+
+  /* why Alaro: two equal columns with a small gutter; each Alaro answer is its own rounded card */
+  #p-why { padding-inline: 14px; }
+  #p-why .why-t thead tr, #p-why .why-t tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
+  #p-why .why-t thead .why-a { border: 1px solid #EFD9C5; border-radius: 20px; }
+  #p-why .why-t thead .why-o { border-bottom: 0; }
+  #p-why .why-t tbody th { padding: 18px 2px 8px; font-size: 11.5px; }
+  #p-why .why-t tbody td { min-height: 0; padding: 12px !important; font-size: 13.5px; }
+  #p-why .why-t tbody .why-a { border: 1px solid #EFD9C5; border-radius: 14px !important; }
+  #p-why .why-t tbody .why-o { border-bottom: 0; padding-left: 4px !important; }
+  #p-why .why-o .why-c { gap: 8px; }
+}
+
+/* Why Alaro: "4MP Wi-Fi Camera" under each name and a Price row first (product page and cart) */
+#p-why.why-cart .why-brand small, #p-why.why-cart .why-t thead .why-o small { display: block; font-size: 13px; line-height: 18px; color: #85827A; letter-spacing: 0; text-transform: none; }
+#p-why.why-cart .why-t thead .why-o small { margin-top: 6px; }
+#p-why.why-cart .why-price .why-a b { font-weight: 600; }
+#p-why.why-cart .why-price .why-o { color: #85827A; }
+#p-why.why-cart .why-price .why-a .why-c { padding-left: 34px; }
+#p-why.why-cart .why-price .why-o .why-c { padding-left: 34px; }
+@media (max-width: 640px) { #p-why.why-cart .why-price :is(.why-a, .why-o) .why-c { padding-left: 0; } }
