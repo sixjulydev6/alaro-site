@@ -111,7 +111,7 @@ export function Plans() {
           ))}
         </div>
         {GROUPS.map((g) => (
-          <div key={g.name} role="rowgroup">
+          <div key={g.name} role="rowgroup" data-plan-group={g.name}>
             <div className="plan-row plan-group" role="row">
               <div role="rowheader">
                 <GroupIcon>{g.icon}</GroupIcon>
@@ -121,7 +121,7 @@ export function Plans() {
               <div className="plan-premium" aria-hidden="true" />
             </div>
             {g.rows.map(([label, s, pr]) => (
-              <div key={label} className="plan-row" role="row">
+              <div key={label} className="plan-row" role="row" data-plan-feature={label}>
                 <div role="rowheader">{label}</div>
                 <div className="plan-standard" role="cell">
                   <Value v={s} plan="Standard" />

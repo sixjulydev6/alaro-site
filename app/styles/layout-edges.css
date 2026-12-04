@@ -4,7 +4,10 @@
    Loaded after alaro.css; !important because the original rules are long, high-specificity selectors. */
 :root {
   --edge: clamp(24px, 7.64vw, 110px);
+  --lower-section-edge: clamp(24px, 8.33vw, 120px);
 }
+
+#pick .cap h3 { font-size: 37.6px !important; }
 
 /* The page is hidden by an inline style in root.tsx until this last stylesheet applies (no unstyled flash). */
 html {
@@ -13,83 +16,112 @@ html {
 }
 
 @media (min-width: 1024px) {
+  #memories #mem-h { font-size: 56px !important; }
+  #memories .mem-eyebrow { font-size: 13px !important; }
+
   /* For the people and places you love */
-  #pick .pick { padding-inline: var(--edge) !important; max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+  #pick .pick { padding-inline: clamp(24px, 8.33vw, 120px) !important; max-width: none !important; margin-inline: 0 !important; width: auto !important; }
 
   /* Alaro Memories: the text starts on the edge, the card stack ends on it */
   /* measured from the screen edge: the section sits 10px in (the page padding) */
-  #memories { padding-inline: calc(var(--edge) - 10px) !important; }
+  #memories { padding-inline: calc(var(--edge) - 10px) !important; padding-left: clamp(24px, 8.33vw, 120px) !important; }
   #memories .mem-text { padding-left: 0 !important; }
   /* the tilted right card stops ~7% short of the stack's box: shift the stack so the card's corner lands on the edge */
   #memories .mem-stack { justify-self: end !important; translate: 7.4% 0; }
 
   /* Small camera. Notices everything: the bento grid */
-  #features .ft-body { padding-inline: var(--edge) !important; }
+  #features .ft-body { padding-inline: clamp(24px, 8.33vw, 120px) !important; }
   #features #bento-h { width: auto !important; max-width: none !important; margin-inline: 0 !important; width: auto !important; }
 
   /* Introducing the alaro AI */
-  #ai-intro .aii-card { padding-inline: var(--edge) !important; }
+  #ai-intro .aii-card { padding-inline: clamp(24px, 8.33vw, 120px) !important; }
+  #ai-intro .aii-card { padding-top: clamp(72px, 8.33vw, 120px) !important; }
   #ai-intro .aii-grid { max-width: none !important; }
 
   /* Every moment: the header block (the pinned row itself is centred by design) */
   #every-moment .ak-top { padding-inline: var(--edge) !important; }
 
-  /* Never far from home */
-  /* measured from the screen edge (the section sits 10px in): heading, text and the photo card all 110px in */
-  #never-far .nf-top { padding-inline: calc(var(--edge) - 10px) !important; }
-  html.v2 #never-far .nf-kept { margin-inline: calc(var(--edge) - 10px) !important; }
-  #never-far .nf-talk { margin-inline: var(--edge) !important; }
+  /* Never far from home: the heading block uses 110px; image cards and talk copy keep the 79.19px inset. */
+  #never-far { --nf-edge: clamp(24px, 5.5vw, 79.19px); }
+  #never-far .nf-top { padding-inline: var(--edge) !important; }
+  html.v2 #never-far .nf-kept { margin-inline: var(--nf-edge) !important; }
+  #never-far .nf-talk { margin-inline: var(--nf-edge) !important; }
 
   /* Every colour is a vibe */
-  #v1-colour { padding-inline: var(--edge) !important; }
+  #v1-colour { padding: 120px 220px !important; }
   #v1-colour .v1c-wrap { max-width: none !important; }
 
   /* Stories from real life */
-  #v1-stories { padding-inline: var(--edge) !important; }
+  #v1-stories { padding-block: 120px !important; padding-inline: var(--lower-section-edge) !important; }
   #v1-stories .v1s-row { max-width: none !important; }
 
   /* A little more about the camera (journal) */
-  #journal { padding-inline: var(--edge) !important; }
+  #journal { padding: 120px !important; }
   #journal .jn-in { width: auto !important; max-width: none !important; }
 
   /* Frequently asked questions */
-  /* measured from the screen edge, not the box: the box sits 20px in (10px page padding + 10px margin) */
-  #fp-faq { padding-inline: calc(var(--edge) - 20px) !important; }
+  #fp-faq { padding-inline: var(--lower-section-edge) !important; }
+  #fp-faq { padding-top: 120px !important; }
   #fp-faq .fp-fq-in { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
 
   /* Footer */
-  #foot { padding-inline: var(--edge) !important; }
+  #foot { padding-inline: var(--lower-section-edge) !important; }
   #foot .fp-ft-top, #foot .fp-ft-legal { width: auto !important; max-width: none !important; }
+}
+
+/* The centered "Watching over the ones you love" heading leaves 440px on either side at 1440px. */
+@media (min-width: 1280px) {
+  html.v2 #every-moment .ak-title { width: 560px; max-width: 100%; }
 }
 
 /* The product page (and pre-order) on the same edge as the homepage: every section's heading and content start
    var(--edge) from the section's own edge. "See more, miss less" (the phone mock-up) stays centred by design. */
 @media (min-width: 1024px) {
   /* For the people and places you love: heading and the sideways row (cards still run off the right edge) */
-  html.on-product #p-places { --plx: var(--edge) !important; }
+  html.on-product #p-places { --plx: var(--edge) !important; padding-top: 120px !important; }
   html.on-product #p-places .pp-pl-head,
-  html.on-product #p-places .pp-pl-row { padding-inline: var(--edge) !important; scroll-padding-inline: var(--edge) !important; }
+  html.on-product #p-places .pp-pl-row { padding-inline: 100px !important; padding-left: 120px !important; scroll-padding-inline: 100px !important; scroll-padding-left: 120px !important; }
 
   /* Made for every room */
   html.on-product #p-near { padding-inline: var(--edge) !important; }
   html.on-product #p-near .pn-in { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
 
   /* Small camera. Big on detail. */
-  html.on-product #p-fx .fx-in { padding-inline: var(--edge) !important; }
+  html.on-product #p-fx .fx-in { padding-top: 120px !important; padding-left: 120px !important; padding-right: 137px !important; }
+
+  /* See more, miss less: reduce the phone frame's centered side inset by 15px on each side. */
+  html.on-product #p-wide .pw-ph-box { width: min(1108px, 100%); }
+  html.on-product #p-wide #pw-ph { width: 100%; }
 
   /* Product details (specs tabs) */
-  html.on-product #p-specs { padding-inline: var(--edge) !important; }
+  html.on-product #p-specs { padding-inline: clamp(48px, 8.33vw, 120px) !important; }
 
   /* Every colour is a vibe */
-  html.on-product #p-camera { padding-inline: var(--edge) !important; }
+  html.on-product #p-camera { padding-inline: clamp(48px, 15.28vw, 220px) !important; }
   html.on-product #p-camera .v1c-wrap { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
 
   /* Your footage stays yours (privacy card) */
-  html.on-product #p-privacy { padding-inline: var(--edge) !important; }
+  html.on-product #p-privacy { padding-block: 120px !important; padding-inline: clamp(24px, 15.28vw, 220px) !important; }
   html.on-product #p-privacy .pv2 { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
 
   /* Frequently asked questions */
-  html.on-product #p-faq { padding-inline: var(--edge) !important; }
+  html.on-product #p-faq { padding-inline: var(--edge) !important; padding-top: 120px !important; }
+
+  /* Plans and the five sections below it: 120px top and bottom only. */
+  html.on-product #p-plans,
+  html.on-product #p-why,
+  html.on-product #p-near,
+  html.on-product #p-camera,
+  html.on-product #p-specs,
+  html.on-product #p-faq { padding-block: 120px !important; }
+
+  /* Plans and the comparison table below it: 190px left/right at 1440px. */
+  html.on-product #p-plans { padding-inline: clamp(48px, 13.2vw, 190px) !important; }
+  html.on-product #p-plans .plan-card,
+  html.on-product #p-plans .plan-app { max-width: none !important; }
+
+  html.on-product #p-why { padding-inline: clamp(48px, 13.2vw, 190px) !important; }
+  html.on-product #p-why .why-t { max-width: none !important; }
   html.on-product #p-faq .fp-fq-in { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
 }
 
@@ -133,6 +165,11 @@ html {
 #every-moment:not(.scroll) .ak-card:not(.on),
 #pick .slide:not(.active) { cursor: pointer !important; }
 :is(.fam, .biz) .zw, :is(.fam, .biz) .zw .zw-send { cursor: pointer !important; }
+
+/* Homepage sections already sit inside main's 10px gutter; remove their extra 10px side margins. */
+html:not(.on-product) main > :is(#pick, #features, #ai-intro, #v1-colour, #v1-stories, #journal, #fp-faq) {
+  margin-inline: 0 !important;
+}
 
 /* Phones: every homepage section keeps its content 20px in from its own left and right edge,
    and pill labels (tabs, buttons) never break onto two lines. */
@@ -196,7 +233,6 @@ html {
 /* Phones: every card on every page sits exactly 10px from the screen edge (the page already gives 10px,
    so the cards drop their own extra 10px side margin); text stays 20px inside each card. */
 @media (max-width: 639px) {
-  main > :is(#pick, #features, #ai-intro, #v1-colour, #v1-stories, #journal, #fp-faq) { margin-inline: 0 !important; }
   :is(.fam, .biz) > section:is(.v1-colour, #fp-faq, .fp-fq) { margin-inline: 10px !important; }
   .sto .as-q1, .sto .as-q2, .sto .as-how, .sto .as-team, .sto .as-team2 { margin-inline: 10px !important; }
   .sto .as-q2-card { left: 0 !important; right: 0 !important; }
@@ -217,9 +253,26 @@ html {
 
 /* Family + Business "More ways alaro fits your day": same 110px (var(--edge)) side padding as the other sections, grid fills it */
 @media (min-width: 1024px) {
+  .fam > section#uses { padding-inline: clamp(24px, 8.34vw, 120px) !important; }
+  .fam > section#uses .uc-head { padding-top: 120px !important; }
+  .fam #ask { padding-inline: clamp(48px, 15.28vw, 220px) !important; }
+  .fam #day-view .pv2 { max-width: 1010px !important; }
+  .fam #install { padding: clamp(80px, 8.333333vw, 120px) !important; }
+  .biz #ask { padding-inline: clamp(48px, 15.28vw, 220px) !important; }
+  .biz > section#uses { padding: 120px !important; }
+  .biz #day-view .pv2 { max-width: 1000px !important; }
+  .biz #install { padding: clamp(80px, 8.333333vw, 120px) !important; }
+  .biz #stories { --pad-x: 120px !important; --pad-y: 120px !important; padding-top: 120px !important; }
+  .biz #stories .fs-band { padding-bottom: 120px !important; }
   :is(.fam, .biz) > section#more { padding-inline: var(--edge) !important; }
+  .fam > section#more { padding-inline: clamp(24px, 8.34vw, 120px) !important; }
+  .biz > section#more { padding: 120px !important; }
   :is(.fam, .biz) #more .mf-grid { max-width: none !important; }
 }
+
+/* Keep the Family stories heading visible if its scroll-reveal behavior has not initialized. */
+.fam #stories #fs-title { opacity: 1; transform: none; }
+.biz #stories #fs-title { opacity: 1; transform: none; }
 
 /* Phones: no single word left alone on the last line. Headings balance their lines ("Ask, and alaro / finds it.");
    body copy wraps "pretty" so at least two words carry over. */

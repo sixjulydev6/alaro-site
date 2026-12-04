@@ -623,7 +623,8 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
     const hy = Math.max(64, Math.min(110, VH * .09)), hh = head.offsetHeight, top = hy + hh + 36;
     const heroW = +(document.getElementById('top')?.dataset.w1 || 0);
     const bw = heroW ? Math.min(heroW, W) : Math.min(980, W - 48, Math.max(320, (VH - 200) * 16 / 9)), bh = bw * 9 / 16, bx = (W - bw) / 2;
-    stage.style.height = Math.ceil(top + bh + Math.max(56, Math.min(96, VH * .08))) + 'px';
+    const bottom = matchMedia('(min-width: 1024px)').matches ? 72 : Math.max(56, Math.min(96, VH * .08));
+    stage.style.height = Math.ceil(top + bh + bottom) + 'px';
     stage.style.setProperty('--hy', hy + 'px');
     stage.style.setProperty('--bx', lerp(0, bx, e) + 'px'); stage.style.setProperty('--by', lerp(0, top, e) + 'px');
     stage.style.setProperty('--bw', lerp(W, bw, e) + 'px'); stage.style.setProperty('--bh', lerp(H, bh, e) + 'px'); stage.style.setProperty('--br', lerp(0, 28, e) + 'px');
