@@ -31,11 +31,10 @@ export function V2Bar({product}: {product: AlaroProductFragment}) {
       </span>
       <span className="v2b-price">
         <strong>{formatMoney(price)}</strong>
-        {compare && <s>MRP {formatMoney(compare)}</s>}
-        <small className="px-gst">Inclusive of 18% GST</small>
+        <small className="px-gst">Inclusive of GST</small>
       </span>
       {variant?.availableForSale ? (
-        <BuyButton variantId={variant.id} selectedVariant={variant} className="v2b-btn" label="Pre-order now" onAdded={open} bare />
+        <BuyButton variantId={variant.id} selectedVariant={variant} className="v2b-btn" label="Pre-order" onAdded={open} bare />
       ) : (
         // the colour chosen on the page is sold out: Notify me, as on the static site
         <span className="so-row">

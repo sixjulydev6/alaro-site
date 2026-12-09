@@ -33,15 +33,20 @@ export function Memories() {
       <div className="mem-text">
         <p className="mem-eyebrow">Alaro Memories</p>
         <h2 id="mem-h">
-          The moments
+          Moments
           <br />
-          you love,
+          worth keeping,
           <br />
           ready to share.
         </h2>
         <p className="mem-body">
-          From your child’s first steps to the little moments you never want to miss, Alaro brings them together into
-          memories you can revisit and share with the people who matter.
+          From first steps to a day out with the pet,
+          <br className="mem-body-break" />
+          Alaro saves the best parts of your day as
+          <br className="mem-body-break" />
+          memories. Watch them again anytime, and
+          <br className="mem-body-break" />
+          share them with whoever you choose.
         </p>
       </div>
       <div className="mem-stack" aria-hidden="true">

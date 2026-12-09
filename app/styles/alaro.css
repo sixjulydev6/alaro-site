@@ -1256,6 +1256,7 @@
   }
   .mc-tag i:not(.sto *) { width: 9px; height: 9px; border-radius: 50%; background: var(--orange); }
   .mc-tag span:not(.sto *) { transition: opacity .2s ease; }
+  html.v2:not(.on-product) #mc-tag { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     .v2 .mc-track:not(.sto *) { height: auto; }
     .mc-stage:not(.sto *) { position: relative; top: 0; height: 80svh; }
@@ -2687,9 +2688,8 @@ html.v2 #features .ft-fly { display: none !important; }
   html.v2 #ai-intro .aii-p { color: rgb(255 255 255 / .88); }
   html.v2 #ai-intro .aii-grid:not(.aii-biz) { max-width: 1180px; margin: clamp(36px, 3.4vw, 48px) auto 0; }
   @media (min-width: 861px) {
-    html.v2 #ai-intro .aii-grid:not(.aii-biz) { grid-template-columns: 378fr 368fr 378fr; gap: clamp(12px, 1.95vw, 28px); }
-    html.v2 #ai-intro .aii-grid:not(.aii-biz) .t-night { margin-top: 2.9%; }
-    html.v2 #ai-intro .aii-grid:not(.aii-biz) .t-day { margin-top: 10.85%; }
+    html.v2 #ai-intro .aii-grid:not(.aii-biz) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.95vw, 28px); }
+    html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile { aspect-ratio: 502 / 556; margin-top: 0; }
   }
   .aii-tile .v-s { display: none; }
   html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile:is([data-st="up"], [data-st="note"]) .v-b { opacity: 1; transform: scale(1); }
@@ -3894,6 +3894,7 @@ html.v2 #never-far .nf-kept { margin: 0 clamp(16px, 5.5vw, 79.2px); display: gri
 .mem-eyebrow { margin: 0 0 14px; font-size: 14px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: #E2682A; }
 #memories h2 { margin: 0; font-size: clamp(2.25rem, 1.4rem + 2.9vw, 4.25rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.045em; }
 .mem-body { margin: clamp(24px, 3vw, 44px) 0 0; max-width: 36ch; font-size: clamp(1rem, .9rem + .3vw, 1.25rem); line-height: 1.6; color: var(--ink-soft); }
+@media (max-width: 1023px) { .mem-body-break { display: none; } }
 .mem-stack { position: relative; width: min(100%, 620px); aspect-ratio: 620 / 540; justify-self: center; }
 .mem-card { position: absolute; margin: 0; width: 59%; aspect-ratio: 364 / 455; border-radius: 34px; overflow: hidden; background: #2a1a10;
   box-shadow: 0 30px 50px -30px rgb(30 15 0 / .55), 0 2px 6px rgb(30 15 0 / .08);

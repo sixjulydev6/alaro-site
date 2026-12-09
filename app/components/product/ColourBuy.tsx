@@ -210,7 +210,7 @@ export function ColourBuy({product, mode}: {product: AlaroProductFragment; mode:
                   selectedVariant={variant}
                   quantity={units}
                   className="v1c-buy"
-                  label="Pre-order now"
+                  label={isHome ? 'Buy now' : 'Pre-order now'}
                   onAdded={() => {
                     open();
                     const toast = bridge.__ppToast as ((m: string) => void) | undefined;

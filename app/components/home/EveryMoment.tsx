@@ -175,10 +175,10 @@ export function EveryMoment() {
               {" "}
               <div className="ak-txt">
                 <h3>
-                  The week’s best moments, kept
+                  The Saturday you’d have forgotten.
                 </h3>
                 <p>
-                  alaro picks out the laughs and the time spent together, and gathers them for you to relive in a tap.
+                  Papa built with building blocks. Dadi told a story, the dog stole a sock. Everyone was in the room and nobody was holding a phone. Alaro saves the best of it, so you’re not the one filming.
                 </p>
               </div>
             </li>
@@ -225,10 +225,10 @@ export function EveryMoment() {
               {" "}
               <div className="ak-txt">
                 <h3>
-                  A stranger at the door? You’ll know.
+                  Someone’s at the gate. Do you know them?
                 </h3>
                 <p>
-                  alaro knows your family’s faces, even in the dark, and tells you when someone it doesn’t recognise turns up.
+                  Alaro knows the faces you’ve added: family, the milkman, the neighbour’s son. When someone it doesn’t know stops at your gate after dark, you hear about it with a clear look at them. When it’s someone it does know, it just tells you who.
                 </p>
               </div>
             </li>
@@ -313,10 +313,10 @@ export function EveryMoment() {
               {" "}
               <div className="ak-txt">
                 <h3>
-                  Help, the moment someone falls
+                  Know about a fall as it happens.
                 </h3>
                 <p>
-                  If someone falls and doesn’t get up, alaro alerts you and your emergency contacts, with the clip to see what happened.
+                  Papa lives alone now. If he goes down and doesn’t get up, Alaro tells you and the people you’ve named and sends the clip, so whoever is closest can get there. You can talk to him through the camera meanwhile.
                 </p>
               </div>
             </li>
@@ -370,10 +370,10 @@ export function EveryMoment() {
               {" "}
               <div className="ak-txt">
                 <h3>
-                  Hears the baby before you do
+                  The cry you couldn’t hear.
                 </h3>
                 <p>
-                  When crying doesn’t settle, alaro lets you know right away, even if you’re in another room or away from home.
+                  The mixer’s on, the door’s shut and the nursery is two rooms away. Alaro tells you when the crying isn’t settling on its own, so you go in because he needs you, not because you keep checking. Ordinary fussing doesn’t buzz your phone.
                 </p>
               </div>
             </li>
@@ -494,10 +494,10 @@ export function EveryMoment() {
               {" "}
               <div className="ak-txt">
                 <h3>
-                  Your day, told in stories
+                  24 hours, in a few stories.
                 </h3>
                 <p>
-                  Each day’s moments become short stories. Tap one to watch, then tap through to the next.
+                  Alaro turns each day into short stories, so you don’t scroll through the whole day. Tap one to watch, then tap on to the next.
                 </p>
               </div>
             </li>

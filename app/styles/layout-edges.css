@@ -35,7 +35,10 @@ html {
 
   /* Introducing the alaro AI */
   #ai-intro .aii-card { padding-inline: clamp(24px, 8.33vw, 120px) !important; }
+  #ai-intro .aii-card { padding-left: clamp(24px, 9.375vw, 135px) !important; }
+  #ai-intro .aii-card { padding-right: 116px !important; }
   #ai-intro .aii-card { padding-top: clamp(72px, 8.33vw, 120px) !important; }
+  #ai-intro .aii-card { padding-bottom: clamp(40px, 8.33vw, 120px) !important; }
   #ai-intro .aii-grid { max-width: none !important; }
 
   /* Every moment: the header block (the pinned row itself is centred by design) */
@@ -53,6 +56,16 @@ html {
 
   /* Stories from real life */
   #v1-stories { padding-block: 120px !important; padding-inline: var(--lower-section-edge) !important; }
+  #v1-stories .v1s-head { text-align: left !important; }
+  #v1-stories .v1s-head h2 {
+    color: #111111 !important;
+    font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 40px !important;
+    letter-spacing: -0.8px !important;
+    line-height: 60px !important;
+    margin: 0 0 40px !important;
+    text-align: left !important;
+  }
   #v1-stories .v1s-row { max-width: none !important; }
 
   /* A little more about the camera (journal) */
