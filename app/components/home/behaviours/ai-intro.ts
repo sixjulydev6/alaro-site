@@ -12,6 +12,27 @@ export default function initAiIntro(dom: DomScope) {
     (() => {
       const sec = document.getElementById('ai-intro');
       if (!sec) return;
+      const mobile = window.matchMedia('(max-width: 760px)'),
+        reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const card = sec.querySelector('.aii-card');
+      let revealRaf = 0;
+      const updateReveal = () => {
+        revealRaf = 0;
+        if (!mobile.matches || reduceMotion.matches) {
+          card && card.style.removeProperty('--aii-reveal-y');
+          return;
+        }
+        const progress = Math.min(1, Math.max(0, (window.innerHeight * 1.4 - sec.getBoundingClientRect().top) / window.innerHeight));
+        card.style.setProperty('--aii-reveal-y', `${((1 - progress) * window.innerHeight * 0.4).toFixed(1)}px`);
+      };
+      const scheduleReveal = () => {
+        if (!revealRaf) revealRaf = dom.requestAnimationFrame(updateReveal);
+      };
+      dom.on(window, 'scroll', scheduleReveal, {passive: true});
+      dom.on(window, 'resize', scheduleReveal);
+      dom.on(mobile, 'change', scheduleReveal);
+      dom.on(reduceMotion, 'change', scheduleReveal);
+      updateReveal();
       const tabs = [...sec.querySelectorAll('.aii-tabs button')],
         ps = [...sec.querySelectorAll('.aii-p')];
       tabs.forEach((t, i) => dom.on(t, 'click', () => {

@@ -1831,6 +1831,7 @@
   html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .cap { position: static; grid-column: 1; grid-row: 1; width: auto; display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
     padding: clamp(16px, 2.2vw, 32px) clamp(10px, 1.4vw, 22px) clamp(14px, 1.8vw, 24px); color: var(--ink); pointer-events: auto; }
   html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .cap h3 { margin: 0; font-size: clamp(1.625rem, 1rem + 1.5vw, 2.5rem); line-height: 1.05; letter-spacing: -0.045em; color: var(--ink); text-wrap: balance; }
+  html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) #pick .slide.kpet .cap h3 { font-size: clamp(20px, 2.5vw, 28px) !important; white-space: nowrap; }
   html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .cap p { max-width: 34ch; color: var(--ink-soft); font-size: 16px; line-height: 1.55; }
   html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .dots button { background: rgb(17 17 17 / .18); }
   html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .dots button[aria-current="true"] { background: var(--ink); }
@@ -2653,7 +2654,9 @@ html.v2 #features .ft-fly { display: none !important; }
   html.v2 #pick { background: linear-gradient(180deg, #5696DC 0%, #FFFFFF 100%); }
   /* 3 · camera: white; under the scroll-played film, one row: the room from morning to night, and the camera on the table */
   html.v2 #features { background: #ffffff !important; }
+  html.v2 #features { padding-bottom: 94px !important; }
   .dn-cyc, .tbl-img { display: none; }
+  html.v2 #features .ft-body { display: none !important; }
   html.v2 #features .ft-body { --rw: min(100vw - 52px, 1240px, calc((100svh - 2 * clamp(24px, 4vh, 48px) - clamp(20px, 3.2vh, 36px) - 2 * 1.06 * clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem)) * 16 / 9));
     margin-top: calc(-1 * var(--fly-pull, 0px)) !important; padding-bottom: clamp(48px, 6vw, 96px); position: relative; z-index: 2; }
   html.v2 #bento-h { width: var(--rw); max-width: none; margin: 0 auto; display: grid; grid-template-columns: 640fr 324fr; grid-auto-rows: calc(var(--rw) * 480 / 980); gap: 10px; }
@@ -2687,6 +2690,9 @@ html.v2 #features .ft-fly { display: none !important; }
   html.v2 #ai-intro .aii-tabs > button:focus-visible { outline-color: #ffffff; }
   html.v2 #ai-intro .aii-p { color: rgb(255 255 255 / .88); }
   html.v2 #ai-intro .aii-grid:not(.aii-biz) { max-width: 1180px; margin: clamp(36px, 3.4vw, 48px) auto 0; }
+  @media (max-width: 760px) {
+    html.v2 #ai-intro .aii-card { transform: translateY(var(--aii-reveal-y, 0px)); }
+  }
   @media (min-width: 861px) {
     html.v2 #ai-intro .aii-grid:not(.aii-biz) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.95vw, 28px); }
     html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile { aspect-ratio: 502 / 556; margin-top: 0; }
@@ -2953,6 +2959,9 @@ html.v2 #features .ft-fly { display: none !important; }
   /* Variation 2 camera section: back to the fly-in, now with the day-to-night film. It opens full screen and shrinks into place as you scroll;
      the heading is white on the film and comes out onto the page as the film pulls away */
   html.v2 #features .ft-fly { display: block !important; }
+  @media (max-width: 760px) {
+    html.v2 #features .ft-fly { height: 125svh; }
+  }
   .ft-dnv { display: none; }
   html.v2 .ft-fly-box > video:not(.ft-dnv), html.v2 .ft-fly-img, html.v2 .ft-fly-cut { display: none !important; }
   html.v2 .ft-fly-box > video.ft-dnv { display: block !important; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }

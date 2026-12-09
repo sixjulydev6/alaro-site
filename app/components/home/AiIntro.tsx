@@ -51,7 +51,7 @@ export function AiIntro() {
         <div className="aii-grid">
           <div className="aii-tile t-night" data-st="idle">
             <p className="sr-only">
-              A mother asks at night: Is Kabir still up? alaro shows Kabir still playing with his blocks in his room.
+              A mother asks at night: How long has Kabir been up? alaro says he has been up since 10:05 and playing with his blocks for the last half hour.
             </p>
             {" "}
             <SiteImage className="v-s" src="/images/aii-night.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true" />
@@ -60,7 +60,7 @@ export function AiIntro() {
             {" "}
             <video className="v-b" muted playsInline preload="auto" poster="/videos/kid-night.jpg" src="/videos/kid-night.mp4" aria-hidden="true" />
             {" "}
-            <div className="aii-q" aria-hidden="true" data-q="Is Kabir still up?">
+            <div className="aii-q" aria-hidden="true" data-q="How long has Kabir been up?">
               <span className="aii-qt" />
               <i className="aii-caret" />
             </div>
@@ -85,7 +85,7 @@ export function AiIntro() {
                     </small>
                   </p>
                   <p className="kf-ans">
-                    Still up, building with his blocks
+                    Up since 10:05, and playing with his blocks for the last half hour.
                   </p>
                 </div>
               </div>
@@ -94,7 +94,7 @@ export function AiIntro() {
           {" "}
           <div className="aii-tile t-milo" data-st="idle">
             <p className="sr-only">
-              A man types: What’s Milo doing at home? alaro shows the camera following Milo around the room.
+              A man types: What’s Milo doing at home? alaro says Milo has been playing with his toy for about 20 minutes.
             </p>
             {" "}
             <SiteImage className="v-s" src="/images/aii-milo.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true" />
@@ -128,7 +128,7 @@ export function AiIntro() {
                     </small>
                   </p>
                   <p className="kf-ans">
-                    Milo is playing with a cloth
+                    Milo has been playing with his toy for about 20 minutes.
                   </p>
                 </div>
               </div>
@@ -137,7 +137,7 @@ export function AiIntro() {
           {" "}
           <div className="aii-tile t-day" data-st="idle">
             <p className="sr-only">
-              A woman asks: How’s Dadi doing? alaro shows the living room: Dadi is reading a story to Aarav.
+              A woman asks: What time did Dadi have her lunch? alaro says Dadi had lunch at 1:15 PM and is reading a story to Aarav now.
             </p>
             {" "}
             <SiteImage className="v-s" src="/images/aii-day.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true" />
@@ -146,7 +146,7 @@ export function AiIntro() {
             {" "}
             <SiteImage className="v-b" src="/images/ai-grandma.webp" alt="" loading="lazy" aria-hidden="true" />
             {" "}
-            <div className="aii-q" aria-hidden="true" data-q="How’s Dadi doing?">
+            <div className="aii-q" aria-hidden="true" data-q="What time did Dadi have her lunch?">
               <span className="aii-qt" />
               <i className="aii-caret" />
             </div>
@@ -171,7 +171,7 @@ export function AiIntro() {
                     </small>
                   </p>
                   <p className="kf-ans">
-                    Dadi is reading a story to Aarav
+                    Dadi had lunch at 1:15 PM. She’s reading a story to Aarav now.
                   </p>
                 </div>
               </div>

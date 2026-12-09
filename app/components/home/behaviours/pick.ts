@@ -19,7 +19,7 @@ export default function initPick(dom: DomScope) {
   }
   const SETS = {
     family: [{
-      title: 'Talk to home, from anywhere.',
+      title: 'Not worth a call? Just say it.',
       body: 'Say it into the alaro app and your voice plays from the camera at home. They can talk right back.',
       panels: [['talkL', '62% 40%'], ['talkR', '62% 50%']],
       fx: 'talk',
@@ -27,7 +27,7 @@ export default function initPick(dom: DomScope) {
       pc: '#FF6400',
       flow: {
         kind: 'talk',
-        title: 'Talk to home, from anywhere.',
+        title: 'Not worth a call? Just say it.',
         side: 'talkL',
         sidePos: '62% 40%',
         img: 'talkR',
@@ -38,7 +38,7 @@ export default function initPick(dom: DomScope) {
       }
     }, {
       title: 'Check in on your grandparents.',
-      body: 'See that Grandpa is up and about, and get a gentle update when he has company, without calling every hour.',
+      body: 'Alaro tells you when your parents or grandparents are up and moving around, in the living room or out on the lawn. A calm update, so you can get on with your day. It shows everyday activity and only you choose who sees it.',
       panels: [['gp2', '48% 45%'], ['gp1', '62% 40%']],
       fx: 'face',
       box: [0.575, 0.19, 0.705, 0.67],
@@ -50,13 +50,13 @@ export default function initPick(dom: DomScope) {
         img: 'gp1',
         pos: '91.5% 50%',
         place: 'Living room',
-        ago: '1 min',
-        answer: 'Grandpa is leaning on the wall for support',
-        body: 'See when he\u2019s up and about, who\u2019s dropped by and if he needs a hand, so you can stay close even from far away.'
+        ago: '7:45 AM',
+        answer: 'Dadaji is up and moving around.',
+        body: 'Alaro tells you when your parents or grandparents are up and moving around, in the living room or out on the lawn. A calm update, so you can get on with your day. It shows everyday activity and only you choose who sees it.'
       }
     }, {
       title: 'Know the kids are home safe.',
-      body: 'Person recognition knows each child, so you hear when they are back from school and catch the little moments in between.',
+      body: "Alaro recognises each of your kids and tells you the moment they're home. Or ask about their day, and it answers with what they're up to and the moment that goes with it.",
       panels: [['kids2', '50% 50%'], ['kids1', '50% 50%']],
       fx: 'face',
       box: [0.405, 0.27, 0.645, 0.8],
@@ -68,16 +68,16 @@ export default function initPick(dom: DomScope) {
         think: 'Checking for moments with the kids',
         place: 'Living room',
         ago: '2min',
-        answer: 'Kids are home by 4.30pm and are now playing',
+        answer: 'Aarav and Mira are home and playing.',
         img: 'kids1',
         pos: '50% 50%',
         box: [0.402, 0.244, 0.670, 0.840],
-        body1: 'Instant alerts tell you when they\u2019re back from school, playing in the living room or up to something new, even when you\u2019re away.',
-        body2: 'Ask anything about their day, from when they walked in to what they\u2019re playing, and see the moments that answer it.'
+        body1: "Alaro recognises each of your kids and tells you the moment they're home.",
+        body2: "Or ask about their day, and it answers with what they're up to and the moment that goes with it."
       }
     }, {
       title: 'Keep an eye on the pets.',
-      body: 'From long sofa naps to the day someone finally learns to wait, alaro notices the furry ones too.',
+      body: 'Alaro learns what your pet looks like, so it knows your dog from the neighbour’s dog, a stray or any other animal. It tells you when yours wakes up, plays or naps.',
       panels: [['pet1', '60% 55%'], ['pet2', '66% 55%']],
       fx: 'face',
       box: [0.6, 0.42, 0.78, 0.61],
@@ -304,6 +304,7 @@ export default function initPick(dom: DomScope) {
         clone = pos === 0 || pos === order.length - 1;
       const fig = document.createElement('figure');
       fig.className = 'slide' + (d.panels.length > 1 ? ' split' : '') + (d.fx === 'highlight' ? ' nowipe' : '');
+      if (d.title === 'Keep an eye on the pets.') fig.classList.add('kpet');
       fig.setAttribute('aria-roledescription', 'slide');
       fig.setAttribute('aria-label', `${di + 1} of ${data.length}: ${d.title}`);
       const kf = d.flow && kfOn(),

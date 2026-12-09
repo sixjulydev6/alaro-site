@@ -16,7 +16,8 @@ export default function initFeatures(dom: DomScope) {
       const track = document.getElementById('ft-fly');
       if (!track) return;
       const box = document.getElementById('ft-fly-box'),
-        bento = document.querySelector('.bento-h'),
+        bentoEl = document.querySelector('.bento-h'),
+        bento = bentoEl && bentoEl.getClientRects().length ? bentoEl : null,
         body = track.nextElementSibling;
       const html = document.documentElement,
         reduce = matchMedia('(prefers-reduced-motion: reduce)');
