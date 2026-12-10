@@ -207,7 +207,9 @@
 
   /* ================= 04 Easily install ================= */
   .biz .in-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 96px); align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
-  .biz .in-head h2 { margin: 0; max-width: 14ch; font-size: clamp(2rem, 1.2rem + 2.5vw, 3.5rem); font-weight: 500; line-height: 1.05; letter-spacing: -.04em; text-wrap: balance; }
+  .biz .in-head h2 { margin: 0; max-width: 14ch; font-size: 55.2px; font-weight: 400; line-height: 57.96px; letter-spacing: -2.21px; text-wrap: balance; }
+  .biz .in-title-desktop { display: inline; }
+  .biz .in-title-mobile { display: none; }
   .biz .in-head p { margin: 0; max-width: 46ch; justify-self: end; color: var(--ink-soft); font-size: clamp(1rem, .96rem + .25vw, 1.1875rem); text-wrap: pretty; }
   .biz .in-grid { display: grid; grid-template-columns: minmax(0, 2.06fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: clamp(10px, 1.2vw, 16px); height: clamp(420px, 40vw, 620px); }
   .biz .in-big { grid-row: span 2; }
@@ -216,7 +218,7 @@
   @media (hover: hover) { .biz .in-tile:hover img { transform: scale(1.04); } }
   .biz .in-tile figcaption { position: absolute; left: 16px; bottom: 16px; padding: 6px 12px; border-radius: 999px; background: rgb(255 255 255 / .9); font-size: .8125rem; font-weight: 500; }
   @media (max-width: 1023px) { .biz .in-head { grid-template-columns: minmax(0, 1fr); } .biz .in-head p { justify-self: start; } }
-  @media (max-width: 639px) { .biz .in-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; } .biz .in-big { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3.2; } .biz .in-tile:not(.in-big) { aspect-ratio: 1; } .biz .in-tile { border-radius: 22px; } }
+  @media (max-width: 639px) { .biz .in-head h2 { font-size: clamp(32px, 10vw, 40px); line-height: 1.05; letter-spacing: -.04em; } .biz .in-title-desktop { display: none; } .biz .in-title-mobile { display: inline; } .biz .in-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; height: auto; } .biz .in-big { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 4 / 3.2; } .biz .in-tile:not(.in-big) { aspect-ratio: 1; } .biz .in-tile { border-radius: 22px; } }
   /* ================= 03 It understands: three capabilities ================= */
   .biz .cap { background: var(--cream); }
   .biz .cap-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 24px clamp(32px, 5vw, 96px); align-items: end; margin-bottom: clamp(40px, 5vw, 72px); }
@@ -511,6 +513,7 @@
   .biz .fs-pill { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: .875rem; letter-spacing: .02em; text-transform: uppercase; transition: opacity .3s ease; }
   .biz .fs-card.on .fs-pill { opacity: 0; }
   .biz .fs-title { position: absolute; left: 20px; right: 120px; bottom: 20px; display: grid; gap: 4px; opacity: 0; transform: translateY(8px); transition: opacity .4s ease, transform .6s var(--ease); }
+  .biz #fs-title { font-size: 40px; font-weight: 400; line-height: 60px; letter-spacing: -0.8px; }
   .biz .fs-card.on .fs-title { opacity: 1; transform: none; transition-delay: .3s; }
   .biz .fs-title b { font-size: 1.25rem; font-weight: 500; }
   .biz .fs-title small { font-size: .875rem; letter-spacing: .02em; text-transform: uppercase; color: rgb(255 255 255 / .7); }
@@ -1338,10 +1341,15 @@
   .biz .ak2-head { position: absolute; z-index: 4; left: 0; right: 0; top: var(--hy, 110px); text-align: center; padding: 0 20px; opacity: var(--hq, 0); transform: translateY(calc((1 - var(--hq, 0)) * 24px)); }
   .biz .ak2-eye { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 15px; color: #111; }
   .biz .ak2-eye .uc-ai { width: 24px; height: 24px; }
-  .biz .ak2-head h2 { margin: 0 0 12px; font-weight: 400; font-size: clamp(2.25rem, 1.4rem + 2.2vw, 3.4rem); line-height: 1.06; letter-spacing: -0.05em; color: #111; }
+  .biz .ak2-head h2 { max-width: 700px; margin: 0 auto 12px; font-weight: 400; font-size: 40.64px; line-height: 1; letter-spacing: -2.03px; text-align: center; text-wrap: balance; color: #111; }
   .biz .ak2-head p { margin: 0 auto; max-width: 560px; font-size: 16px; line-height: 1.5; color: rgb(17 17 17 / .6); }
+  .biz .ak2-head p.ak2-languages { display: block; width: 100%; margin: 12px auto 0; max-width: none; font-size: 17px; font-weight: 400; line-height: 25.5px; letter-spacing: 0; text-align: center; color: rgb(17 17 17 / .6); }
   .biz .ak2-box { position: absolute; z-index: 3; left: var(--bx, 0); top: var(--by, 0); width: var(--bw, 100%); height: var(--bh, 100%); border-radius: var(--br, 0); overflow: hidden; background: #2a2018; }
   .biz .ak2 .sr-only { position: absolute; }
+  @media (max-width: 639px) {
+    .biz .ak2-head h2 { font-size: 30px; line-height: 1.08; letter-spacing: -1.5px; }
+    .biz .ak2-head p.ak2-languages { font-size: 15px; line-height: 22.5px; }
+  }
   /* ===== Night alarm and blocklist cards: red alerts, the alarm one pulsing ===== */
   .biz .uc-card.is-alarm .uc-ai, .biz .uc-card.is-warn .uc-ai { background: #FF6400; }
   .biz .uc-card.is-alarm.on .uc-note { animation: uc-pop .7s cubic-bezier(.2, 1.4, .35, 1) .35s forwards, uc-buzz .5s ease-in-out 1.2s 3; }
@@ -1548,6 +1556,7 @@
   .biz #uses .ms-chip { position: absolute; z-index: 6; left: clamp(10px, 3.4cqw, 20px); top: clamp(10px, 3.4cqw, 20px); display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 8px 10px; border-radius: 99px;
     background: rgb(255 255 255 / .88); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); color: #111; font-size: clamp(11px, 2.3cqw, 13.5px); font-weight: 500; white-space: nowrap; box-shadow: 0 8px 20px -12px rgb(0 0 0 / .4); }
   .biz #uses .ms-chip b { font-weight: 600; font-variant-numeric: tabular-nums; color: var(--acc); }
+  .biz #uses #uc-staff .ms-chip b { color: #FF6400; }
   .biz #uses .ms-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dc, #0A84FF); box-shadow: 0 0 0 0 var(--dc, #0A84FF); }
   .biz #uses .ms-dot.ping { animation: ms-ping 1.4s ease-out infinite; }
   @keyframes ms-ping { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--dc, #0A84FF) 60%, transparent); } 100% { box-shadow: 0 0 0 9px transparent; } }
@@ -1559,11 +1568,13 @@
   .biz #uses .ms-face > .ms-ring { position: absolute; inset: 0; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / .92), 0 0 16px rgb(255 255 255 / .25); }
   .biz #uses .ms-face > .ms-ring::before { content: ""; position: absolute; inset: -25%; background: conic-gradient(from var(--ms-orb), #8BC2FF, #FFAEC7, #FFC199, #8BC2FF); filter: blur(12px); opacity: .85;
     -webkit-mask: radial-gradient(closest-side, transparent 50%, #000 92%); mask: radial-gradient(closest-side, transparent 50%, #000 92%); animation: ms-orb 4.5s linear infinite, ms-breathe 2.6s ease-in-out infinite alternate; }
+  .biz #uses #uc-staff .ms-face > .ms-ring::before { background: conic-gradient(from var(--ms-orb), #FF6400, #FFD0AA, #FF9B5E, #FF6400); }
   .biz #uses .ms-c .ms-face > .ms-ring::before, .biz #uses .ms-d .ms-face > .ms-ring::before { background: conic-gradient(from var(--ms-orb), #FF8A80, #FFAEC7, #FFC199, #FF6B6B, #FF8A80); }
   .biz #uses .ms-face > em { position: absolute; left: 50%; bottom: calc(100% + 8px); translate: -50% 0; display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px 5px 5px; border-radius: 14px; white-space: nowrap;
     font-style: normal; font-size: clamp(10.5px, 2.1cqw, 13px); font-weight: 500; color: #111; background: rgb(255 255 255 / .92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     box-shadow: 0 8px 18px -9.76px rgb(30 14 2 / .55), 0 0 0 2px rgb(255 255 255 / .3); }
   .biz #uses .ms-face > em .b { display: grid; place-items: center; width: clamp(16px, 3.4cqw, 20px); height: clamp(16px, 3.4cqw, 20px); border-radius: 6px; background: var(--pc, #FF6400); box-shadow: inset 0 0 6px 1px rgb(255 255 255 / .55); }
+  .biz #uses #uc-staff .ms-face > em .b { background: #FF6400; }
   .biz #uses .ms-face > em .b svg { width: 70%; height: 70%; }
   .biz #uses .ms-face > em small { font-size: .85em; color: rgb(17 17 17 / .5); font-variant-numeric: tabular-nums; }
   .biz #uses .ms-face.down > em { bottom: auto; top: calc(100% + 8px); }
@@ -1588,6 +1599,7 @@
   .biz #uses .ms-note .sb { margin-top: 3px; font-size: clamp(12.5px, 2.5cqw, 14px); line-height: 1.4; color: rgb(17 17 17 / .66); }
   .biz #uses .ms-act { display: flex; align-items: center; gap: 8px; margin-top: 10px !important; }
   .biz #uses .ms-btn { display: inline-flex; align-items: center; padding: 8px 14px; border-radius: 99px; background: var(--acc); color: #fff; font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .biz #uses #uc-staff .ms-btn { background: #FF6400; }
   .biz #uses .ms-btn.ms-ghost { background: rgb(255 255 255 / .16); }
   .biz #uses .ms-av { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #E8EEF9 no-repeat; font-size: 12px; font-weight: 600; color: #10285A; position: relative; }
   .biz #uses .ms-av-k::after { content: ""; position: absolute; right: -1px; top: -1px; width: 9px; height: 9px; border-radius: 50%; background: #FF3B30; box-shadow: 0 0 0 2px #fff; }
@@ -1691,8 +1703,11 @@
   .biz .bh:not(.in) .bh-h .w { opacity: 0; transform: translateY(28%); filter: blur(10px); }
   @media (prefers-reduced-motion: reduce) { .biz .bh-h .w { transition: none; } }
   .biz .bh-h { position: absolute; z-index: 2; left: 0; right: 0; top: var(--hy, 30%); margin: 0; padding: 0 20px; text-align: center; color: #111111; pointer-events: none;
-    font-weight: 500; font-size: clamp(2.4rem, 1rem + 4.2vw, 72px); line-height: 1.02; letter-spacing: -0.05em; text-wrap: balance;
+    font-weight: 400; font-size: 72px; line-height: 73.44px; letter-spacing: -3.6px; text-wrap: balance;
     transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0); will-change: transform, top; }
+  @media (max-width: 639px) {
+    .biz .bh-h { font-size: 38.4px; line-height: 39.168px; letter-spacing: -1.92px; }
+  }
 
 
   /* the nav links sit in the exact middle of the bar, as on the other pages */

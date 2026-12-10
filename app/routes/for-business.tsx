@@ -24,7 +24,74 @@ export async function loader({context, request}: Route.LoaderArgs) {
   return loadPortedPage(context, request);
 }
 
-const CONTENT: PortedContent = {cls: 'biz', name: 'For Business', a: BUSINESS_A, b: BUSINESS_B, aBehaviours: BUSINESS_A_BEHAVIOURS, bBehaviours: BUSINESS_B_BEHAVIOURS};
+function moveSectionAfter(html: string, movingId: string, anchorId: string) {
+  const sectionBounds = (id: string) => {
+    const start = html.indexOf(`id="${id}"`);
+    const sectionStart = start < 0 ? -1 : html.lastIndexOf('<section', start);
+    const openingEnd = sectionStart < 0 ? -1 : html.indexOf('>', start);
+    const closingStart = openingEnd < 0 ? -1 : html.indexOf('</section>', openingEnd);
+
+    if (sectionStart < 0 || openingEnd < 0 || closingStart < 0) {
+      throw new Error(`Could not find complete section "${id}" in For Business page markup.`);
+    }
+
+    return {start: sectionStart, end: closingStart + '</section>'.length};
+  };
+
+  const moving = sectionBounds(movingId);
+  const anchor = sectionBounds(anchorId);
+
+  if (moving.start > anchor.start) {
+    throw new Error(`Section "${movingId}" must appear before "${anchorId}" to be moved after it.`);
+  }
+
+  return (
+    html.slice(0, moving.start) +
+    html.slice(moving.end, anchor.start) +
+    html.slice(anchor.start, anchor.end) +
+    '\n\n\n\n' +
+    html.slice(moving.start, moving.end) +
+    html.slice(anchor.end)
+  );
+}
+
+const businessContent = moveSectionAfter(BUSINESS_A
+  .replace('<h3>Personal updates on your customers.</h3>', '<h3>Your regular customer walks in, and you know.</h3>')
+  .replace(
+    '<p>Set up your regular customers once, and alaro sends you personal updates about them, from the moment they walk in.</p>',
+    '<p>Save your regular customers once. Each time they visit, Alaro lets you know, along with when they last came by.</p>',
+  )
+  .replace('Save a customer straight from any clip', 'Save from a clip: add a customer from any clip')
+  .replace('Notes and tags for each customer', 'Notes and tags: keep your own notes on each customer')
+  .replace('An update each time they visit', 'Visit updates: a message every time they come in')
+  .replace('<h3>An alarm the moment it matters.</h3>', '<h3>Shop closed. Night alarm on.</h3>')
+  .replace(
+    '<p>After closing, alaro keeps watch and rings an alarm on your phone if anyone enters the shop.</p>',
+    '<p>Set your closing time once. If someone unknown comes in after that, your phone rings loud, with the clip.</p>',
+  )
+  .replace('Set your closing hours once', 'Closing hours: set once')
+  .replace('A loud alarm on your phone', 'Phone alarm: loud enough to wake you')
+  .replace('The clip of the moment, instantly', 'Clip: see what happened, right there')
+  .replace('Shop · after hours · 2:14 AM', 'After hours · 2:14 AM')
+  .replace('Urgent WhatsApp alert sent too', 'A WhatsApp message goes out too.')
+  .replace(
+    '<p>Add anyone to your blocklist, and alaro alerts you as soon as they step into the store.</p>',
+    '<p>Find them in a clip, tap their face and add them to your blocklist. If they come back, you’ll know.</p>',
+  )
+  .replace('Add a person straight from any clip', 'Add from a clip: one tap to add them')
+  .replace('An instant alert when they enter', 'Entry update: as soon as they walk in')
+  .replace('The list stays private to you', 'Private list: only you see it')
+  .replace('Blocklist alert · Shop door', 'Blocklist · Shop door')
+  .replace(
+    'Easily Install Anywhere',
+    '<span class="in-title-desktop">Easily Install<br>Anywhere</span><span class="in-title-mobile">Easily Install Anywhere</span>',
+  )
+  .replace(
+    'Every hour of your shop, <br>right in your pocket.',
+    'Day or night, have your live-view <br>clear with IR night vision.',
+  ), 'day-view', 'more');
+
+const CONTENT: PortedContent = {cls: 'biz', name: 'For Business', a: businessContent, b: BUSINESS_B, aBehaviours: BUSINESS_A_BEHAVIOURS, bBehaviours: BUSINESS_B_BEHAVIOURS};
 
 export default function Page() {
   const {product, faq} = useLoaderData<typeof loader>();

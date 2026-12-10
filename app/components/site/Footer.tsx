@@ -91,7 +91,16 @@ export function Footer({onWarranty}: {onWarranty: () => void}) {
                           {l.label}
                         </a>
                       ) : (
-                        <Link to={l.to}>{l.label}</Link>
+                        <Link
+                          to={l.to}
+                          onClick={(e) => {
+                            if (l.to === '/policies/privacy-policy' || l.to === '/policies/terms-of-service') {
+                              e.preventDefault();
+                            }
+                          }}
+                        >
+                          {l.label}
+                        </Link>
                       )}
                     </li>
                   ))}

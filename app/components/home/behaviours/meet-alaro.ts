@@ -7,9 +7,7 @@ import type {DomScope} from '~/lib/dom-scope';
 export default function initMeetAlaro(dom: DomScope) {
   const {document, window} = dom;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  /* ---------- Variation 2 hero: match cut ---------- */
-  // Every scene was resampled so the camera head sits at exactly the same point and size:
-  // centre (50.719%, 39.281%) of a 1920 x 1080 frame, 5.375% of the frame wide.
+  /* ---------- Variation 2 hero: fixed night scene ---------- */
   const mcTrack = document.getElementById('mc-track');
   const mcStage = document.getElementById('mc-stage');
   const mcWorld = document.getElementById('mc-world');
@@ -18,53 +16,11 @@ export default function initMeetAlaro(dom: DomScope) {
   const mcBig = document.getElementById('mc-big'),
     mcSmall = document.getElementById('mc-small');
   const mcTag = document.getElementById('mc-tag').querySelector('span');
-  // Home and shop scenes, all resampled to the same camera point. The first is fixed; the rest alternate
-  // shop, home, shop... in a fresh random order on each visit.
-  const MC_HOME = [{
-    src: '/assets/inline/4696b417ef.webp',
-    name: 'Afternoon at home',
-    alt: 'alaro on a sideboard while a woman reads in the afternoon light'
-  }, {
-    src: '/assets/inline/86846f0d85.webp',
-    name: 'Evening at home',
-    alt: 'alaro on a sideboard in the evening, beside a lit lamp'
-  }, {
+  const MC_LIST = [{
     src: '/assets/inline/170a12f8cc.webp',
     name: 'Night',
-    alt: 'alaro on a bedside cabinet at night'
+    alt: 'alaro on a bedside cabinet beside a lit lamp at night'
   }];
-  const MC_SHOP = [{
-    src: '/assets/inline/dbe1c7ea46.webp',
-    name: 'At the supermarket',
-    alt: 'alaro on a supermarket counter beside the till'
-  }, {
-    src: '/assets/inline/bb2e8be4b5.webp',
-    name: 'At the corner shop',
-    alt: 'alaro on a corner shop counter between jars of snacks'
-  }, {
-    src: '/assets/inline/e69fa714b7.webp',
-    name: 'At the grocery store',
-    alt: 'alaro on a grocery store counter beside the scales'
-  }];
-  const shuffle = a => {
-    a = a.slice();
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  };
-  const homes = shuffle(MC_HOME),
-    shops = shuffle(MC_SHOP);
-  const MC_LIST = [{
-    src: '/assets/inline/ec5511a86b.webp',
-    name: 'Morning at home',
-    alt: 'alaro on a walnut sideboard in a sunlit living room'
-  }];
-  while (homes.length || shops.length) {
-    if (shops.length) MC_LIST.push(shops.shift());
-    if (homes.length) MC_LIST.push(homes.shift());
-  }
   const MC_NAMES = MC_LIST.map(s => s.name);
   mcScenes.forEach((img, k) => {
     img.src = MC_LIST[k].src;
@@ -104,10 +60,10 @@ export default function initMeetAlaro(dom: DomScope) {
     mcCopy.style.setProperty('--mc-small', Math.max(22, Math.min(big * 0.34, W * 0.075)) + 'px');
     mcCopy.style.top = headY + d * 1.48 + Math.max(18, d * 0.35) + 'px'; // just under the base
   }
-  // On load the hero cuts quickly through every scene (the camera never moves), then settles on the first one.
+  // Keep the existing intro timing while the fixed scene settles in.
   let mcIntro = false,
     mcIntroTimers = [];
-  // Scenes cut quickly from one to the next, with an ease in and out.
+  // The scene switch helper also keeps the single fixed image active.
   function mcSwitch(k) {
     mcShown = k;
     mcScenes.forEach((s, j) => s.classList.toggle('on', j === k));
@@ -147,12 +103,7 @@ export default function initMeetAlaro(dom: DomScope) {
   function mcFrame() {
     if (!document.documentElement.classList.contains('v2')) return;
     if (mcIntro) return;
-    const r = mcTrack.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - mcStage.clientHeight)));
-    // Hold on the first scene with "meet alaro", then quick cuts through the rest.
-    // A short hold on the first scene, then one scene for every short scroll.
-    const n = MC_LIST.length - 1;
-    const i = reduce.matches ? 0 : p < 0.1 ? 0 : Math.min(n, 1 + Math.floor((p - 0.1) / (0.9 / n)));
+    const i = 0;
     if (i !== mcShown) {
       mcSwitch(i);
       mcTag.textContent = MC_NAMES[i];

@@ -345,7 +345,8 @@ html.on-product #p-fx { overflow-x: clip; }
 #p-plans .plan-intro h2 { margin: 0; font-size: clamp(20px, 1.6vw, 24px); font-weight: 400; line-height: 1.12; letter-spacing: -0.04em; }
 #p-plans .plan-intro p { margin: 12px 0 0; font-size: 14px; color: rgb(17 17 17 / .6); }
 #p-plans .plan-name { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; }
-#p-plans .plan-tag { padding: 3px 8px; border-radius: 999px; background: #FFE3D1; color: #C2410C; font-size: 10.5px; font-weight: 500; white-space: nowrap; }
+#p-plans .plan-tag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; background: #FFE3D1; color: #C2410C; font-size: 10.5px; font-weight: 500; white-space: nowrap; }
+#p-plans .plan-tag svg { width: 11px; height: 11px; flex: none; }
 #p-plans .plan-price { margin: 6px 0 14px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
 #p-plans .plan-price b { font-size: clamp(24px, 2.1vw, 30px); font-weight: 500; letter-spacing: -0.04em; }
 #p-plans .plan-price span { font-size: 13px; color: rgb(17 17 17 / .5); }
@@ -357,6 +358,7 @@ html.on-product #p-fx { overflow-x: clip; }
 #p-plans .plan-group > .plan-premium { background: #F6EDE5; }
 #p-plans .plan-group > :first-child { gap: 10px; font-size: 10.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: rgb(17 17 17 / .6); }
 #p-plans .plan-group svg { width: 15px; height: 15px; flex: none; }
+#p-plans .plan-group-plan-label { display: none; }
 #p-plans .plan-tick { width: 15px; height: 15px; color: #111111; }
 #p-plans .plan-dash { color: rgb(17 17 17 / .3); }
 
@@ -474,22 +476,27 @@ html.on-product #p-fx { overflow-x: clip; }
 
 /* ---------- Phones: plans + "why Alaro" tables reflowed (no wasted first column, no 3-line labels) ---------- */
 @media (max-width: 760px) {
-  /* plans: header = title on top, then the two plans as equal halves */
+  /* plans: keep the feature label and both plan values aligned in three columns */
   #p-plans { padding-inline: 12px; }
-  #p-plans .plan-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  #p-plans .plan-row { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr); }
+  #p-plans .plan-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   #p-plans .plan-head > .plan-intro { padding: 24px 16px 18px; }
   #p-plans .plan-head > .plan-standard { grid-column: 1; border-left: 0; }
   #p-plans .plan-head > .plan-premium { grid-column: 2; }
   #p-plans .plan-head > :not(.plan-intro) { justify-content: flex-start; padding: 16px 12px; }
   #p-plans .plan-name { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 40px; font-size: 16px; }
   #p-plans .plan-cta { margin-top: auto; }
-  /* feature rows: the label sits across the top, the two values below line up with the plan columns */
-  #p-plans .plan-row:not(.plan-head):not(.plan-group) > [role="rowheader"] { grid-column: 1 / -1; padding: 12px 16px 2px; font-size: 13px; color: rgb(17 17 17 / .75);
-    background: #ffffff; overflow-wrap: anywhere; }
-  #p-plans .plan-row:not(.plan-head):not(.plan-group) > [role="cell"] { padding: 6px 12px 12px; font-size: 13px; }
-  #p-plans .plan-group > :first-child { padding: 10px 16px; }
+  #p-plans .plan-row:not(.plan-head):not(.plan-group) > [role="rowheader"] { grid-column: 1; padding: 9px 8px; font-size: 11px; color: rgb(17 17 17 / .75);
+    background: #ffffff; overflow-wrap: normal; }
+  #p-plans .plan-row:not(.plan-head):not(.plan-group) > [role="cell"] { padding: 8px 4px; font-size: 11px; }
+  #p-plans .plan-group > :first-child { grid-column: 1; padding: 10px 8px; }
+  #p-plans .plan-group > :not(:first-child) { display: flex; justify-content: center; padding: 10px 4px; border-left: 1px solid #E8E3DC; font-size: 10px; font-weight: 500; color: #85827A; text-transform: uppercase; }
+  #p-plans .plan-group-plan-label { display: inline; }
+  #p-plans .plan-group > .plan-premium { background: #F6EDE5; }
+  #p-plans .plan-row:not(.plan-head) > .plan-standard,
+  #p-plans .plan-row:not(.plan-head) > .plan-premium { border-left: 1px solid #ECE8E2; }
   #p-plans .plan-row > [role="cell"] { min-width: 0; overflow-wrap: anywhere; }
-  #p-plans .plan-row:not(.plan-head) > .plan-premium { background: transparent; }
+  #p-plans .plan-row:not(.plan-head):not(.plan-group) > .plan-premium { background: #FDF4EE; }
   #p-plans .plan-price span { white-space: normal; }
   /* app card: a smaller phone mock-up so the text gets the room */
   #p-plans .plan-app { gap: 14px; padding: 14px 16px 16px; }
@@ -501,15 +508,15 @@ html.on-product #p-fx { overflow-x: clip; }
   #p-plans .plan-app-txt h3 { font-size: 24.8px; }
   #p-plans .plan-app-txt p { font-size: 15px; line-height: 22.5px; }
 
-  /* why Alaro: two equal columns with a small gutter; each Alaro answer is its own rounded card */
-  #p-why { padding-inline: 14px; }
-  #p-why .why-t thead tr, #p-why .why-t tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 8px; }
-  #p-why .why-t thead .why-a { border: 1px solid #EFD9C5; border-radius: 20px; }
-  #p-why .why-t thead .why-o { border-bottom: 0; }
+  /* why Alaro: full-bleed panel with joined, rounded comparison cards */
+  #p-why { margin-inline: 0; padding-inline: 8px; border-radius: 0; }
+  #p-why .why-t thead tr, #p-why .why-t tbody tr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 0; }
+  #p-why .why-t thead .why-a { border: 1px solid #EFD9C5; border-radius: 22px 22px 0 0; }
+  #p-why .why-t thead .why-o { border-bottom: 1px solid #ECEAE6; }
   #p-why .why-t tbody th { padding: 18px 2px 8px; font-size: 11.5px; }
   #p-why .why-t tbody td { min-height: 0; padding: 12px !important; font-size: 13.5px; }
-  #p-why .why-t tbody .why-a { border: 1px solid #EFD9C5; border-radius: 14px !important; }
-  #p-why .why-t tbody .why-o { border-bottom: 0; padding-left: 4px !important; }
+  #p-why .why-t tbody .why-a { border: 1px solid #EFD9C5; border-right: 0; border-radius: 18px 0 0 18px !important; }
+  #p-why .why-t tbody .why-o { border: 1px solid #ECEAE6; border-left: 0; border-radius: 0 18px 18px 0; padding-left: 12px !important; }
   #p-why .why-o .why-c { gap: 8px; }
 }
 

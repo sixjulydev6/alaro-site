@@ -114,8 +114,8 @@ html {
   html.on-product #p-camera .v1c-wrap { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
 
   /* Your footage stays yours (privacy card) */
-  html.on-product #p-privacy { padding-block: 120px !important; padding-inline: clamp(24px, 15.28vw, 220px) !important; }
-  html.on-product #p-privacy .pv2 { max-width: none !important; margin-inline: 0 !important; width: auto !important; }
+  html.on-product #p-privacy { padding-block: 120px !important; padding-inline: 20px !important; }
+  html.on-product #p-privacy .pv2 { max-width: 1010px !important; margin: 32px auto clamp(56px, 6vw, 96px) !important; width: auto !important; }
 
   /* Frequently asked questions */
   html.on-product #p-faq { padding-inline: var(--edge) !important; padding-top: 120px !important; }
@@ -219,6 +219,8 @@ html:not(.on-product) main > :is(#pick, #features, #ai-intro, #v1-colour, #v1-st
   #pick .tab,
   #ai-intro .aii-tabs > button { flex: 1 1 0 !important; min-width: 0 !important; padding-inline: 6px !important; white-space: nowrap !important; text-align: center;
     font-size: clamp(14px, 4.5vw, 18px) !important; }
+  #ai-intro .aii-tabs { flex: 0 0 auto !important; width: auto !important; }
+  #ai-intro .aii-tabs > button { flex: 0 0 auto !important; padding: 8px 16px !important; font-size: 16px !important; }
 
   :is(a.btn, button.btn, .btn.cta, .nav-buy, .pick-cta, .v1c-buy, .mc-btn, .nf-btn, .buy-pill a, .buy-pill button) { white-space: nowrap !important; }
 }
@@ -253,15 +255,10 @@ html:not(.on-product) main > :is(#pick, #features, #ai-intro, #v1-colour, #v1-st
   .sto .mc-stage { margin-inline: 10px !important; }
   main.pp > .po-intro { margin-inline: 0 !important; }   /* Journal: the page already gives 10px */
   .mc-stage .mc-copy { padding-inline: 20px !important; }
-  /* the two buttons sit side by side in one row, each half the width, a little smaller */
-  .mc-stage .mc-cta { flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; width: 100% !important; }
-  .mc-stage .mc-cta .mc-btn { flex: 1 1 0 !important; min-width: 0; width: auto !important; justify-content: center; gap: 6px; padding: 11px 10px !important; font-size: 14px !important; }
-  .mc-stage > .mc-cta { width: calc(100% - 40px) !important; }   /* homepage: the button row floats in the card, 20px from each side */
-}
-/* very narrow phones (≤ 359px): the side-by-side buttons tighten up a little more so "Explore the camera" fits */
-@media (max-width: 359px) {
-  .mc-stage .mc-cta { gap: 6px !important; }
-  .mc-stage .mc-cta .mc-btn { padding: 10px 6px !important; font-size: 12.5px !important; gap: 4px; }
+  /* The homepage hero buttons stack vertically and remain content-sized on phones. */
+  html.v2 #mc-track .mc-stage .mc-cta { flex-direction: column !important; flex-wrap: nowrap !important; align-items: center !important; gap: 8px !important; width: max-content !important; }
+  html.v2 #mc-track .mc-stage .mc-cta .mc-btn { flex: 0 0 auto !important; min-width: 0 !important; width: max-content !important; justify-content: center; gap: 8px; padding: 11px 16px !important; font-size: 14px !important; }
+  html.v2 #mc-track .mc-stage > .mc-cta { width: max-content !important; }
 }
 
 /* Family + Business "More ways alaro fits your day": same 110px (var(--edge)) side padding as the other sections, grid fills it */
@@ -278,7 +275,7 @@ html:not(.on-product) main > :is(#pick, #features, #ai-intro, #v1-colour, #v1-st
   .biz #stories { --pad-x: 120px !important; --pad-y: 120px !important; padding-top: 120px !important; }
   .biz #stories .fs-band { padding-bottom: 120px !important; }
   :is(.fam, .biz) > section#more { padding-inline: var(--edge) !important; }
-  .fam > section#more { padding-inline: clamp(24px, 8.34vw, 120px) !important; }
+  .fam > section#more { padding-inline: 235px !important; }
   .biz > section#more { padding: 120px !important; }
   :is(.fam, .biz) #more .mf-grid { max-width: none !important; }
 }

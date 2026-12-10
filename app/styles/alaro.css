@@ -1235,8 +1235,8 @@
   /* ---------- Variation 2 hero: a match cut on scroll. The camera never moves; the world around it changes ---------- */
   .mc-track:not(.sto *) { display: none; }
   .v2 .hero-wrap { display: none !important; }
-  .v2 .mc-track:not(.sto *) { display: block; position: relative; height: calc(100svh + 150vh); margin-top: 10px; }
-  .mc-stage:not(.sto *) { position: sticky; top: 10px; height: calc(100svh - 20px); border-radius: clamp(22px, 2.2vw, 34px); overflow: hidden; isolation: isolate; background: #2a1a10; }
+  .v2 .mc-track:not(.sto *) { display: block; position: relative; height: auto; margin-top: 10px; }
+  .mc-stage:not(.sto *) { position: relative; top: 0; height: calc(100svh - 20px); border-radius: clamp(22px, 2.2vw, 34px); overflow: hidden; isolation: isolate; background: #2a1a10; }
   .mc-world:not(.sto *) { position: absolute; left: 0; top: 0; }
   .mc-stage:not(.sto *)::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgb(30 14 2 / .5) 0%, rgb(30 14 2 / .22) 34%, rgb(30 14 2 / 0) 52%); pointer-events: none; }
   .mc-scene:not(.sto *) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; display: block; opacity: 0; transition: opacity .34s cubic-bezier(.65, 0, .35, 1); }
@@ -1259,7 +1259,7 @@
   html.v2:not(.on-product) #mc-tag { display: none !important; }
   @media (prefers-reduced-motion: reduce) {
     .v2 .mc-track:not(.sto *) { height: auto; }
-    .mc-stage:not(.sto *) { position: relative; top: 0; height: 80svh; }
+    .mc-stage:not(.sto *) { position: relative; top: 0; height: calc(100svh - 20px); }
   }
 
   /* ---------- Variation 2: a margin round the whole page, a split hero, gradient highlights on hover ---------- */
@@ -1839,6 +1839,11 @@
     html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); aspect-ratio: 3 / 4.6; }
     html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .slide .panel { grid-column: 1; grid-row: 2; }
     html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .cap { grid-row: 1; width: auto; padding: 14px 8px 4px; gap: 10px; }
+    html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) #pick .slide .cap h3 { font-size: 26px !important; line-height: 1.05; letter-spacing: -0.045em; }
+    html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) #pick .slide.kpet .cap h3 { width: max-content; font-size: clamp(22px, 6.67vw, 26px) !important; line-height: 1.05; letter-spacing: -0.035em; white-space: nowrap; }
+  }
+  @media (max-width: 359px) {
+    html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) #pick .slide.kpet .cap h3 { width: auto; white-space: normal; }
   }
   @media (max-width: 900px) { html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .pick { grid-template-columns: minmax(0, 1fr); align-items: start; } }
   /* Ask card: no drop shadow under the clip results; the soft edge glow from Figma stays */
@@ -2148,9 +2153,9 @@
   .v1-stories { background: linear-gradient(180deg, #ffffff 0%, #EDFFE3 100%); padding: clamp(40px, 4.2vw, 60px) clamp(16px, 8.3vw, 120px) clamp(48px, 4.2vw, 60px); }
   .v1s-head h2 { font-size: clamp(1.75rem, 1.2rem + 1.6vw, 2.5rem); color: #111111; margin-bottom: clamp(28px, 3.6vw, 52px); }
   .v1s-row { position: relative; display: flex; gap: clamp(12px, 2.2vw, 32px); height: clamp(360px, 36vw, 520px); max-width: 1200px; }
-  .v1s-row .st { position: relative; margin: 0; flex: 1 1 0; min-width: 0; border-radius: clamp(28px, 3vw, 44px); overflow: hidden; cursor: pointer; isolation: isolate;
+  .v1s-row .st { position: relative; margin: 0; flex: 1 1 0; min-width: 0; border-radius: 70px; overflow: hidden; cursor: pointer; isolation: isolate;
     transition: flex-grow .8s cubic-bezier(.2, .8, .2, 1); }
-  .v1s-row .st.on { flex-grow: 3.7; cursor: default; }
+  .v1s-row .st.on { flex-grow: 3.7; border-radius: 40px; cursor: default; }
   .v1s-row .st img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .v1s-row .st::after { content: ""; position: absolute; inset: auto 0 0; height: 55%; background: linear-gradient(0deg, rgb(15 10 6 / .6), rgb(15 10 6 / 0)); pointer-events: none; }
   .v1s-row figcaption { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 20px 20px 22px; color: #ffffff; display: grid; gap: 4px; text-align: center; }
@@ -2163,10 +2168,12 @@
   .v1s-pp { position: absolute; z-index: 2; width: 36px; height: 36px; border: 0; border-radius: 50%; cursor: pointer; display: grid; place-items: center; background: rgb(255 255 255 / .9); color: #111111; }
   .v1s-pp svg { grid-area: 1 / 1; width: 15px; height: 15px; } .v1s-pp .i-play, .v1s-pp.is-playing .i-play { display: none; } .v1s-pp:not(.is-playing) .i-play { display: block; } .v1s-pp:not(.is-playing) .i-pause { display: none; }
   /* 7. built for the way you live and work */
+  @media (max-width: 1023px) { .v1s-row .st { border-radius: 36px; } }
   @media (max-width: 900px) { .v1c-c { grid-column: 1 / span 2; grid-row: auto; } .v1c-copy { grid-column: 1 / span 2; }
     .v1s-row { overflow-x: auto; height: 420px; scroll-snap-type: x mandatory; } .v1s-row .st { flex: 0 0 64vw; scroll-snap-align: start; } .v1s-row .st.on { flex-grow: 0; }
     .v1s-row .st figcaption b, .v1s-row .st figcaption span { display: block; } .v1s-pp { display: none; }
   }
+  @media (max-width: 639px) { .v1s-row .st.on { border-radius: 28px; } }
   @media (prefers-reduced-motion: reduce) { .v1s-row .st { transition: none; } }
 
   /* colour section: each picture slot holds the three colours; picking a colour crossfades to it */
@@ -2206,7 +2213,7 @@
   .v1c-sw button { width: 26px; height: 26px; }
   .v1c-c { gap: 12px; }
   /* stories: cards sit closer together */
-  .v1s-row { gap: clamp(8px, .9vw, 12px); }
+  .v1s-row { gap: 32px; }
   /* buy pills: they read the section behind them. Over dark sections the text turns white and Buy now stays white;
      over light sections the text is dark and Buy now turns black */
   .pp-bar .pp-bar-txt small, .pp-bar .pp-bar-price { transition: color .35s ease; }
@@ -2554,7 +2561,8 @@
   @media (max-width: 520px) {
     .aii-grid { grid-template-columns: 1fr; }
     .aii-tile.t-night, .aii-tile.t-day { aspect-ratio: 4 / 5; }
-    .aii-tabs > button { font-size: 16px; padding: 8px 16px; }
+    .aii-tabs { flex: 0 0 auto; width: min(255px, 100%) !important; max-width: 100%; box-sizing: border-box; }
+    .aii-tabs > button { flex: 1 1 0; min-width: 0; text-align: center; font-size: 16px !important; line-height: 27.9px; padding: 8px 6px; }
   }
   @media (prefers-reduced-motion: reduce) { .aii-q, .aii-tile > video, .aii-tile > img, .aii-p, .aii-n { transition: none !important; animation: none !important; } }
 
@@ -2704,7 +2712,12 @@ html.v2 #features .ft-fly { display: none !important; }
   html.v2 #ai-intro .t-day .v-s { object-position: 50% 20%; }
   html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile { --n: min(calc(100cqw / 420), 1px); }
   html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile .aii-q { left: 50%; translate: -50% 0; transform-origin: 50% 100%; bottom: calc(var(--n) * 22);
-    font-size: max(14px, calc(var(--u) * 23)); max-width: calc(100% - var(--n) * 24); padding: calc(var(--u) * 12) calc(var(--u) * 20) calc(var(--u) * 13); }
+    display: block; width: min(72%, 340px); max-width: min(72%, 340px); white-space: normal;
+    font-size: max(14px, calc(var(--u) * 23)); padding: calc(var(--u) * 12) calc(var(--u) * 20) calc(var(--u) * 13); }
+  html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile .aii-qt { white-space: normal; }
+  @media (max-width: 760px) {
+    html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile .aii-q { width: min(84%, 340px); max-width: min(84%, 340px); }
+  }
   html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile:is([data-st="up"], [data-st="note"]) .aii-q { opacity: 1; transform: none; bottom: calc(var(--n) * 22 + var(--nh, 80px) + 12px); }
   html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile[data-st="out"] .aii-q { opacity: 0; transform: translateY(-8px) scale(.96); bottom: calc(var(--n) * 22 + var(--nh, 80px) + 12px); }
   html.v2 #ai-intro .aii-grid:not(.aii-biz) .aii-tile .aii-n { top: auto; bottom: calc(var(--n) * 22); transform: translateY(16px) scale(.9); transform-origin: 50% 100%; }
@@ -2720,6 +2733,10 @@ html.v2 #features .ft-fly { display: none !important; }
   html.v2 #every-moment .ak-card .ak-txt { padding: 24px 28px 30px; }
   html.v2 #every-moment .ak-card .ak-txt h3 { font-size: clamp(18px, 1.53vw, 22px); font-weight: 500; color: #111111; letter-spacing: -0.02em; }
   html.v2 #every-moment .ak-card .ak-txt p { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #5C5249; }
+  @media (max-width: 639px) {
+    html.v2 #every-moment .ak-card.k5-mm .ak-txt h3 { width: 224px; max-width: 100%; text-wrap: wrap; }
+    html.v2 #every-moment .ak-card.k5-fall .ak-txt h3 { width: 224px; max-width: 100%; text-wrap: wrap; }
+  }
   html.v2 #every-moment .ak-card.c-ask { --k5: #FFE0CC; --k5v: #FFF0E6; }
   html.v2 #every-moment .ak-card.c-alert { --k5: #DDD7CB; --k5v: #F3ECDF; }
   html.v2 #every-moment .ak-card.c-mem { --k5: #FFD9DB; --k5v: #FFECED; }
@@ -3351,12 +3368,16 @@ html.v2 #features .ft-fly { display: none !important; }
   /* Variation 2: the Variation 1 hero opens the page, and the match cut closes it as the call to action */
   html.v2 .hero-wrap { display: block !important; grid-template-columns: none; padding: 10px 0 0; }
   html.v2 .mc-track:not(.sto *) { margin-top: 10px; margin-bottom: 10px; }
-  .mc-cta:not(.sto *) { position: absolute; z-index: 3; left: 50%; bottom: clamp(64px, 10vh, 110px); translate: -50% 0; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
-  .mc-btn:not(.sto *) { display: inline-flex; align-items: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-size: 1rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: transform .3s ease, background-color .3s ease; }
+  .mc-cta:not(.sto *) { position: absolute; z-index: 3; left: 50%; bottom: clamp(54px, 8.5vh, 68px); translate: -50% 0; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .mc-btn:not(.sto *) { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: transform .3s ease, background-color .3s ease; }
   .mc-btn:not(.sto *):hover { transform: translateY(-2px); }
   .mc-pri:not(.sto *) { background: #FF6400; color: #ffffff; }
   .mc-sec:not(.sto *) { background: rgb(255 255 255 / .16); color: #ffffff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); }
   .mc-sec:not(.sto *):hover { background: rgb(255 255 255 / .26); }
+  @media (min-width: 640px) {
+    .mc-btn:not(.sto *) { gap: 7.11px; padding: 14px 24px; border-radius: 26.4px; font-size: 16px; line-height: 24.8px; }
+    .mc-pri:not(.sto *) { width: 190.109375px; height: 52.796875px; box-sizing: border-box; }
+  }
 
   /* "Home, in your pocket." card: title at the top, a smaller line set at the bottom */
   .pl-copy { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; flex: 0 0 auto; min-height: 40%; box-sizing: border-box; }

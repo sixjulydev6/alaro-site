@@ -1010,7 +1010,7 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
   const SPK = '<svg viewBox="0 0 24 24"><path d="M17.81 8.81L17.38 8.59 17.02 8.46 16.52 8.37 15.89 8.35 15.72 8.30 15.54 8.18 15.41 8.02 15.33 7.82 15.31 7.69 15.29 7.09 15.19 6.58 15.05 6.22 14.85 5.84 14.58 5.48 14.21 5.11 13.78 4.83 13.31 4.61 12.81 4.48 12.29 4.43 11.78 4.47 11.28 4.61 10.80 4.82 10.37 5.11 10.00 5.48 9.72 5.86 11.61 9.93 12.29 9.26 13.74 10.70ZM6.77 13.95L7.20 14.17 7.56 14.30 8.06 14.39 8.69 14.41 8.86 14.46 9.04 14.58 9.17 14.74 9.25 14.94 9.27 15.07 9.29 15.67 9.39 16.18 9.53 16.54 9.73 16.92 10.00 17.28 10.37 17.65 10.80 17.93 11.27 18.15 11.77 18.28 12.29 18.33 12.80 18.29 13.30 18.15 13.78 17.94 14.21 17.65 14.58 17.28 14.86 16.90 12.97 12.83 12.29 13.50 10.84 12.06Z" fill="#fff"/><path d="M9.27 7.72L9.23 7.89 9.15 8.04 9.01 8.20 8.86 8.29 8.66 8.35 8.07 8.37 7.63 8.45 7.13 8.62 6.68 8.87 6.33 9.14 6.02 9.46 5.77 9.83 5.57 10.23 5.41 10.72 5.34 11.24 5.34 11.52 5.37 11.82 5.49 12.32 5.70 12.80 5.98 13.24 6.34 13.62 6.77 13.95 10.84 12.06 10.17 11.38 11.61 9.93 9.72 5.86 9.50 6.29 9.36 6.72 9.28 7.16ZM14.86 16.90L15.08 16.47 15.21 16.11 15.30 15.61 15.32 14.98 15.39 14.78 15.49 14.63 15.65 14.50 15.85 14.42 15.98 14.40 16.58 14.38 17.09 14.28 17.45 14.14 17.83 13.94 18.19 13.67 18.56 13.30 18.84 12.87 19.06 12.40 19.19 11.90 19.24 11.38 19.20 10.87 19.06 10.37 18.85 9.89 18.56 9.46 18.19 9.09 17.81 8.81 13.74 10.70 14.41 11.38 12.97 12.83Z" fill="#fff" fill-opacity=".72"/></svg>';
   const box = (cam, label, time, pc, cls = '') => {
     const b = document.createElement('div'); b.className = 'ms-face ' + cls; b.style.setProperty('--pc', pc);
-    b.innerHTML = '<i class="ms-ring"></i>' + (label ? `<em><i class="b">${SPK}</i><span>${label}</span>${time ? `<small>${time}</small>` : ''}</em>` : '');
+    b.innerHTML = '<i class="ms-ring"></i>' + (label ? `<em><i class="b${cls.includes('brand') ? ' uc-ai' : ''}">${SPK}</i><span>${label}</span>${time ? `<small>${time}</small>` : ''}</em>` : '');
     cam.appendChild(b); return b;
   };
   const place = (m, b, fx, fy, fw, fh) => { const [x, y] = m.pt(fx, fy); Object.assign(b.style, { left: x + 'px', top: y + 'px', width: fw * m.dw + 'px', height: (fh || fw) * m.dw + 'px' }); };
@@ -1044,11 +1044,11 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
   const ending = (tl, ms, at) => tl.fromTo(q(ms, '.ms-curtain'), { opacity: 0 }, { opacity: 1, duration: .7, ease: 'power2.inOut' }, at);
 
   const stories = {
-    /* attendance: the morning shift over the café, a quick face scan of the three staff, then the note that all 3 are in */
+    /* attendance: scan the staff who arrived, then show who is still missing */
     'uc-staff'(ms) {
       const cam = q(ms, '.ms-cam'), scan = q(cam, '.ms-scan'), dim = q(cam, '.ms-dim'), chip = q(ms, '.ms-count'), lbl = q(chip, '.ms-lbl'), num = q(chip, 'b'), dot = q(chip, '.ms-dot'), note = q(ms, '.ms-note');
-      const staff = [['Arjun', .198, .307, '9:28', ''], ['Ravi', .541, .360, '9:02', ''], ['Divya', .785, .447, '9:10', '']];
-      const faces = staff.map(([n, , , t, c]) => box(cam, n, t, '#0A84FF', c));
+      const staff = [['Arjun', .198, .307, '9:28', 'brand'], ['Ravi', .541, .360, '9:02', 'brand'], ['Divya', .785, .447, '9:10', 'brand']];
+      const faces = staff.map(([n, , , t, c]) => box(cam, n, t, '#FF6400', c));
       const layout = () => { const m = mapper(cam); staff.forEach(([, x, y], i) => place(m, faces[i], x, y, .05, .066)); };
       const build = () => {
         const tl = G.timeline({ repeat: -1 }), cnt = { n: 0 };
@@ -1057,30 +1057,30 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
         tl.fromTo(cam, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1 }, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1, duration: .01 }, 0)
           .to(cam, { scale: 1.04, duration: 2.4, ease: 'expo.out' }, 2.0)
           .fromTo(chip, { autoAlpha: 0, y: -12, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2)' }, 2.6)
-          .call(() => { lbl.textContent = 'Scanning faces'; dot.style.setProperty('--dc', '#0A84FF'); dot.classList.add('ping'); }, null, 2.6)
+          .call(() => { lbl.textContent = 'Scanning faces'; dot.style.setProperty('--dc', '#FF6400'); dot.classList.add('ping'); }, null, 2.6)
           .fromTo(scan, { yPercent: -100, opacity: 0 }, { yPercent: 420, opacity: 1, duration: 1.5, ease: 'power1.inOut' }, 2.75)
           .to(scan, { opacity: 0, duration: .3 }, 4.0)
           .fromTo(faces, { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 1, scale: 1, duration: .55, ease: 'back.out(2.2)', stagger: .22 }, 2.95)
           .fromTo(faces.map(f => q(f, 'em')), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power3.out', stagger: .22 }, 3.15)
-          .fromTo(cnt, { n: 0 }, { n: 3, duration: 1.1, ease: 'power1.out', onUpdate: () => { num.textContent = Math.round(cnt.n) + '/3'; } }, 2.95)
-          .call(() => { dot.style.setProperty('--dc', '#34C759'); }, null, 4.7)
+          .fromTo(cnt, { n: 0 }, { n: 3, duration: 1.1, ease: 'power1.out', onUpdate: () => { num.textContent = Math.round(cnt.n) + '/4'; } }, 2.95)
+          .call(() => { dot.style.setProperty('--dc', '#FF6400'); }, null, 4.7)
           .fromTo(num, { scale: 1 }, { scale: 1.3, duration: .18, yoyo: true, repeat: 1, ease: 'power2.out' }, 4.7)
           .to(faces, { autoAlpha: 0, scale: .85, duration: .45, ease: 'power2.in', stagger: .04 }, 5.0)
           .to(chip, { autoAlpha: 0, y: -10, duration: .4, ease: 'power2.in' }, 5.1)
           /* the café stays in view; the attendance note lands over it */
           .to(cam, { scale: 1, duration: .9, ease: 'expo.inOut' }, 5.2);
         noteIn(tl, note, 5.75, 30);
-        tl.fromTo(q(note, '.ms-btn'), { boxShadow: '0 0 0 0 rgb(10 132 255 / .5)' }, { boxShadow: '0 0 0 10px rgb(10 132 255 / 0)', duration: 1.1, ease: 'power2.out', repeat: 1 }, 7.0);
+        tl.fromTo(q(note, '.ms-btn'), { boxShadow: '0 0 0 0 rgb(255 100 0 / .5)' }, { boxShadow: '0 0 0 10px rgb(255 100 0 / 0)', duration: 1.1, ease: 'power2.out', repeat: 1 }, 7.0);
         ending(tl, ms, 9.6);
         return tl;
       };
       return { layout, build };
     },
-    /* customers: save Meera with a few notes, the card flies to her in the shop, then the personal update */
+    /* customers: save Sunitha with a few notes, the card flies to her in the shop, then the personal update */
     'uc-cust'(ms) {
       const cam = q(ms, '.ms-cam'), dim = q(cam, '.ms-dim'), sh = q(ms, '.ms-sheet'), av = q(sh, '.ms-av-face'), typed = q(sh, '.ms-typed'), caret = q(sh, '.ms-caret');
       const tags = qa(sh, '.ms-tags span'), sw = q(sh, '.ms-sw'), knob = q(sw, 'i'), saved = q(sh, '.ms-saved'), note = q(ms, '.ms-note');
-      const face = box(cam, 'Meera', 'Regular', '#FF6400'); const NAME = 'Meera Sharma'; let target = [0, 0];
+      const face = box(cam, 'Sunitha', 'Regular', '#FF6400'); const NAME = 'Sunitha'; let target = [0, 0];
       const layout = () => { const m = mapper(cam); place(m, face, .662, .478, .075, .1); avatar(av, cam);
         const [x, y] = m.pt(.66, .47), s = 1.04; target = [(x - m.W / 2) * s, (y - m.H / 2) * s]; };
       const build = () => {
@@ -1101,6 +1101,7 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
           .fromTo(q(face, 'em'), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power3.out' }, 4.6)
           .fromTo(dim, { opacity: 0 }, { opacity: 1, duration: .7 }, 5.0)
           .to(cam, { scale: 1.1, duration: 4, ease: 'power1.out' }, 5.0);
+        q(note, '.tx').textContent = `${NAME} is here.`;
         noteIn(tl, note, 5.15, 30);
         ending(tl, ms, 9.6);
         return tl;
@@ -1272,7 +1273,7 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
   const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask);
   /* the title, as in Variation 1: each word rises out of a blur on arrival, and the letter under the cursor lifts, leaving a soft wave */
-  h1.setAttribute('aria-label', 'Your business, always within reach.');
+  h1.setAttribute('aria-label', 'The camera that makes you a smarter business owner.');
   const letters = [];
   [...h1.childNodes].forEach(n => {
     if (n.nodeType !== 3) return;

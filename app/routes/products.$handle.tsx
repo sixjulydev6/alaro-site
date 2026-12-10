@@ -10,7 +10,6 @@ import {useDomBehaviour} from '~/lib/useDomBehaviour';
 import {ProductHero} from '~/components/product/ProductHero';
 import {Places} from '~/components/product/Places';
 import {Wide} from '~/components/product/Wide';
-import {Near} from '~/components/product/Near';
 import {Privacy} from '~/components/product/Privacy';
 import {Plans} from '~/components/product/Plans';
 import {WhyAlaro} from '~/components/product/WhyAlaro';
@@ -102,7 +101,6 @@ export default function ProductPage() {
         <Wide />
         <Plans />
         <WhyAlaro product={product} />
-        <Near />
         <ColourBuy product={product} mode="product" />
         <Specs specs={content.specs} inTheBox={content.inTheBox} />
         <Faq items={content.faq} id="p-faq" idPrefix="fp-pfq" start={11} />

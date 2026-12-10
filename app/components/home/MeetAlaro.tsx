@@ -15,18 +15,6 @@ export function MeetAlaro() {
       <div className="mc-stage" id="mc-stage">
         <div className="mc-world" id="mc-world">
           <SiteImage className="mc-scene on" alt="" data-scene="0" />
-          {" "}
-          <SiteImage className="mc-scene" alt="" data-scene="1" />
-          {" "}
-          <SiteImage className="mc-scene" alt="" data-scene="2" />
-          {" "}
-          <SiteImage className="mc-scene" alt="" data-scene="3" />
-          {" "}
-          <SiteImage className="mc-scene" alt="" data-scene="4" />
-          {" "}
-          <SiteImage className="mc-scene" alt="" data-scene="5" />
-          {" "}
-          <SiteImage className="mc-scene" alt="" data-scene="6" />
         </div>
         {" "}
         <div className="mc-copy" id="mc-copy">

@@ -186,7 +186,7 @@ export function EveryMoment() {
             <li className="ak-card k5 k5-face" style={{"--i": "1"}} aria-roledescription="slide" aria-label="Unknown faces">
               <div className="ak-vis" data-st="a">
                 <p className="sr-only">
-                  Night vision at the front door picks up someone alaro doesn’t recognise, and an alert says: Unknown face detected near front door.
+                  Night vision at the front door picks up someone Alaro doesn’t know, and an alert says: Someone Alaro doesn’t know is at the gate.
                 </p>
                 {" "}
                 <video className="k5-i k5-a k5-v" muted loop playsInline preload="metadata" poster="/videos/k5-door.jpg" aria-hidden="true">
@@ -213,11 +213,13 @@ export function EveryMoment() {
                         Front door
                       </span>
                       <small>
-                        Just now
+                        11:20 PM
                       </small>
                     </p>
                     <p className="k5-ans">
-                      Unknown face detected near front door
+                      Someone Alaro doesn’t know is at the
+                      <br />
+                      gate.
                     </p>
                   </div>
                 </div>
@@ -236,7 +238,7 @@ export function EveryMoment() {
             <li className="ak-card k5 k5-fall" style={{"--i": "2"}} aria-roledescription="slide" aria-label="Fall detection">
               <div className="ak-vis" data-st="idle">
                 <p className="sr-only">
-                  An urgent alert on the phone: Papa may have fallen near the sofa at 4:12 pm and hasn’t got up. Your emergency contacts have been told. Opening it shows the clip.
+                  An urgent alert on the phone: Papa may have fallen near the sofa and hasn’t got up. Rohan and Meera have been told. Opening it shows the clip.
                 </p>
                 {" "}
                 <div className="k5-ph" aria-hidden="true">
@@ -250,7 +252,7 @@ export function EveryMoment() {
                           Urgent
                         </b>
                         <small>
-                          1min
+                          4:12 PM
                           <i className="k5-chev" />
                         </small>
                       </p>
@@ -271,7 +273,7 @@ export function EveryMoment() {
                           Urgent
                         </b>
                         <small>
-                          1min
+                          4:12 PM
                           <i className="k5-chev up" />
                         </small>
                       </p>
@@ -283,7 +285,7 @@ export function EveryMoment() {
                           </svg>
                         </i>
                         <span>
-                          Papa may have fallen near the sofa at 4:12 pm and hasn’t got up. Your emergency contacts have been told.
+                          Papa may have fallen near the sofa and hasn’t got up. Rohan and Meera have been told.
                         </span>
                       </p>
                       <p className="k5-bs">
@@ -324,7 +326,7 @@ export function EveryMoment() {
             <li className="ak-card k5 k5-cry" style={{"--i": "3"}} aria-roledescription="slide" aria-label="Cry detection">
               <div className="ak-vis" data-st="a">
                 <p className="sr-only">
-                  Mira cries in the nursery; the camera hears it and sends an alert: Mira has been crying for 2 minutes.
+                  Mira cries in the nursery; the camera hears it and sends an alert at 11:42 AM: Mira has been crying for 2 minutes and hasn’t settled.
                 </p>
                 {" "}
                 <SiteImage className="k5-i k5-a" src="/images/k5-cry.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true" />
@@ -358,11 +360,11 @@ export function EveryMoment() {
                         Nursery
                       </span>
                       <small>
-                        2 min
+                        11:42 AM
                       </small>
                     </p>
                     <p className="k5-ans">
-                      Mira has been crying for 2 minutes
+                      Mira has been crying for 2 minutes and hasn’t settled.
                     </p>
                   </div>
                 </div>
@@ -447,10 +449,10 @@ export function EveryMoment() {
                     </video>
                     <figcaption>
                       <b>
-                        Pillow fort
+                        Fort time, round two
                       </b>
                       <small>
-                        Pure Joy
+                        Aarav and Mira · 3:10 PM
                       </small>
                     </figcaption>
                   </figure>
@@ -461,7 +463,7 @@ export function EveryMoment() {
                         Nap with Bruno
                       </b>
                       <small>
-                        Sleepy Paws
+                        Sleepy Paws · 4:05 PM
                       </small>
                     </figcaption>
                   </figure>
@@ -469,10 +471,10 @@ export function EveryMoment() {
                     <SiteImage src="/images/k5-s3.jpg" alt="" loading="lazy" decoding="async" />
                     <figcaption>
                       <b>
-                        Golden hour
+                        Golden hour at home
                       </b>
                       <small>
-                        Sunset Smiles
+                        6:15 PM
                       </small>
                     </figcaption>
                   </figure>
@@ -480,10 +482,10 @@ export function EveryMoment() {
                     <SiteImage src="/images/k5-s4.jpg" alt="" loading="lazy" decoding="async" />
                     <figcaption>
                       <b>
-                        Tea with Nani
+                        An hour with Nani
                       </b>
                       <small>
-                        Nani’s Stories
+                        5:30 PM
                       </small>
                     </figcaption>
                   </figure>

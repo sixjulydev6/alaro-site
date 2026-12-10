@@ -982,8 +982,12 @@
   .sto .as-vis-2 { margin-top: .35em; max-width: 22ch; font-size: .48em; line-height: 1.1; letter-spacing: -0.045em; color: rgb(17 17 17 / .4); }
   .sto .as-vis-foot { margin-top: clamp(48px, 6vw, 96px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px clamp(32px, 6vw, 96px); align-items: end; }
   .sto .as-vis-p { grid-column: 2; margin: 0; max-width: 30em; font-size: clamp(1.125rem, 1rem + .45vw, 1.4375rem); line-height: 1.5; letter-spacing: -0.015em; color: var(--ink); text-wrap: pretty; }
-  .sto .as-vis-tag { grid-column: 2; margin: 0; font-size: clamp(1.125rem, 1rem + .45vw, 1.4375rem); font-weight: 500; color: #2C67AA; }   /* the deep blue from this page's hero banner */
+  .sto .as-vis-tag { grid-column: 2; margin: 0; font-family: Lora, serif; font-size: 28.48px; font-style: italic; font-weight: 500; line-height: 37.02px; letter-spacing: -0.28px; color: #FF6400; }
   @media (max-width: 760px) { .sto .as-vis-foot { grid-template-columns: 1fr; } .sto .as-vis-p, .sto .as-vis-tag { grid-column: 1; } }
+  @media (max-width: 760px) {
+    .sto .as-vis-h { font-size: 44px; line-height: 43.12px; letter-spacing: -2.64px; }
+    .sto .as-vis-2 { margin-top: 7.392px; font-size: 21.12px; line-height: 23.232px; letter-spacing: -0.9504px; }
+  }
 
   /* intelligence: orange panel, no photographs */
   .sto .as-int { margin: 0 10px; border-radius: clamp(22px, 2.2vw, 34px); color: #ffffff; padding: clamp(80px, 9vw, 140px) clamp(22px, 8.3vw, 120px);
@@ -1073,7 +1077,7 @@
   @media (max-width: 860px) { .sto #main .as-int { grid-template-columns: 1fr; grid-template-areas: "top" "list" "ask"; } }
 
   /* founder story, variation B */
-  .sto .as-fs2 { margin: clamp(48px, 6vw, 96px) 0 0; }
+  .sto .as-fs2 { margin: clamp(48px, 6vw, 96px) 0 120px; }
   .sto .as-fs2-a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(48px, 8vw, 140px); align-items: center; padding: clamp(80px, 9vw, 140px) var(--gx); }
   .sto .as-fs2-l .as-k { margin-bottom: 16px; }
   .sto .as-fs2-h { margin: 0; font-size: 73px; font-weight: 400; line-height: 1; letter-spacing: -0.055em; color: var(--ink); text-wrap: balance; }
@@ -1108,13 +1112,15 @@
   .sto .as-fs2-m dd { margin: 12px 0 0; max-width: 18em; font-size: .9375rem; line-height: 1.45; color: var(--ink-soft); }
   @media (max-width: 860px) {
     .sto .as-fs2-a { grid-template-columns: 1fr; }
+    .sto .as-fs2-h { font-size: 41.6px; line-height: 41.6px; letter-spacing: -2.288px; }
+    .sto .as-fs2-q { font-size: 35.2px; line-height: 36.608px; letter-spacing: -1.76px; }
     .sto .as-fs2-m { grid-template-columns: 1fr; }
     .sto .as-fs2-m > div, .sto .as-fs2-m > div:first-child { padding: 12px 0; border: 0; }
   }
-  @media (max-width: 639px) { .sto .as-fs2-b { margin: 0 8px; } }
+  @media (max-width: 639px) { .sto .as-fs2-b { margin: 0 8px; padding: 80px 22px 56px; } }
 
   /* investors and advisors as a profile grid (Nov 19): placeholder portraits until real photos are added */
-  .sto #main .as-inv-list { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(32px, 4vw, 56px); }
+  .sto #main .as-inv-list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(32px, 4vw, 56px); }
   .sto #main .as-inv-list li { display: flex; flex-direction: column; align-items: flex-start; gap: 0; padding: 0; border: 0; }
   .sto #main .as-inv-th { width: 100%; height: auto; aspect-ratio: 1 / 1; border-radius: clamp(16px, 1.6vw, 22px); font-size: 0; color: transparent;
     background: #F1EEE9 url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20120%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2246%22%20r%3D%2219%22%20fill%3D%22%23d9d3cb%22/%3E%3Cpath%20d%3D%22M14%20120c2-26%2017-41%2036-41s34%2015%2036%2041z%22%20fill%3D%22%23d9d3cb%22/%3E%3C/svg%3E") center bottom / 70% auto no-repeat; margin-bottom: 14px; }
@@ -1166,12 +1172,16 @@
 
   /* founding team statement */
   .sto .as-crew { padding: clamp(96px, 11vw, 168px) var(--gx) clamp(56px, 6vw, 96px); }
-  .sto .as-crew-h { margin: 0; max-width: 24ch; font-size: clamp(2rem, 1rem + 3.2vw, 4.5rem); font-weight: 500; line-height: 1.04; letter-spacing: -0.05em; color: var(--ink); }
+  .sto .as-crew-h { margin: 0; max-width: none; font-family: "Open Sauce Two", sans-serif; font-size: 62.08px; font-weight: 400; line-height: 64.56px; letter-spacing: -3.1px; color: var(--ink); }
+  @media (max-width: 1279px) { .sto .as-crew-h { max-width: 24ch; font-size: clamp(2rem, 1rem + 3.2vw, 62.08px); line-height: 1.04; letter-spacing: -0.05em; } .sto .as-crew-break { display: none; } }
 
   /* investors and advisors */
   .sto .as-inv { padding: 0 var(--gx) clamp(96px, 11vw, 168px); }
   .sto .as-inv-top { padding-top: clamp(40px, 5vw, 72px); border-top: 1px solid var(--rule, #ece6dc); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 16px clamp(32px, 6vw, 96px); }
-  .sto .as-inv-h { margin: 0; max-width: 22ch; font-size: clamp(1.75rem, 1rem + 2vw, 3rem); font-weight: 500; line-height: 1.08; letter-spacing: -0.045em; color: var(--ink); }
+  .sto .as-inv-label { display: flex; align-items: center; gap: 8px; }
+  .sto .as-inv-label img { width: 32px; height: 32px; flex: none; }
+  .sto .as-inv-h { margin: 0; max-width: 22ch; font-family: "Open Sauce Two", sans-serif; font-size: 44.8px; font-weight: 400; line-height: 48.38px; letter-spacing: -2.02px; color: var(--ink); }
+  @media (max-width: 760px) { .sto .as-inv-h { font-size: 28px; line-height: 30.24px; letter-spacing: -1.26px; } }
   .sto .as-inv-vc { margin-top: clamp(48px, 6vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 8px clamp(32px, 6vw, 96px); align-items: baseline; padding-bottom: clamp(32px, 4vw, 56px); border-bottom: 1px solid var(--rule, #ece6dc); }
   .sto .as-inv-lab { font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
   .sto .as-inv-iq { margin: 0; font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem); font-weight: 500; letter-spacing: -0.05em; line-height: 1; color: var(--ink); }

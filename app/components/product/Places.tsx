@@ -13,9 +13,9 @@ export function Places() {
       <section className="pp-pl" id="p-places" aria-labelledby="pp-pl-h">
         <div className="pp-pl-head">
           <h2 id="pp-pl-h">
-            For the people and
+            Day or night,
             <br />
-            places you love.
+            it knows what it’s looking at.
           </h2>
           {" "}
           <div className="pp-pl-nav" aria-hidden="true">
@@ -45,11 +45,11 @@ export function Places() {
             {" "}
             <div className="pl-copy">
               <h3>
-                Home, in your pocket.
+                Your space, in your pocket.
               </h3>
               {" "}
               <p>
-                Open the alaro app to see your home or shop live, talk through the camera, and scroll back through the day to find the moments that matter.
+                Alaro sees more than motion. It knows what moved and who it was: a familiar face, a new visitor or the dog. Day or night, you hear about what’s worth knowing.
               </p>
             </div>
           </div>

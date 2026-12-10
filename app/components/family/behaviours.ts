@@ -1328,7 +1328,7 @@ document.querySelectorAll('#uses .uc-card').forEach(c => { const v = c.querySele
   const clamp01 = v => Math.min(1, Math.max(0, v)), lerp = (a, b, f) => a + (b - a) * f;
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2, easeOut = x => 1 - Math.pow(1 - x, 3);
   /* the title's words rise in on arrival, as in the Variation 1 hero */
-  title.setAttribute('aria-label', 'Always close to home');
+  title.setAttribute('aria-label', 'Every camera sees, Alaro understands.');
   /* exactly as on the business hero (and Variation 1): each word rises out of a blur on arrival, and the letter under the cursor lifts */
   const letters = [];
   [...title.childNodes].forEach(n => { if (n.nodeType !== 3) return; const f = document.createDocumentFragment();

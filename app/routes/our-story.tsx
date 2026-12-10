@@ -5,6 +5,20 @@ import {STORY_A} from '~/components/story/markup';
 import {STORY_A_BEHAVIOURS} from '~/components/story/behaviours';
 import styles from '~/styles/story.css?url';
 
+const storyContent = STORY_A.replace(
+  'Technology should feel natural to everyone.',
+  'Technology should feel accessible to everyone.',
+).replace(
+  '<h2 id="as-crew-h" class="as-crew-h"><span class="rv">Engineers and operators from IIT, BITS Pilani and NIT,</span> <span class="rv as-dim" style="--d:1">with experience at Adobe, Goldman Sachs, Credgenics, Cars24 and EY.</span></h2>',
+  '<h2 id="as-crew-h" class="as-crew-h"><span class="rv">Engineers and operators from<br class="as-crew-break"> IIT, BITS Pilani and NIT,</span> <span class="rv as-dim" style="--d:1">with<br class="as-crew-break"> experience at Adobe, Goldman<br class="as-crew-break"> Sachs, Credgenics, Cars24 and EY.</span></h2>',
+).replace(
+  '<p class="as-k rv">Investors &amp; Advisors</p>',
+  '<p class="as-k rv as-inv-label"><img src="/images/india-quotient.svg" alt="" aria-hidden="true">Investors &amp; Advisors</p>',
+).replace(
+  'Deepak Tomar</span><span class=\"as-inv-r\">CTO, Sustanium</span><span class=\"as-inv-t\">Advisor &amp; Investor</span></li>\n    </ul>',
+  'Deepak Tomar</span><span class=\"as-inv-r\">CTO, Sustanium</span><span class=\"as-inv-t\">Advisor &amp; Investor</span></li>\n      <li class=\"rv\"><span class=\"as-inv-th\" aria-hidden=\"true\"><img src=\"/images/as-inv-placeholder.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"480\" height=\"480\"></span><span class=\"as-inv-n\">Advisor Name</span><span class=\"as-inv-r\">Role, Organisation</span><span class=\"as-inv-t\">Advisor &amp; Investor</span></li>\n    </ul>',
+);
+
 export const links: Route.LinksFunction = () => [{rel: 'stylesheet', href: styles}];
 
 export const meta: Route.MetaFunction = () => {
@@ -19,5 +33,5 @@ export const meta: Route.MetaFunction = () => {
 };
 
 export default function Page() {
-  return <PortedWholePage cls="sto" mainClass="as" html={STORY_A} behaviours={STORY_A_BEHAVIOURS} name="Our Story" />;
+  return <PortedWholePage cls="sto" mainClass="as" html={storyContent} behaviours={STORY_A_BEHAVIOURS} name="Our Story" />;
 }
