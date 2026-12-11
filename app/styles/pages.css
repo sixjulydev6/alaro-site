@@ -62,6 +62,17 @@ main.pp.po-page { display: block; }
   .v1s-row figcaption b { font-size: 1.125rem; }
 }
 
+/* Home page stories use the For Family stacked-card layout on phones. */
+@media (max-width: 639px) {
+  html.v2:not(.on-product) #v1s-row { display: flex; flex-direction: column; height: auto; overflow: visible; gap: 12px; }
+  html.v2:not(.on-product) #v1s-row .st { flex: 0 0 72px; width: 100%; border-radius: 36px; }
+  html.v2:not(.on-product) #v1s-row .st.on { flex: 0 0 420px; border-radius: 28px; }
+  html.v2:not(.on-product) #v1s-row .st figcaption { display: none; }
+  html.v2:not(.on-product) #v1s-row .st.on figcaption { display: grid; left: 0; right: 0; bottom: 0; padding: 20px 22px 24px; }
+  html.v2:not(.on-product) #v1s-row .st figcaption b { font-size: 1.25rem; }
+  html.v2:not(.on-product) #v1s-row .st figcaption span { font-size: .9375rem; line-height: 1.45; }
+}
+
 /* Product page "Small camera. Big on detail.": the media box is `overflow: visible` on purpose (its tags float out),
    but the design overlay's sheen sweeps far past it. While it animated, phones widened the layout viewport to ~810px,
    which stretched the fixed nav and buy bar off-screen (Pre-order/Menu vanished). Clip sideways at the section edge;
@@ -483,8 +494,9 @@ html.on-product #p-fx { overflow-x: clip; }
   #p-plans .plan-head > .plan-intro { padding: 24px 16px 18px; }
   #p-plans .plan-head > .plan-standard { grid-column: 1; border-left: 0; }
   #p-plans .plan-head > .plan-premium { grid-column: 2; }
-  #p-plans .plan-head > :not(.plan-intro) { justify-content: flex-start; padding: 16px 12px; }
+  #p-plans .plan-head > :not(.plan-intro) { justify-content: flex-start; padding: 16px 14px; }
   #p-plans .plan-name { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 40px; font-size: 16px; }
+  #p-plans .plan-price { margin-top: 10px; }
   #p-plans .plan-cta { margin-top: auto; }
   #p-plans .plan-row:not(.plan-head):not(.plan-group) > [role="rowheader"] { grid-column: 1; padding: 9px 8px; font-size: 11px; color: rgb(17 17 17 / .75);
     background: #ffffff; overflow-wrap: normal; }

@@ -3,6 +3,7 @@ import type {Route} from './+types/for-business';
 import {SITE} from '~/config/site';
 import {loadPortedPage} from '~/lib/load-ported-page';
 import {PortedPage, type PortedContent} from '~/components/site/PortedPage';
+import {V2Bar} from '~/components/site/PriceBars';
 import {BUSINESS_A, BUSINESS_B} from '~/components/business/markup';
 import {BUSINESS_A_BEHAVIOURS, BUSINESS_B_BEHAVIOURS} from '~/components/business/behaviours';
 import styles from '~/styles/business.css?url';
@@ -95,5 +96,10 @@ const CONTENT: PortedContent = {cls: 'biz', name: 'For Business', a: businessCon
 
 export default function Page() {
   const {product, faq} = useLoaderData<typeof loader>();
-  return <PortedPage content={CONTENT} product={product} faq={faq} />;
+  return (
+    <>
+      <PortedPage content={CONTENT} product={product} faq={faq} />
+      <V2Bar product={product} showAtTopAfterScroll />
+    </>
+  );
 }

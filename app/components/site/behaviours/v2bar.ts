@@ -10,10 +10,14 @@ export default function initV2Bar(dom: DomScope) {
     const bar = document.getElementById('v2bar');
     if (!bar) return;
     const html = document.documentElement;
+    let hasScrolledPastHero = false;
     /* it slides up once you are past the hero, and steps aside over the footer */
     const show = () => {
       const fr = window.__footTop ? window.__footTop() : 1e9; /* the footer publishes where it is (Footer component) */
-      bar.classList.toggle('show', html.classList.contains('v2') && scrollY > innerHeight * .6 && fr > innerHeight - 40);
+      const pastHero = scrollY > innerHeight * .6;
+      hasScrolledPastHero ||= pastHero;
+      const returningToTop = bar.classList.contains('v2bar-return-to-top') && hasScrolledPastHero;
+      bar.classList.toggle('show', html.classList.contains('v2') && (pastHero || returningToTop) && fr > innerHeight - 40);
     };
     /* it reads what is behind it: light text over dark sections and photos, dark text over light ones */
     const lum = (r, g, b) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;

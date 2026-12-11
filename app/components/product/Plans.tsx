@@ -70,9 +70,7 @@ const PLANS = [
 function Value({v, plan}: {v: Cell; plan: string}) {
   if (v === true)
     return (
-      <svg className="plan-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" role="img" aria-label={`Included in ${plan}`}>
-        <path d="m5.5 12.5 4 4 9-9" />
-      </svg>
+      <img className="plan-tick" src="/images/alaro-Included.svg" alt={`Included in ${plan}`} />
     );
   if (v === false)
     return (

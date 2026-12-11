@@ -64,7 +64,7 @@ export default function initPick(dom: DomScope) {
       chip: 'The kids are home \u00b7 3.40 PM',
       pc: '#00E16C',
       flow: {
-        q: 'Did my kids come home from school?',
+        q: 'Are the kids home?',
         think: 'Checking for moments with the kids',
         place: 'Living room',
         ago: '2min',

@@ -18,14 +18,14 @@ function usePrice(product: AlaroProductFragment) {
 }
 
 /** Homepage floating price pill (#v2bar): slides up past the hero, reads what is behind it for contrast. */
-export function V2Bar({product}: {product: AlaroProductFragment}) {
+export function V2Bar({product, showAtTopAfterScroll = false}: {product: AlaroProductFragment; showAtTopAfterScroll?: boolean}) {
   const ref = useRef<HTMLDivElement>(null);
   const {open} = useCartUI();
   const {variant, price, compare, colour} = usePrice(product);
   const notify = useNotify();
   useDomBehaviour(ref, initV2Bar, 'V2Bar');
   return (
-    <div className="v2bar" id="v2bar" role="region" aria-label="Pre-order alaro" ref={ref}>
+    <div className={`v2bar${showAtTopAfterScroll ? ' v2bar-return-to-top' : ''}`} id="v2bar" role="region" aria-label="Pre-order alaro" ref={ref}>
       <span className="v2b-thumb" aria-hidden="true">
         <SiteImage alt="" src="/fhp/24-784fd5ab96.png" />
       </span>

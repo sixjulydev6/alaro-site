@@ -3,6 +3,7 @@ import type {Route} from './+types/for-family';
 import {SITE} from '~/config/site';
 import {loadPortedPage} from '~/lib/load-ported-page';
 import {PortedPage, type PortedContent} from '~/components/site/PortedPage';
+import {V2Bar} from '~/components/site/PriceBars';
 import {FAMILY_A, FAMILY_B} from '~/components/family/markup';
 import {FAMILY_A_BEHAVIOURS, FAMILY_B_BEHAVIOURS} from '~/components/family/behaviours';
 import styles from '~/styles/family.css?url';
@@ -128,5 +129,10 @@ const CONTENT: PortedContent = {cls: 'fam', name: 'For Family', a: FAMILY_A_CONT
 
 export default function Page() {
   const {product, faq} = useLoaderData<typeof loader>();
-  return <PortedPage content={CONTENT} product={product} faq={faq} />;
+  return (
+    <>
+      <PortedPage content={CONTENT} product={product} faq={faq} />
+      <V2Bar product={product} />
+    </>
+  );
 }

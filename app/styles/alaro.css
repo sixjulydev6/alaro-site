@@ -2454,6 +2454,8 @@
   .kf-think .kf-ic path { transform-box: fill-box; transform-origin: 50% 50%; animation: kf-spin 1.4s cubic-bezier(.45, 0, .55, 1) infinite; animation-play-state: paused; }
   .slide.kflow[data-st="think"] .kf-think .kf-ic .ai-b, .slide.kflow[data-st="think"] .kf-think .kf-ic path { animation-play-state: running; }
   @keyframes kf-bg { 0%, 100% { background-color: #0088FF; } 16% { background-color: #65AFFF; } 33% { background-color: #FF86AB; } 50% { background-color: #FF6400; } 66% { background-color: #FFD032; } 83% { background-color: #00E16C; } }
+  /* Keep the kids card's checking animation in orange; preserve the icon spin and the existing show/hide timing. */
+  .slide.kask .kf-think .kf-ic .ai-b { animation: none !important; background: #FF6400 !important; }
   @media (prefers-reduced-motion: reduce) { .kf-think .kf-ic .ai-b { animation: none !important; } }
 
   /* "Alerts that say what happened": the pup film plays, then alaro's alert pops onto it, Variation 2's note design, on a loop */
@@ -3033,6 +3035,7 @@ html.v2 #features .ft-fly { display: none !important; }
     border-radius: 50%; background: #fff; box-shadow: 0 10px 30px -14px rgb(30 15 0 / .55); opacity: 0; transform: scale(.4);
     transition: opacity .25s ease, transform .5s cubic-bezier(.34, 1.56, .64, 1); }
   .k5-chip .k5-ic { width: calc(var(--p) * 32); height: calc(var(--p) * 32); border-radius: calc(var(--p) * 11); animation: k5-hue 2.4s linear infinite; }
+  .k5-cry .k5-chip .k5-ic { animation: none; background: #FF6400; }
   .k5-chip .k5-ic path { transform-box: fill-box; transform-origin: 50% 50%; animation: kf-spin 1.1s cubic-bezier(.45, 0, .55, 1) infinite; }
   @keyframes k5-hue { to { filter: hue-rotate(360deg); } }
   .k5-cry [data-st="think"] .k5-chip { opacity: 1; transform: scale(1); }
