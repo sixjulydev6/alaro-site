@@ -110,7 +110,7 @@ export const BUNDLE_OPTION_NAMES = ['bundle', 'pack', 'size' /* mock.shop stand-
  * mock.shop has no camera, so its sample product would show clothing names, photos and CAD prices. Instead the pages
  * show this product. Each variant borrows a real mock.shop variant id so the Shopify cart still works end to end,
  * and cart lines carry MOCK_LINE_ATTRIBUTE so the cart drawer can show the camera instead of the borrowed item.
- * Values from the static site: ₹3,009 a camera (MRP ₹6,000, GST included), bundles of 1/2/4 at the same unit price
+ * Values from the static site: ₹2,999 a camera (MRP ₹6,000, GST included), bundles of 1/2/4 at the same unit price
  * (cart.html CONFIG), White in stock, Charcoal and Red sold out (site-chrome.js).
  * ------------------------------------------------------------------------------------------------------------- */
 
@@ -130,7 +130,7 @@ export const MOCK_SHOP_VARIANTS_QUERY = `#graphql
   }
 `;
 
-const UNIT = 3009;
+const UNIT = 2999;
 const UNIT_MRP = 6000;
 const COLOURS = [
   {name: 'White', key: 'white', swatch: '#F4F2EE', inStock: true},

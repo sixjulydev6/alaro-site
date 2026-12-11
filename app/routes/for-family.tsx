@@ -49,6 +49,10 @@ const FAMILY_A_CONTENT = swapMarkupElements(
   'id="uc-kids"',
   'id="uc-care"',
 )
+  .replace('<b>Fort Builders</b><small>Last weekend</small>', '<b>The weekend crew</b><small>Last weekend</small>')
+  .replace('<b>Naps with Bruno</b><small>Lazy Sundays</small>', '<b>Bruno, off duty</b><small>Lazy Sundays</small>')
+  .replace('<b>Sunset Smiles</b><small>Last month</small>', '<b>Grins all round</b><small>Last month</small>')
+  .replace('<b>Tea with Nani</b><small>Monsoon evenings</small>', '<b>Nani’s evening company</b><small>Monsoon evenings</small>')
   .replace(
     /<h2 id="ak2-title">[\s\S]*?<\/h2>/,
   '<h2 id="ak2-title">Ask in your native language.</h2><h2 class="ak2-subtitle">Alaro answers and takes you straight to the moment.</h2><p class="ak2-languages">हिंदी, English, मराठी, தமிழ், ಕನ್ನಡ, ગુજરાતી</p>',
@@ -107,7 +111,7 @@ const FAMILY_A_CONTENT = swapMarkupElements(
   )
   .replace('Clear night vision at the door', 'Night vision: the front door after dark')
   .replace('<span>Front door</span><small>Just now</small>', '<span>Front door · Recognised</span><small>6:15 PM</small>')
-  .replace('Unknown face detected near the front door', 'Priya is waiting at the door')
+  .replace('Unknown face detected near the front door', 'Unfamiliar face detected at your front door.')
   .replace('More ways alaro<br>fits your day.', 'App features that do<br>the checking for you.')
   .replace('Small things that make staying close to home effortless.', '')
   .replace(
@@ -131,7 +135,7 @@ export default function Page() {
   const {product, faq} = useLoaderData<typeof loader>();
   return (
     <>
-      <PortedPage content={CONTENT} product={product} faq={faq} />
+      <PortedPage content={CONTENT} product={product} faq={faq} buyLabel="Pre-order" bundleSelector />
       <V2Bar product={product} />
     </>
   );

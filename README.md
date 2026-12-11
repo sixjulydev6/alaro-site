@@ -29,7 +29,7 @@ npx shopify hydrogen env pull   # writes .env (store domain, tokens)
 Then add to `.env`: `PUBLIC_PRODUCT_HANDLE=<the camera's handle>` (default `alaro-indoor-cam`).
 Product links always use `/products/alaro-indoor-cam`. While on mock.shop, the pages show a **mock Alaro Indoor Cam**
 (`mockAlaroProduct` in `app/lib/mock-content.ts`, loaded by `app/lib/load-product.ts`) with the static site's values:
-₹3,009 a camera (MRP ₹6,000), bundles of 1/2/4, White in stock, Charcoal and Red sold out ("Notify me"). Its variants
+₹2,999 a camera (MRP ₹6,000), bundles of 1/2/4, White in stock, Charcoal and Red sold out ("Notify me"). Its variants
 borrow real mock.shop variant ids so the cart works; tagged cart lines show the camera in the drawer.
 
 ## How the port is built

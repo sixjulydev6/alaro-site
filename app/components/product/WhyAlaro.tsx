@@ -1,6 +1,6 @@
 /* Product page: "Watching is easy. Understanding takes intelligence." Alaro against other cameras.
    From Figma (Alaro <> Sixjuly, node 3782:2686). Rows are the data below; styles in styles/pages.css (#p-why).
-   The prices in the first row are fixed, as in the design (₹3,009 against ₹3,870). */
+   The prices in the first row are fixed, as in the design (₹2,999 against ₹3,870). */
 import type {AlaroProductFragment} from 'storefrontapi.generated';
 
 const ROWS: [feature: string, alaro: string, others: string][] = [
@@ -13,7 +13,7 @@ const ROWS: [feature: string, alaro: string, others: string][] = [
 
 /* each column is labelled "4MP Wi-Fi Camera"; the prices sit in their own first row (product page and cart alike) */
 const OTHERS_PRICE = '₹3,870';
-const ALARO_PRICE = '₹3,009'; /* as in the design (fixed, like the Others price) */
+const ALARO_PRICE = '₹2,999'; /* as in the design (fixed, like the Others price) */
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export function WhyAlaro({product}: {product: AlaroProductFragment}) {

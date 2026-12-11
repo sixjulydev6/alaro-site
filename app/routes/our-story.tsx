@@ -16,7 +16,13 @@ const storyContent = STORY_A.replace(
   '<p class="as-k rv as-inv-label"><img src="/images/india-quotient.svg" alt="" aria-hidden="true">Investors &amp; Advisors</p>',
 ).replace(
   'Deepak Tomar</span><span class=\"as-inv-r\">CTO, Sustanium</span><span class=\"as-inv-t\">Advisor &amp; Investor</span></li>\n    </ul>',
-  'Deepak Tomar</span><span class=\"as-inv-r\">CTO, Sustanium</span><span class=\"as-inv-t\">Advisor &amp; Investor</span></li>\n      <li class=\"rv\"><span class=\"as-inv-th\" aria-hidden=\"true\"><img src=\"/images/as-inv-placeholder.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"480\" height=\"480\"></span><span class=\"as-inv-n\">Advisor Name</span><span class=\"as-inv-r\">Role, Organisation</span><span class=\"as-inv-t\">Advisor &amp; Investor</span></li>\n    </ul>',
+  'Deepak Tomar</span><span class=\"as-inv-r\">CTO, Sustanium</span><span class=\"as-inv-t\">Advisor &amp; Investor</span></li>\n        <li class=\"rv\"><span class=\"as-inv-th\" aria-hidden=\"true\"><img src=\"/images/as-inv-placeholder.svg\" alt=\"\" loading=\"lazy\" decoding=\"async\" width=\"480\" height=\"480\"></span><span class=\"as-inv-n\">Pranav Verma</span><span class=\"as-inv-r\">Founder &amp; CEO, Vantage Security</span><span class=\"as-inv-t\">Advisor &amp; Investor</span></li>\n    </ul>',
+).replace(
+  '/images/founders/shubham-sikka.jpg',
+  '/images/founders/shubham-sikka.png',
+).replace(
+  '</figure>\n      <p class="as-p as-gap-p rv">',
+  '<span class="as-feed-dim" aria-hidden="true"></span>\n        <span class="as-feed-target" aria-hidden="true"></span>\n        <span class="as-feed-note" role="status"><span class="as-feed-note-icon" aria-hidden="true">✦</span><span class="as-feed-note-copy"><small>Entrance <i>4:50 AM</i></small><span>An unfamiliar person was spotted at your entrance.</span></span></span>\n      </figure>\n      <p class="as-p as-gap-p rv">',
 );
 
 export const links: Route.LinksFunction = () => [{rel: 'stylesheet', href: styles}];

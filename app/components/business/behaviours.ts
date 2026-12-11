@@ -63,11 +63,11 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
   /* ================= Purchase configuration =================
-     Confirmed by the client: MRP ₹6,000 incl. GST; introductory ₹2,549 + 18% GST = ₹3,009.
+     Product price is ₹2,999 incl. GST; MRP ₹6,000 incl. GST.
      Bundles of 2 and 4 are planned for Phase 1; their discounts are not final, so `price` stays null
      until the client confirms them. Set a number (incl. GST) and the UI picks it up everywhere. */
-  const PRICING = { base: 2549, gstRate: 0.18, total: 3009, mrp: 6000 };
-  const BUNDLES = [{"id": "1", "n": 1, "label": "1 camera", "price": 3009}, {"id": "2", "n": 2, "label": "Bundle of 2", "price": null}, {"id": "4", "n": 4, "label": "Bundle of 4", "price": null}];
+  const PRICING = { base: 2541.53, gstRate: 0.18, total: 2999, mrp: 6000 };
+  const BUNDLES = [{"id": "1", "n": 1, "label": "1 camera", "price": 2999}, {"id": "2", "n": 2, "label": "Bundle of 2", "price": null}, {"id": "4", "n": 4, "label": "Bundle of 4", "price": null}];
   const COLOURS = { white: 'White', red: 'Red', black: 'Black' };
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const qp = new URLSearchParams(location.search);
@@ -1143,9 +1143,9 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
     /* blocklist: the list, then the doorway, a spotlight on the person who just came in, and the alert */
     'uc-block'(ms) {
       const cam = q(ms, '.ms-cam'), spot = q(cam, '.ms-spot'), list = q(ms, '.ms-list'), rows = qa(list, '.ms-row'), hit = q(list, '.ms-hit'), note = q(ms, '.ms-note');
-      const who = box(cam, 'On your blocklist', '4:40 PM', '#E5383B'); let sx = '50%', sy = '50%', sr = 120;
-      const layout = () => { const m = mapper(cam); place(m, who, .383, .42, .075, .2); avatar(q(hit, '.ms-av'), cam);
-        const [x, y] = m.pt(.383, .43); sx = x + 'px'; sy = y + 'px'; sr = .2 * m.dw; };
+      const who = box(cam, 'On your blocklist', '4:40 PM', '#FF6400', 'label-right'); let sx = '50%', sy = '50%', sr = 120;
+      const layout = () => { const m = mapper(cam); place(m, who, .18, .45, .075, .2); avatar(q(hit, '.ms-av'), cam);
+        const [x, y] = m.pt(.18, .45); sx = x + 'px'; sy = y + 'px'; sr = .2 * m.dw; };
       const build = () => {
         const tl = G.timeline({ repeat: -1 });
         tl.fromTo(list, { autoAlpha: 0, y: 40, scale: .93, filter: 'blur(0px)' }, { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'expo.out' }, .15)

@@ -3,11 +3,9 @@ import {useFetcher, useNavigate, useRouteLoaderData} from 'react-router';
 import {CartForm, getProductOptions, useOptimisticVariant, type MappedProductOptions} from '@shopify/hydrogen';
 import type {AlaroProductFragment} from 'storefrontapi.generated';
 import {SiteImage} from '~/components/SiteImage';
-import {useCartUI} from '~/components/cart/CartUI';
 import {BELL, useNotify} from '~/components/site/Notify';
 import {MOCK_LINE_ATTRIBUTE} from '~/lib/mock-content';
 import type {RootLoader} from '~/root';
-import {bridge} from '~/lib/dom-scope';
 import {formatMoney, money} from '~/lib/money';
 import {bundleLabel, bundleOption, colourKey, colourOption, swatchColour} from '~/lib/product-content';
 
@@ -26,9 +24,8 @@ const KEY_NAME = {white: 'white', black: 'charcoal', red: 'red'};
  * Options, prices and availability come from the Storefront API product; the selected variant lives in the URL
  * (?Colour=Red&Bundle=2), so it can be shared and the server renders the right price.
  */
-export function ColourBuy({product, mode}: {product: AlaroProductFragment; mode: Mode}) {
+export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {product: AlaroProductFragment; mode: Mode; buyLabel?: string; bundleSelector?: boolean}) {
   const navigate = useNavigate();
-  const {open} = useCartUI();
   const notify = useNotify();
   const variant = useOptimisticVariant(product.selectedOrFirstAvailableVariant, product.adjacentVariants);
   const options = getProductOptions({...product, selectedOrFirstAvailableVariant: variant} as never) as MappedProductOptions[];
@@ -38,6 +35,7 @@ export function ColourBuy({product, mode}: {product: AlaroProductFragment; mode:
   const key = colourKey(colourValue?.name);
   const [qty, setQty] = useState(1);
   const isHome = mode === 'home';
+  const useBundleSelector = !isHome || bundleSelector;
   const onCls = isHome ? 'on' : 'cur';
   const swatches = useRef<HTMLDivElement>(null);
   const note = useRef<HTMLParagraphElement>(null);
@@ -55,7 +53,7 @@ export function ColourBuy({product, mode}: {product: AlaroProductFragment; mode:
   const times = (m: typeof price, n: number) => (m ? money(Number(m.amount) * n, m.currencyCode) : null);
   const available = !!variant?.availableForSale;
   // the homepage sells by quantity (one camera each, like the static site); the product pages by bundle
-  const units = isHome ? qty : 1;
+  const units = isHome && !bundleSelector ? qty : 1;
 
   // the sold-out note sits beside the swatches (static site: site-chrome.js), on its own line only when there is no room
   useLayoutEffect(() => {
@@ -174,8 +172,8 @@ export function ColourBuy({product, mode}: {product: AlaroProductFragment; mode:
 
             <div className={`v1c-buyrow${isHome ? '' : ' pd-cta'}`}>
               <label className={`v1c-qty${available ? '' : ' so-hide'}`}>
-                <span className="sr-only">{isHome || !bundleOpt ? 'Quantity' : 'How many cameras'}</span>
-                {!isHome && bundleOpt && bundleOpt.optionValues.length > 1 ? (
+                <span className="sr-only">{!useBundleSelector || !bundleOpt ? 'Quantity' : 'How many cameras'}</span>
+                {useBundleSelector && bundleOpt && bundleOpt.optionValues.length > 1 ? (
                   <select
                     id={ids.qty}
                     aria-label="How many cameras"
@@ -210,12 +208,8 @@ export function ColourBuy({product, mode}: {product: AlaroProductFragment; mode:
                   selectedVariant={variant}
                   quantity={units}
                   className="v1c-buy"
-                  label={isHome ? 'Buy now' : 'Pre-order now'}
-                  onAdded={() => {
-                    open();
-                    const toast = bridge.__ppToast as ((m: string) => void) | undefined;
-                    toast?.(`Added to cart · ${product.title}${colourValue ? `, ${colourValue.name}` : ''}`);
-                  }}
+                  label={buyLabel ?? (isHome ? 'Buy now' : 'Pre-order')}
+                  onAdded={() => navigate('/cart')}
                   labelWrap={!isHome}
                 />
               ) : (

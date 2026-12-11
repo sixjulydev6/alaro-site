@@ -34,7 +34,7 @@ export function Pick() {
         {" "}
         <div className="price">
           <h3>
-            {"₹3,009 "}
+            {"₹2,999 "}
             <s className="px-mrp">
               ₹6,000
             </s>

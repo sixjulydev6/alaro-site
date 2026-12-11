@@ -1,6 +1,6 @@
 export type MoneyLike = {amount?: string | number | null; currencyCode?: string | null} | null | undefined;
 
-/** ₹3,009 (Indian grouping, no paise when the amount is whole), as the static site showed prices. */
+/** Format prices using Indian grouping, with no paise when the amount is whole. */
 export function formatMoney(m: MoneyLike) {
   if (!m || m.amount == null || !m.currencyCode) return '';
   const n = Number(m.amount);

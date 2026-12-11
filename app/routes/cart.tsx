@@ -1,14 +1,15 @@
 import {useEffect, useRef, useState} from 'react';
-import {data, Link, redirect, useLoaderData, type HeadersFunction} from 'react-router';
+import {data, Link, useLoaderData, type HeadersFunction} from 'react-router';
 import type {Route} from './+types/cart';
 import type {CartQueryDataReturn} from '@shopify/hydrogen';
 import {CartForm, useOptimisticCart, type OptimisticCartLine} from '@shopify/hydrogen';
 import type {AlaroProductFragment, AlaroVariantFragment, CartApiQueryFragment} from 'storefrontapi.generated';
 import {ALARO_PRODUCT_QUERY} from '~/graphql/alaro';
-import {isMockShop, PRODUCT_PATH} from '~/config/site';
+import {isMockShop, MOCK_SHOP_PRODUCT_HANDLE, PRODUCT_PATH} from '~/config/site';
 import {goToCheckout} from '~/lib/checkout';
 import {formatMoney, money} from '~/lib/money';
 import {bundleLabel, bundleOption, colourKey, colourOption, swatchColour} from '~/lib/product-content';
+import {MOCK_LINE_ATTRIBUTE, MOCK_SHOP_VARIANTS_QUERY, mockAlaroProduct, mockLine} from '~/lib/mock-content';
 import cartPageStyles from '~/styles/cart-page.css?url';
 import {WhyAlaro} from '~/components/product/WhyAlaro';
 
@@ -108,6 +109,29 @@ export async function action({request, context}: Route.ActionArgs) {
 
 type CartLine = OptimisticCartLine<CartApiQueryFragment>;
 
+function cartLineForDisplay(line: CartLine): CartLine {
+  const mock = mockLine(line.attributes?.find((a) => a.key === MOCK_LINE_ATTRIBUTE)?.value);
+  if (!mock) return line;
+  return {
+    ...line,
+    merchandise: {
+      ...line.merchandise,
+      selectedOptions: [
+        {name: 'Colour', value: mock.colour},
+        {name: 'Bundle', value: mock.bundle},
+      ],
+      image: mock.image,
+      product: {...line.merchandise.product, title: mock.title, handle: 'alaro-indoor-cam'},
+    },
+    cost: {
+      ...line.cost,
+      amountPerQuantity: {amount: mock.price.toFixed(2), currencyCode: 'INR'},
+      compareAtAmountPerQuantity: {amount: mock.compareAt.toFixed(2), currencyCode: 'INR'},
+      totalAmount: {amount: (mock.price * line.quantity).toFixed(2), currencyCode: 'INR'},
+    },
+  } as CartLine;
+}
+
 /**
  * The full cart page (the static site's cart.html). The first line is shown large, with its colour and pack
  * editable in place (cartLinesUpdate with a new merchandiseId); any other lines are listed under it.
@@ -116,11 +140,24 @@ type CartLine = OptimisticCartLine<CartApiQueryFragment>;
  */
 export async function loader({context}: Route.LoaderArgs) {
   const {cart, storefront, env} = context;
-  // mock.shop carts hold borrowed clothing items: keep the drawer there
-  if (isMockShop(env)) return redirect('/?cart=open');
   const current = (await cart.get()) as CartApiQueryFragment | null;
   const first = current?.lines?.nodes?.[0];
   let product: AlaroProductFragment | null = null;
+  if (isMockShop(env)) {
+    const mock = mockLine(first?.attributes?.find((a) => a.key === MOCK_LINE_ATTRIBUTE)?.value);
+    if (mock) {
+      const result = await storefront.query(MOCK_SHOP_VARIANTS_QUERY, {
+        variables: {handle: MOCK_SHOP_PRODUCT_HANDLE},
+        cache: storefront.CacheShort(),
+      });
+      const ids: string[] = (result?.product?.variants?.nodes ?? []).map((v: {id: string}) => v.id);
+      product = mockAlaroProduct(ids, [
+        {name: 'Colour', value: mock.colour},
+        {name: 'Bundle', value: mock.bundle},
+      ]);
+    }
+    return {cart: current, product, mockShop: true};
+  }
   if (first) {
     const r = await storefront
       .query(ALARO_PRODUCT_QUERY, {
@@ -130,7 +167,7 @@ export async function loader({context}: Route.LoaderArgs) {
       .catch(() => null);
     product = r?.product ?? null;
   }
-  return {cart: current, product};
+  return {cart: current, product, mockShop: false};
 }
 
 const ARROW = (
@@ -198,9 +235,9 @@ const COLOUR_RE = /^colou?r$/i;
 const BUNDLE_RE = /^(bundle|pack|pack size)$/i;
 
 export default function CartPage() {
-  const {cart: original, product} = useLoaderData<typeof loader>();
+  const {cart: original, product, mockShop} = useLoaderData<typeof loader>();
   const cart = useOptimisticCart(original);
-  const lines = (cart?.lines?.nodes ?? []) as CartLine[];
+  const lines = ((cart?.lines?.nodes ?? []) as CartLine[]).map(cartLineForDisplay);
   const count = cart?.totalQuantity ?? 0;
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -223,14 +260,14 @@ export default function CartPage() {
   }
 
   const [line, ...others] = lines;
-  const currency = cart?.cost?.totalAmount?.currencyCode ?? line.cost?.totalAmount?.currencyCode ?? 'INR';
+  const currency = mockShop ? 'INR' : cart?.cost?.totalAmount?.currencyCode ?? line.cost?.totalAmount?.currencyCode ?? 'INR';
   const fmt = (n: number) => formatMoney(money(n, currency));
   const unitOf = (l: CartLine) => amount(l.cost?.amountPerQuantity);
   const compareOf = (l: CartLine) => Math.max(unitOf(l), amount(l.cost?.compareAtAmountPerQuantity));
 
   // order summary: prices include 18% GST; the rows show it split out, as in the design
   const mrp = lines.reduce((s, l) => s + compareOf(l) * l.quantity, 0);
-  const total = amount(cart?.cost?.totalAmount) || lines.reduce((s, l) => s + unitOf(l) * l.quantity, 0);
+  const total = (mockShop ? 0 : amount(cart?.cost?.totalAmount)) || lines.reduce((s, l) => s + unitOf(l) * l.quantity, 0);
   const subtotal = Math.round(total / (1 + GST));
   const saved = Math.max(0, mrp - total);
 
@@ -326,7 +363,7 @@ export default function CartPage() {
                 </span>
                 <div className="ai-txt">
                   <div className="ai-head">
-                    <b>1 month of Alaro AI Pro included</b>
+                    <b>A month of Alaro AI premium subscription included</b>
                     <span className="ai-price">
                       <s>₹299/month</s>
                       <span className="free">Free</span>
@@ -853,7 +890,7 @@ function CheckoutSheet({
               </svg>
             </span>
             <div>
-              <b>1 month of Alaro AI Pro included</b>
+              <b>A month of Alaro AI premium subscription included</b>
               <small>Starts when you set up your camera in the alaro app.</small>
             </div>
             <span className="cd-free">Free</span>

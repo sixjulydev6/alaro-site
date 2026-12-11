@@ -29,10 +29,7 @@ export function MeetAlaro() {
         {" "}
         <div className="mc-cta">
           <Link className="mc-btn mc-pri" to={PRE_ORDER_PATH} prefetch="intent">
-            {"Pre-order alaro "}
-            <svg className="mc-arrow" width="9" height="9" viewBox="0 0 9 9" fill="none" aria-hidden="true">
-              <path d="M0.913513 7.91309L7.91351 0.913086M7.91351 6.74642V0.913086H2.08018" strokeWidth="1.82708" strokeLinecap="round" stroke="white" />
-            </svg>
+            Pre-order alaro
           </Link>
           <Link className="mc-btn mc-sec" to={PRODUCT_PATH} prefetch="intent">
             Explore the camera

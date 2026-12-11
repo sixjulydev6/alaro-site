@@ -2,6 +2,6 @@
 import type {AlaroProductFragment} from 'storefrontapi.generated';
 import {ColourBuy} from '~/components/product/ColourBuy';
 
-export function ColourSection({product}: {product: AlaroProductFragment}) {
-  return <ColourBuy product={product} mode="home" />;
+export function ColourSection({product, buyLabel, bundleSelector}: {product: AlaroProductFragment; buyLabel?: string; bundleSelector?: boolean}) {
+  return <ColourBuy product={product} mode="home" buyLabel={buyLabel} bundleSelector={bundleSelector ?? true} />;
 }

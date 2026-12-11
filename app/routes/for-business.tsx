@@ -83,6 +83,7 @@ const businessContent = moveSectionAfter(BUSINESS_A
   .replace('An instant alert when they enter', 'Entry update: as soon as they walk in')
   .replace('The list stays private to you', 'Private list: only you see it')
   .replace('Blocklist alert · Shop door', 'Blocklist · Shop door')
+  .replace('data-face=".382,.345,.06"', 'data-face=".18,.38,.06"')
   .replace(
     'Easily Install Anywhere',
     '<span class="in-title-desktop">Easily Install<br>Anywhere</span><span class="in-title-mobile">Easily Install Anywhere</span>',
@@ -98,7 +99,7 @@ export default function Page() {
   const {product, faq} = useLoaderData<typeof loader>();
   return (
     <>
-      <PortedPage content={CONTENT} product={product} faq={faq} />
+      <PortedPage content={CONTENT} product={product} faq={faq} buyLabel="Pre-order" bundleSelector />
       <V2Bar product={product} showAtTopAfterScroll />
     </>
   );

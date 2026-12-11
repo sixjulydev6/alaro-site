@@ -1208,13 +1208,20 @@
   .pp-det { background: #ffffff; padding: clamp(40px, 5vw, 72px) var(--pg) clamp(56px, 7vw, 100px); }
 
   /* the buy bar */
-  .pp-bar { display: none; position: fixed; z-index: 45; right: clamp(14px, 2vw, 32px); bottom: clamp(14px, 2vw, 28px); padding: 6px 6px 6px 6px; align-items: center; gap: 12px; border-radius: 999px; background: #ffffff; box-shadow: 0 14px 40px -14px rgb(60 20 0 / .55), 0 0 0 1px rgb(17 17 17 / .06); }
+  .pp-bar { display: none; position: fixed; z-index: 60; left: 50%; right: auto; bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)); translate: -50% 0;
+    padding: 6px; align-items: center; gap: 10px; border-radius: 999px; max-width: calc(100% - 24px); box-sizing: border-box;
+    background: rgb(255 255 255 / .72); -webkit-backdrop-filter: saturate(1.4) blur(18px); backdrop-filter: saturate(1.4) blur(18px);
+    box-shadow: 0 0 0 1px rgb(17 17 17 / .07), 0 24px 50px -24px rgb(82 38 0 / .45); }
   html.on-product .pp-bar { display: flex; }
-  .pp-mini { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: block; background: #5a2008; flex: none; }
-  .pp-mini video { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(2); transform-origin: 50% 62%; }
+  .pp-mini { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(120% 120% at 50% 0%, #FF6400 0%, #9a3a06 45%, #1a0d06 85%); flex: none; }
+  .pp-mini img { height: 36px; width: auto; max-width: none; object-fit: contain; filter: drop-shadow(0 2px 2px rgb(82 38 0 / .25)); }
   .pp-bar-price { font-size: 1rem; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; }
-  .pp-buynow { border: 0; cursor: pointer; height: 46px; padding: 0 34px; border-radius: 999px; background: var(--ink); color: #ffffff; font: inherit; font-size: .75rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; transition: background-color .3s ease; }
-  .pp-buynow:hover { background: var(--orange); }
+  .pp-buynow { border: 0; cursor: pointer; height: 46px; padding: 0 26px; border-radius: 999px; background: #111111; color: #ffffff; font: inherit; font-size: .9375rem; font-weight: 500; letter-spacing: 0; text-transform: none; white-space: nowrap; transition: background-color .25s ease, color .25s ease; }
+  .pp-buynow:hover { background: #FF6400; color: #ffffff; }
+  .pp-bar.on-dark { background: rgb(20 14 10 / .42); }
+  .pp-bar.on-dark .pp-bar-price, .pp-bar.on-dark .pp-bar-txt > small { color: #ffffff; }
+  .pp-bar.on-dark .pp-bar-price .px-mrp { color: rgb(255 255 255 / .78); }
+  .pp-bar.on-dark .pp-buynow:not(:hover) { background: #ffffff; color: #111111; }
 
   /* set-up guide */
 
@@ -2190,14 +2197,14 @@
   html:not(.v2, .v3, .v4, .v5, .v6) .buy-pill::before, html:not(.v2, .v3, .v4, .v5, .v6) .buy-pill::after { display: none; }
   html:not(.v2, .v3, .v4, .v5, .v6) .buy-pill { box-shadow: 0 12px 32px -20px rgb(20 30 60 / .3); }
 
-  /* product page buy bar: the same quiet glass as the homepage pill, centred at the bottom */
-  html.on-product .pp-bar { left: 50%; right: auto; translate: -50% 0; bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)); gap: 12px;
-    background: rgb(255 255 255 / .22); -webkit-backdrop-filter: blur(28px) saturate(1.8) brightness(1.08); backdrop-filter: blur(28px) saturate(1.8) brightness(1.08);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .16), 0 12px 32px -20px rgb(20 30 60 / .3); }
+  /* product page buy bar: match the family/business floating order pill */
+  html.on-product .pp-bar { left: 50%; right: auto; translate: -50% 0; bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px)); gap: 10px;
+    background: rgb(255 255 255 / .72); -webkit-backdrop-filter: saturate(1.4) blur(18px); backdrop-filter: saturate(1.4) blur(18px);
+    box-shadow: 0 0 0 1px rgb(17 17 17 / .07), 0 24px 50px -24px rgb(82 38 0 / .45); }
   html.on-product .pp-bar .pp-bar-txt small { color: rgb(17 17 17 / .7); }
   html.on-product .pp-bar .pp-bar-price { font-weight: 600; color: #111111; }
-  html.on-product .pp-bar .pp-buynow { margin-left: 6px; background: #ffffff; color: #111111; box-shadow: none; }
-  html.on-product .pp-bar .pp-buynow:hover { background: #111111; color: #ffffff; }
+  html.on-product .pp-bar .pp-buynow { margin-left: 0; background: #111111; color: #ffffff; box-shadow: none; }
+  html.on-product .pp-bar .pp-buynow:hover { background: #FF6400; color: #ffffff; }
 
   /* colour section: the width of the "Small camera" bento, smaller pictures with rounder corners, on a black-to-charcoal gradient */
   html:not(.v2, .v3, .v4, .v5, .v6):not(.on-product) .v1-colour { padding: clamp(40px, 5vw, 72px) clamp(16px, 4vw, 40px); background: radial-gradient(120% 90% at 85% 10%, #3a3b40 0%, rgb(58 59 64 / 0) 55%), linear-gradient(160deg, #0b0b0c 0%, #17181b 45%, #2a2b2f 100%); }
@@ -2219,9 +2226,15 @@
   .pp-bar .pp-bar-txt small, .pp-bar .pp-bar-price { transition: color .35s ease; }
   html.on-product .pp-bar .pp-buynow { transition: background-color .35s ease, color .35s ease; }
   html.on-product .pp-bar.on-dark .pp-bar-txt small { color: rgb(255 255 255 / .78); }
+  html.on-product .pp-bar.on-dark { background: rgb(20 14 10 / .42); }
   html.on-product .pp-bar.on-dark .pp-bar-price { color: #ffffff; }
+  html.on-product .pp-bar.on-dark .pp-bar-price .px-mrp { color: rgb(255 255 255 / .78); }
+  html.on-product .pp-bar.on-dark .pp-buynow:not(:hover) { background: #ffffff; color: #111111; }
   html.on-product .pp-bar.on-light .pp-buynow { background: #111111; color: #ffffff; }
   html.on-product .pp-bar.on-light .pp-buynow:hover { background: #FF6400; }
+
+  /* Match the Family/Business bar's darker glass over dark content. */
+  html.on-product #pp-bar.on-dark { background: rgb(22 16 12 / .6); }
 
   /* product page, trimmed: the scroll-driven features come straight after the colours; removed sections stay out of the page */
   html.on-product :is(.pp-uc, .pp-offer, .pp-modes, .pp-split, .pp-take) { display: none !important; }
@@ -3375,6 +3388,7 @@ html.v2 #features .ft-fly { display: none !important; }
   .mc-btn:not(.sto *) { display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; transition: transform .3s ease, background-color .3s ease; }
   .mc-btn:not(.sto *):hover { transform: translateY(-2px); }
   .mc-pri:not(.sto *) { background: #FF6400; color: #ffffff; }
+  .mc-pri:not(.sto *) { justify-content: center; text-align: center; }
   .mc-sec:not(.sto *) { background: rgb(255 255 255 / .16); color: #ffffff; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); }
   .mc-sec:not(.sto *):hover { background: rgb(255 255 255 / .26); }
   @media (min-width: 640px) {
@@ -3887,6 +3901,11 @@ html:is(.v2, :not(.v2, .v3, .v4, .v5, .v6)) .slide.ktalk .cap h3 { color: #fffff
 .slide.ktalk[data-st="out"] .kt-say { opacity: 0; transform: translateY(-6px); }
 @media (max-width: 760px) { .kt-say { left: 50%; max-width: 92%; } }
 @media (prefers-reduced-motion: reduce) { .kt-rip i, .kt-bars i, .kt-speak i { animation: none !important; } .kt-say, .kt-chip { transition: none; } }
+
+/* Product bar contrast follows the same light/dark treatment as the family and business floating bar. */
+html.on-product #pp-bar.on-dark .pp-bar-txt strong,
+html.on-product #pp-bar.on-dark .pp-bar-txt .px-gst { color: #ffffff !important; }
+html.on-product #pp-bar.on-dark .pp-buynow:not(:hover) { background: #ffffff !important; color: #111111 !important; }
 
 /* Never far section, "Quietly there, always noticing": corner camera on the left, the living room on the right where the moment is found and kept */
 .nf-kept { display: none; }

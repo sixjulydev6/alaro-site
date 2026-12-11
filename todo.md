@@ -23,7 +23,7 @@ Store: Alaro Website (`4g1ski-1i.myshopify.com`) · Hydrogen storefront: **Alaro
 - [ ] **Notifications:** check the order confirmation and shipping emails, the sender address and the logo.
 - [ ] **Product: Alaro Indoor Cam**
   - [ ] Add a `Bundle` option with values `1`, `2`, `4`, so the cart page shows the "Choose your pack" cards.
-  - [ ] Set prices per bundle: 3009 / 6018 / 12036.
+  - [ ] Set prices per bundle: 2999 / 5998 / 11996.
   - [ ] Set compare-at prices: 6000 / 12000 / 24000, so the site shows the crossed-out price and "You save".
   - [ ] Set real stock quantities and SKUs.
 

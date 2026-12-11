@@ -31,6 +31,40 @@ export const STORY_A_BEHAVIOURS: DomBehaviour[] = [
     if (!reduce) new IntersectionObserver(es => es.forEach(e => { clearTimeout(tm); if (e.isIntersecting) tm = setTimeout(step, 1300); }), { threshold: .15 }).observe(feed);
   }
 
+  /* the entrance alert: highlight the person, then reveal the notification, as in the homepage's kept moment */
+  if (feed && feed.querySelector('.as-feed-target')) {
+    let run = 0, seen = false;
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    async function loop() {
+      const id = ++run, ok = () => id === run && seen;
+      while (ok()) {
+        feed.dataset.st = 'idle';
+        await wait(700);
+        if (!ok()) return;
+        feed.dataset.st = 'ring';
+        await wait(1600);
+        if (!ok()) return;
+        feed.dataset.st = 'done';
+        await wait(7200);
+      }
+    }
+    dom.on(feed, 'pointerenter', e => {
+      if (e.pointerType === 'touch' || reduce) return;
+      seen = true;
+      loop();
+    });
+    new IntersectionObserver(es => es.forEach(e => {
+      const was = seen;
+      seen = e.isIntersecting;
+      if (reduce) {
+        feed.dataset.st = 'done';
+        return;
+      }
+      if (seen && !was) loop();
+      if (!seen) run++;
+    }), {threshold: .35}).observe(feed);
+  }
+
   /* What we build: the fly-in, as on the homepage */
   const fly = document.getElementById('as-fly');
   if (fly) {

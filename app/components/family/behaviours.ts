@@ -73,11 +73,11 @@ export const FAMILY_A_BEHAVIOURS: DomBehaviour[] = [
   const store = { get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
 
   /* ================= Purchase configuration =================
-     Confirmed by the client: MRP ₹6,000 incl. GST; introductory ₹2,549 + 18% GST = ₹3,009.
+     Product price is ₹2,999 incl. GST; MRP ₹6,000 incl. GST.
      Bundles of 2 and 4 are planned for Phase 1; their discounts are not final, so `price` stays null
      until the client confirms them. Set a number (incl. GST) and the UI picks it up everywhere. */
-  const PRICING = { base: 2549, gstRate: 0.18, total: 3009, mrp: 6000 };
-  const BUNDLES = [{"id": "1", "n": 1, "label": "1 camera", "price": 3009}, {"id": "2", "n": 2, "label": "Bundle of 2", "price": null}, {"id": "4", "n": 4, "label": "Bundle of 4", "price": null}];
+  const PRICING = { base: 2541.53, gstRate: 0.18, total: 2999, mrp: 6000 };
+  const BUNDLES = [{"id": "1", "n": 1, "label": "1 camera", "price": 2999}, {"id": "2", "n": 2, "label": "Bundle of 2", "price": null}, {"id": "4", "n": 4, "label": "Bundle of 4", "price": null}];
   const COLOURS = { white: 'White', red: 'Red', black: 'Black' };
   const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
   const qp = new URLSearchParams(location.search);
