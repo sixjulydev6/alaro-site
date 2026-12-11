@@ -660,6 +660,10 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
   gsap.from(sec.querySelectorAll('.mf-head > *'), { y: 30, opacity: 0, duration: 1, ease: 'power3.out', stagger: .12, scrollTrigger: { trigger: sec, start: 'top 75%' } });
   gsap.from(sec.querySelectorAll('.mf-tile'), { y: 80, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .14, scrollTrigger: { trigger: sec.querySelector('.mf-grid'), start: 'top 80%' } });
   const loopWhenSeen = (el, tl) => ScrollTrigger.create({ trigger: el, start: 'top 85%', end: 'bottom 15%', onToggle: s => s.isActive ? tl.play() : tl.pause() });
+  const loopPrivacyWhenSeen = (el, tl) => {
+    if (!window.matchMedia('(max-width: 760px)').matches) { loopWhenSeen(el, tl); return; }
+    new IntersectionObserver(([entry]) => entry.isIntersecting ? tl.play() : tl.pause(), { threshold: .15 }).observe(el);
+  };
   if (rm) return;
   /* float: the live tile pops up, then glides from corner to corner as if dragged */
   { const t = sec.querySelector('.mf-float'), ph = t.querySelector('.mf-ph'), pip = t.querySelector('.mf-pip');
@@ -693,7 +697,7 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
       .fromTo(off, { opacity: 0, y: 12 }, { opacity: 1, y: 0 }, '-=.3')
       .to(knob, { x: 0 }, '+=2.2').to(sw, { backgroundColor: '#D5DAD7' }, '<')
       .to(off, { opacity: 0 }, '<').to(img, { filter: 'blur(0px) brightness(1)', scale: 1, duration: .8 }, '<');
-    loopWhenSeen(t, tl); }
+    loopPrivacyWhenSeen(t, tl); }
 })();
 
   },
