@@ -1876,3 +1876,6 @@
 /* Smart Descriptive Alerts: on wide screens the card gets wider but not taller, and the alert stack (sized in cqw)
    outgrew it. The stack is now its own container, no wider than 1.4x the card's height, so it scales with both */
 .biz .mf-sda .sda { container-type: size; width: min(100%, 140cqh); left: 0; right: 0; margin-inline: auto; padding: min(4cqw, 5.6cqh) min(6cqw, 8.4cqh); }
+
+/* phones: the privacy card is pulled up into the empty bottom of the Day view stage (amount set by the Day view script) */
+@media (max-width: 760px) { .biz #day-view .pv2 { margin-top: calc(32px - var(--sd-pull, 0px)); } }

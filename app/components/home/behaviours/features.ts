@@ -53,7 +53,9 @@ export default function initFeatures(dom: DomScope) {
           hh0 = (track.querySelector('.ft-fly-out h2') || {}).offsetHeight || 140;
         const y2 = Math.max(100, yTop * .8),
           ybox = y2 + hh0 * .78 + Math.max(24, H * .035);
-        const fh = v2w ? Math.max(220, html.classList.contains('v2') ? Math.min(bw * 9 / 16, H - ybox - 16) : Math.min(bw * .5, H - ybox - 90)) : Math.min(rowH * 2 + gap, H - 120),
+        /* phones: a wide 16:9 band left half the pinned screen empty under it, so there the film lands as a taller 4:5 card */
+        const narrow = W <= 760;
+        const fh = v2w ? Math.max(220, html.classList.contains('v2') ? Math.min(bw * (narrow ? 5 / 4 : 9 / 16), H - ybox - 16) : Math.min(bw * .5, H - ybox - 90)) : Math.min(rowH * 2 + gap, H - 120),
           st = track.firstElementChild.getBoundingClientRect(),
           br = bento ? bento.getBoundingClientRect() : null;
         const sideL = br ? br.left - st.left : (st.width - bw) / 2,
@@ -68,8 +70,10 @@ export default function initFeatures(dom: DomScope) {
           r0 = M - (W - colL - st.right);
         box.style.setProperty('--l', lerp(l0, sideL, e) + 'px');
         box.style.setProperty('--r', lerp(r0, sideR, e) + 'px');
-        const tEnd = v2w ? ybox : H - fh,
-          bEnd = v2w ? H - ybox - fh : 0;
+        /* phones: whatever room is left is shared above and below the heading and film, not all left under them */
+        const dy = v2w && narrow ? Math.max(0, (H - ybox - fh - 16) / 2) : 0;
+        const tEnd = v2w ? ybox + dy : H - fh,
+          bEnd = v2w ? H - ybox - dy - fh : 0;
         box.style.setProperty('--t', lerp(0, tEnd, eh) + 'px');
         box.style.setProperty('--b', lerp(M, bEnd, eh) + 'px');
         if (body) body.style.setProperty('--fly-pull', (v2w ? bEnd : 0) + 'px');
@@ -81,7 +85,7 @@ export default function initFeatures(dom: DomScope) {
           hh = oh ? oh.offsetHeight : 140,
           hs = lerp(1, .78, e);
         const y0 = M + Math.min(150, Math.max(80, H * .13)),
-          y1 = v2w ? y2 : Math.max(24, H - fh - 40 - hh * .78);
+          y1 = v2w ? y2 + dy : Math.max(24, H - fh - 40 - hh * .78);
         stage.style.setProperty('--hy', lerp(y0, y1, e).toFixed(1) + 'px');
         stage.style.setProperty('--hs', hs.toFixed(4));
         stage.style.setProperty('--sw', st.width + 'px');

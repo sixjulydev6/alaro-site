@@ -2993,6 +2993,7 @@ html.v2 #features .ft-fly { display: none !important; }
   html.v2 #features .ft-fly { display: block !important; }
   @media (max-width: 760px) {
     html.v2 #features .ft-fly { height: 125svh; }
+    html.v2 #features { padding-bottom: 32px !important; }
   }
   .ft-dnv { display: none; }
   html.v2 .ft-fly-box > video:not(.ft-dnv), html.v2 .ft-fly-img, html.v2 .ft-fly-cut { display: none !important; }

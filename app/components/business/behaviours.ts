@@ -566,6 +566,10 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
     const g = cl((e - .5) / .45), gh = cl((e - .8) / .2);   /* the phone comes up with the footage; the hands only at the very end */
     stage.style.setProperty('--fq', g.toFixed(3)); stage.style.setProperty('--gq', ease(g).toFixed(3)); stage.style.setProperty('--hq2', ease(gh).toFixed(3));
     stage.style.setProperty('--hq', cl((e - .7) / .3).toFixed(3));
+    /* phones: the landscape phone leaves the lower half of the pinned screen empty, so the privacy card rises into it.
+       Capped so the card only comes on screen once the phone has landed (the landing ends at p = .75) */
+    const pull = innerWidth <= 760 ? Math.max(0, Math.min(H - (py + ph) - 72, run * .22)) : 0;
+    sec.style.setProperty('--sd-pull', pull.toFixed(1) + 'px');
   }
   const ask = () => { if (!raf) raf = requestAnimationFrame(frame); };
   addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); ask();
