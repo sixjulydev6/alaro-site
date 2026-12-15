@@ -35,18 +35,20 @@ export function Memories() {
         <h2 id="mem-h">
           Moments
           <br />
-          worth keeping,
+          worth sharing,
           <br />
-          ready to share.
+          ready in a tap
         </h2>
         <p className="mem-body">
-          From first steps to a day out with the pet,
+          From first steps to a lazy afternoon with the
           <br className="mem-body-break" />
-          Alaro saves the best parts of your day as
+          dog, Alaro automatically saves the best
           <br className="mem-body-break" />
-          memories. Watch them again anytime, and
+          parts of your day as clips. Send them to the
           <br className="mem-body-break" />
-          share them with whoever you choose.
+          family group, or post them on Instagram, and
+          <br className="mem-body-break" />
+          let everyone see what they missed.
         </p>
       </div>
       <div className="mem-stack" aria-hidden="true">

@@ -233,7 +233,7 @@ export function Fx() {
                   355° pan, 75° tilt
                 </h3>
                 <p>
-                  Around 110° field of view, turning to follow along so key moments don’t get missed.
+                  Around 110° field of view, with auto track that turns to follow people and pets across the room.
                 </p>
                 <i className="fx-bar">
                   <i />

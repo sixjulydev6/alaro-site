@@ -1,4 +1,4 @@
-import {useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {useEffect, useRef, useState} from 'react';
 import {useFetcher, useNavigate, useRouteLoaderData} from 'react-router';
 import {CartForm, getProductOptions, useOptimisticVariant, type MappedProductOptions} from '@shopify/hydrogen';
 import type {AlaroProductFragment} from 'storefrontapi.generated';
@@ -37,9 +37,6 @@ export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {pr
   const isHome = mode === 'home';
   const useBundleSelector = !isHome || bundleSelector;
   const onCls = isHome ? 'on' : 'cur';
-  const swatches = useRef<HTMLDivElement>(null);
-  const note = useRef<HTMLParagraphElement>(null);
-
   // the product page's films follow the colour (see behaviours/product.ts)
   useEffect(() => {
     if (mode === 'product') window.dispatchEvent(new CustomEvent('alaro:colour', {detail: key}));
@@ -54,40 +51,6 @@ export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {pr
   const available = !!variant?.availableForSale;
   // the homepage sells by quantity (one camera each, like the static site); the product pages by bundle
   const units = isHome && !bundleSelector ? qty : 1;
-
-  // the sold-out note sits beside the swatches (static site: site-chrome.js), on its own line only when there is no room
-  useLayoutEffect(() => {
-    const n = note.current;
-    const g = swatches.current;
-    if (!n || !g) return;
-    const place = () => {
-      n.classList.remove('so-float');
-      Object.assign(n.style, {left: '', top: '', width: '', whiteSpace: ''});
-      if (n.hidden || !g.offsetParent) return;
-      const box = n.parentElement!;
-      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-      n.classList.add('so-float');
-      const bs = [...g.querySelectorAll('button')];
-      const gr = (bs[bs.length - 1] || g).getBoundingClientRect();
-      const gt = (bs[0] || g).getBoundingClientRect();
-      const br = box.getBoundingClientRect();
-      const nr = n.getBoundingClientRect();
-      const left = gr.right - br.left + 16;
-      const room = br.width - left;
-      if (nr.width > room) {
-        if (room < 150) {
-          n.classList.remove('so-float');
-          return;
-        }
-        Object.assign(n.style, {width: `${room}px`, whiteSpace: 'normal'});
-      }
-      const nh = n.getBoundingClientRect().height;
-      Object.assign(n.style, {left: `${left}px`, top: `${gt.top - br.top + (gt.height - nh) / 2}px`});
-    };
-    place();
-    window.addEventListener('resize', place);
-    return () => window.removeEventListener('resize', place);
-  }, [available, colourValue?.name]);
 
   const shot = (file: string, alt: string, pos: string) =>
     KEYS.map((k) => (
@@ -106,6 +69,7 @@ export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {pr
     ? {section: 'v1-colour', h: 'v1c-h', total: 'v1c-total', mrp: 'v1c-mrp', qty: 'v1c-qty'}
     : {section: 'p-camera', h: 'ppc-h', total: undefined, mrp: undefined, qty: 'ppc-qty'};
   const swatchOf = (name?: string) => colourOpt?.optionValues.find((v) => v.name === name);
+  const displayColour = key === 'black' ? 'Black' : colourValue?.name ?? 'This colour';
 
   return (
     <section className={isHome ? 'v1x v1-colour' : 'pp-colour'} id={ids.section} aria-labelledby={ids.h}>
@@ -141,7 +105,7 @@ export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {pr
                       {colourValue?.name}
                     </b>
                   </p>
-                  <div role="radiogroup" aria-label="Colour" ref={swatches}>
+                  <div role="radiogroup" aria-label="Colour">
                     {colourOpt.optionValues.map((v) => (
                       <button
                         key={v.name}
@@ -159,14 +123,6 @@ export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {pr
                     ))}
                   </div>
                 </div>
-                <p className="so-note" ref={note} hidden={available} aria-live="polite">
-                  {!available && (
-                    <>
-                      <span>Sold out</span>
-                      {colourValue?.name} is currently sold out.
-                    </>
-                  )}
-                </p>
               </>
             )}
 
@@ -213,9 +169,15 @@ export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {pr
                   labelWrap={!isHome}
                 />
               ) : (
-                <span className="so-row">
+                <div className="so-row">
                   <NotifyButton className="v1c-buy" colour={colourValue?.name} swatch={swatchColour(swatchOf(colourValue?.name) ?? {name: colourValue?.name ?? ''})} notify={notify.open} />
-                </span>
+                  <p className="so-stock-message" aria-live="polite">
+                    <span className="so-stock-label">Out of stock</span>
+                    <span className="so-stock-copy">
+                      We’re not sure when {displayColour} will be back. White is available if you’d like to order now.
+                    </span>
+                  </p>
+                </div>
               )}
             </div>
           </div>

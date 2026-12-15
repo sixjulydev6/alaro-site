@@ -56,7 +56,7 @@ export default function initPick(dom: DomScope) {
       }
     }, {
       title: 'Know the kids are home safe.',
-      body: "Alaro recognises each of your kids and tells you the moment they're home. Or ask about their day, and it answers with what they're up to and the moment that goes with it.",
+      body: 'Alaro recognises each of your kids and tells you the moment they’re home. Or ask about their day, and it answers with what they’re up to and the moment that goes with it.',
       panels: [['kids2', '50% 50%'], ['kids1', '50% 50%']],
       fx: 'face',
       box: [0.405, 0.27, 0.645, 0.8],
@@ -64,16 +64,16 @@ export default function initPick(dom: DomScope) {
       chip: 'The kids are home \u00b7 3.40 PM',
       pc: '#00E16C',
       flow: {
-        q: 'Are the kids home?',
+        q: 'Are the kids home? What are they doing?',
         think: 'Checking for moments with the kids',
         place: 'Living room',
-        ago: '2min',
-        answer: 'Aarav and Mira are home and playing.',
+        ago: '4:32 PM',
+        answer: 'Yes, Aarav and Mira got in at 4:30 PM and are playing in the living room.',
         img: 'kids1',
         pos: '50% 50%',
         box: [0.402, 0.244, 0.670, 0.840],
-        body1: "Alaro recognises each of your kids and tells you the moment they're home.",
-        body2: "Or ask about their day, and it answers with what they're up to and the moment that goes with it."
+        body1: 'Alaro recognises each of your kids and tells you the moment they’re home. Or ask about their day, and it answers with what they’re up to and the moment that goes with it.',
+        body2: ''
       }
     }, {
       title: 'Keep an eye on the pets.',

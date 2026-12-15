@@ -16,9 +16,9 @@ export function Features() {
         <div className="ft-fly-stage">
           <div className="ft-fly-out" aria-hidden="true">
             <h2>
-              Small enough to forget.
+              Small camera,
               <br />
-              Sharp enough to trust.
+              understands everything
             </h2>
           </div>
           {" "}
@@ -35,9 +35,9 @@ export function Features() {
             {" "}
             <div className="ft-fly-title">
               <h2>
-                Small enough to forget.
+                Small camera,
                 <br />
-                Sharp enough to trust.
+                understands everything
               </h2>
             </div>
             {" "}

@@ -1451,7 +1451,7 @@
   .biz .pv2 ul { grid-template-columns: 1fr 1fr; gap: 12px 20px; }
   .biz .pv2 li { align-items: center; gap: 10px; }
   .biz .pv2 li i { width: 34px; height: 34px; border-radius: 10px; }
-  .biz .pv2 li svg { width: 18px; height: 18px; }
+  .biz .pv2 li svg, .biz .pv2 li img { width: 18px; height: 18px; }
   .biz .pv2 li b { font-size: 14.5px; }
   .biz .pv2 li span { display: none; }
   @media (max-width: 760px) { .biz .pv2 { grid-template-columns: 1fr; margin-left: 10px; margin-right: 10px; } .biz .pv2-pic { aspect-ratio: 16 / 9; } .biz .pv2 ul { grid-template-columns: 1fr; } }
