@@ -4,6 +4,8 @@ import {useOptimisticCart} from '@shopify/hydrogen';
 import type {RootLoader, RouteHandle} from '~/root';
 import {NAV_LINKS, PRODUCT_PATH, isOn} from '~/config/site';
 import {useCartUI} from '~/components/cart/CartUI';
+import {LanguageSelector} from '~/components/site/LanguageSelector';
+import {useLanguage} from '~/components/site/Language';
 
 /* the Pre-order button's bag (the design's 18px icon; stroke follows the button's text colour) */
 const BAG = (
@@ -21,10 +23,12 @@ const BAG = (
 export function Nav() {
   const [clear, setClear] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const {language, setLanguage} = useLanguage();
   const {pathname} = useLocation();
   const {close} = useCartUI();
   const navigate = useNavigate();
   const links = NAV_LINKS.filter((l) => isOn(l.feature));
+  const isBusinessPage = pathname === '/for-business';
   const heroNav = useMatches().some((m) => (m.handle as RouteHandle | undefined)?.heroNav);
 
   useEffect(() => {
@@ -62,7 +66,7 @@ export function Nav() {
 
   return (
     <>
-      <header className={`nav${clear && heroNav ? ' clear' : ''}`} id="nav">
+      <header className={`nav${clear && heroNav ? ' clear' : ''}${isBusinessPage ? ' for-business-nav' : ''}`} id="nav">
         <div className="nav-bar">
           <Link className="logo has-brand-logo" to="/" aria-label="alaro home" prefetch="intent">
             <span className="brand-logo brand-mask" aria-hidden="true" style={{width: '62px', height: '18.43px'}} />
@@ -102,6 +106,9 @@ export function Nav() {
                 </Link>
               )
             }</CartCount>
+            {isBusinessPage && (
+              <LanguageSelector value={language} onChange={setLanguage} />
+            )}
             <button
               className="menu-btn"
               id="menu-btn"

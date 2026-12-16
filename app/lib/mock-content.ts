@@ -132,6 +132,11 @@ export const MOCK_SHOP_VARIANTS_QUERY = `#graphql
 
 const UNIT = 2999;
 const UNIT_MRP = 6000;
+const bundlePrice = (bundle: string) => {
+  const quantity = Number(bundle) || 1;
+  const discount = quantity === 2 ? 0.2 : quantity === 4 ? 0.3 : 0;
+  return Math.round(UNIT * quantity * (1 - discount));
+};
 const COLOURS = [
   {name: 'White', key: 'white', swatch: '#F4F2EE', inStock: true},
   {name: 'Charcoal', key: 'black', swatch: '#2B2B2E', inStock: false},
@@ -157,7 +162,7 @@ export function mockLine(value?: string | null): MockLine | null {
   const c = COLOURS.find((x) => x.name === colourName);
   if (!c || !BUNDLES.includes(bundle as (typeof BUNDLES)[number])) return null;
   const n = Number(bundle);
-  return {title: 'Alaro Indoor Cam', colour: c.name, bundle, image: image(c.key), price: UNIT * n, compareAt: UNIT_MRP * n};
+  return {title: 'Alaro Camera', colour: c.name, bundle, image: image(c.key), price: bundlePrice(bundle), compareAt: UNIT_MRP * n};
 }
 
 /**
@@ -178,14 +183,14 @@ export function mockAlaroProduct(
         title: `${c.name} / ${b}`,
         availableForSale: c.inStock,
         sku: `ALARO-CAM-${c.key.toUpperCase()}-${b}`,
-        price: inr(UNIT * n),
+        price: inr(bundlePrice(b)),
         compareAtPrice: inr(UNIT_MRP * n),
         selectedOptions: [
           {name: 'Colour', value: c.name},
           {name: 'Bundle', value: b},
         ],
         image: image(c.key),
-        product: {handle: 'alaro-indoor-cam', title: 'Alaro Indoor Cam'},
+        product: {handle: 'alaro-indoor-cam', title: 'Alaro Camera'},
       } as AlaroVariantFragment);
     }),
   );
@@ -197,7 +202,7 @@ export function mockAlaroProduct(
   return {
     id: 'gid://shopify/Product/mock-alaro-indoor-cam',
     handle: 'alaro-indoor-cam',
-    title: 'Alaro Indoor Cam',
+    title: 'Alaro Camera',
     description:
       'alaro is an AI indoor camera that notices the little things: 2K video, 355° pan and 75° tilt, two-way talk, and answers to questions in plain words. Your footage stays yours.',
     vendor: 'alaro',
@@ -223,7 +228,7 @@ export function mockAlaroProduct(
     selectedOrFirstAvailableVariant: selected,
     adjacentVariants: variants,
     priceRange: {minVariantPrice: inr(UNIT)},
-    seo: {title: 'Alaro Indoor Cam · alaro', description: null},
+    seo: {title: 'Alaro Camera · alaro', description: null},
     specs: null,
     inTheBox: null,
     faq: null,

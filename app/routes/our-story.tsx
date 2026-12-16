@@ -21,6 +21,9 @@ const storyContent = STORY_A.replace(
   '/images/founders/shubham-sikka.jpg',
   '/images/founders/shubham-sikka.png',
 ).replace(
+  'Founders’ experience',
+  'Collective experience',
+).replace(
   '</figure>\n      <p class="as-p as-gap-p rv">',
   '<span class="as-feed-dim" aria-hidden="true"></span>\n        <span class="as-feed-target" aria-hidden="true"></span>\n        <span class="as-feed-note" role="status"><span class="as-feed-note-icon" aria-hidden="true">✦</span><span class="as-feed-note-copy"><small>Entrance <i>4:50 AM</i></small><span>An unfamiliar person was spotted at your entrance.</span></span></span>\n      </figure>\n      <p class="as-p as-gap-p rv">',
 );

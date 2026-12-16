@@ -142,7 +142,7 @@ export default function Page() {
   return (
     <>
       <PortedPage content={CONTENT} product={product} faq={faq} buyLabel="Pre-order" bundleSelector />
-      <Plans />
+      <Plans variant="family" />
       <V2Bar product={product} />
     </>
   );

@@ -3,11 +3,11 @@
 import {useRef} from 'react';
 import {SiteImage} from '~/components/SiteImage';
 import {useDomBehaviour} from '~/lib/useDomBehaviour';
-import initFx from './behaviours/fx';
+import initFx, {initCartFx} from './behaviours/fx';
 
-export function Fx() {
+export function Fx({manual = false}: {manual?: boolean} = {}) {
   const ref = useRef<HTMLElement>(null);
-  useDomBehaviour(ref, initFx, 'Fx');
+  useDomBehaviour(ref, manual ? initCartFx : initFx, 'Fx');
   return (
     <section ref={ref} className="pp-fx" id="p-fx" aria-labelledby="pp-fx-h">
       <div className="fx-in">

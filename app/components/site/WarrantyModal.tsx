@@ -5,7 +5,7 @@ import {useEffect, useRef} from 'react';
 const WR = {
   warranty: {
     title: 'Warranty coverage',
-    lead: '1-year product warranty on your Alaro Indoor Cam, from the date of delivery.',
+    lead: '1-year product warranty on your Alaro Camera, from the date of delivery.',
     items: [
       'Covered: manufacturing defects in the camera, power adapter and mount, including faults with the lens, motor, microphone, speaker and Wi-Fi.',
       'Not covered: physical or water damage, misuse, unauthorised repairs or modifications, and normal wear such as scratches.',
@@ -91,7 +91,7 @@ export function WarrantyModal({open, onClose}: {open: boolean; onClose: () => vo
             <path d="M6 6l12 12M18 6 6 18" />
           </svg>
         </button>
-        <p className="wr-k">Alaro Indoor Cam</p>
+        <p className="wr-k">Alaro Camera</p>
         <h2 id="wr-h">Warranty &amp; Returns</h2>
         <p className="wr-sub">What&apos;s covered, and what to do if something isn&apos;t right.</p>
         <p className="wr-draft">Sample terms for review. Final policy to be confirmed.</p>

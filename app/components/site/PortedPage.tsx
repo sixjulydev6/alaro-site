@@ -28,12 +28,13 @@ function Raw({html, behaviours, name, cls}: {html: string; behaviours: DomBehavi
 
 export type PortedContent = {cls: string; name: string; a: string; b: string; aBehaviours: DomBehaviour[]; bBehaviours: DomBehaviour[]};
 
-export function PortedPage({content: c, product, faq, buyLabel, bundleSelector}: {content: PortedContent; product: AlaroProductFragment; faq: FaqItem[]; buyLabel?: string; bundleSelector?: boolean}) {
+export function PortedPage({content: c, product, faq, buyLabel, bundleSelector, beforeFaq}: {content: PortedContent; product: AlaroProductFragment; faq: FaqItem[]; buyLabel?: string; bundleSelector?: boolean; beforeFaq?: React.ReactNode}) {
   return (
     <main id="main" className={`${c.cls}-page`}>
       <Raw html={c.a} behaviours={[...c.aBehaviours, killTriggers]} name={c.name} cls={c.cls} />
       <ColourSection product={product} buyLabel={buyLabel} bundleSelector={bundleSelector} />
       <Raw html={c.b} behaviours={c.bBehaviours} name={`${c.name} stories`} cls={c.cls} />
+      {beforeFaq}
       <HomeFaq items={faq} />
     </main>
   );

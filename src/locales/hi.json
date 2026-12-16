@@ -1,0 +1,835 @@
+{
+  "navigation": {
+    "homeLinkLabel": "",
+    "mainNavigationLabel": "",
+    "links": [
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "preOrder": "",
+    "preOrderCartAriaLabelSingular": "",
+    "preOrderCartAriaLabelPlural": "",
+    "menu": "",
+    "closeMenu": "",
+    "languageSelector": {
+      "ariaLabel": "",
+      "temporaryLabel": "",
+      "english": "",
+      "hindi": ""
+    }
+  },
+  "sections": {
+    "hero": {
+      "copy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [
+        ""
+      ],
+      "accessibleLabels": [
+        "",
+        "",
+        ""
+      ],
+      "placeholders": [],
+      "dataCopy": [],
+      "approvedHindiCopy": {
+        "heading": "Ek smart camera, poori business ki samajh.",
+        "attendanceNotification": {
+          "label": "Attendance",
+          "message": "Ravi ne abhi 9:20 AM par check in kiya."
+        },
+        "footfallNotification": {
+          "label": "Footfall",
+          "message": "Aaj dukaan mein kitne customers aaye?"
+        },
+        "customerCountNotification": "Aaj 5 customers dukaan mein aaye."
+      }
+    },
+    "hiddenHero": {
+      "copy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [
+        ""
+      ],
+      "accessibleLabels": [],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "askAlaro": {
+      "copy": [
+        "",
+        "Apni bhasha mein poochho.Alaro respond karke seedha clip dikha dega.",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [
+        ""
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "shopMoments": {
+      "copy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "placeholders": [],
+      "dataCopy": [],
+      "approvedHindiAttendanceCopy": {
+        "mainHeading": "Business chalao, smart aur safe tareeke se",
+        "attendanceCard": {
+          "heading": "Apne staff ki haazri par nazar rakhein.",
+          "description": "Alaro aapke staff ko chehre se pehchanta hai aur har vyakti ke aane ka samay note karta hai. Na register bharne ki zaroorat, na phone karke poochhne ki. Aap dekh sakte hain kaun samay par aaya aur kaun nahi.",
+          "bullets": [
+            "Staff recognition: har staff ko naam se pehchane",
+            "Check-in time: kaun kab aaya",
+            "Monthly summary: mahine bhar ki attendance ek jagah"
+          ],
+          "imageOverlay": "Subah ki shift",
+          "videoNotification": {
+            "status": "Teeno staff aa gaye hain.",
+            "staffSummary": "Ravi 9:02 AM, Divya 9:10 AM, Arjun 9:28 AM.",
+            "action": "Check-ins dekhein"
+          },
+          "scanAnimation": {
+            "status": "Chehre pehchaan rahe hain"
+          }
+        }
+      },
+      "approvedHindiCustomersCopy": {
+        "heading": "Regular customer aaya, aapko pata chala.",
+        "description": "Apne regular customers ko ek baar save karo. Jab bhi woh aayein, Alaro aapko bata degi ki kaun aaya hai aur woh pichhli baar kab aaye the.",
+        "bullets": [
+          "Save from a clip: kisi bhi clip se customer save karo",
+          "Notes and tags: har customer ke baare mein apni baat likh ke rakho",
+          "Visit updates: har baar aane pe message"
+        ],
+        "videoNotification": {
+          "arrival": "Sunitha ji aayi hain.",
+          "lastVisit": "Pichhli baar 6 din pehle aayi thi."
+        },
+        "customerOverlay": {
+          "addCustomer": "Customer jode",
+          "saved": "Save ho gaya",
+          "regularTag": "Regular",
+          "frequencyTag": "Har mangalvaar",
+          "personalUpdates": "Personal updates"
+        }
+      },
+      "approvedHindiNightAlarmCopy": {
+        "heading": "Dukaan band, Alaro chaalu.",
+        "description": "Dukaan band hone ka time ek baar set karo. Uske baad koi anjaana andar aaye, to aapke phone pe alarm bajega, clip ke saath.",
+        "bullets": [
+          "Closing hours: Ek baar set karo",
+          "Phone alarm: Zor se bajega",
+          "Clip: Jo hua, woh saath mein dekho"
+        ],
+        "clockOverlay": "Dukaan band",
+        "videoAlert": {
+          "alarmSet": "Alarm set hai",
+          "message": "Dukaan mein koi hai.",
+          "afterHours": "Dukaan band hone ke baad · 2:14 AM",
+          "soundButton": "Siren bajayein",
+          "liveButton": "Live dekhein",
+          "whatsAppNotice": "Saath mein WhatsApp message bhi jaata hai."
+        }
+      },
+      "approvedHindiBlocklistCopy": {
+        "heading": "Ek baar gadbad ki, ab blocklist se nahi chhupega.",
+        "description": "Video dekho, face select karo, aur blocklist pe add karo. Woh dobara aaye, to Alaro bata dega.",
+        "bullets": [
+          "Add from a clip: ek tap mein list mein daalo",
+          "Entry update: jaise hi woh andar aaye",
+          "Private list: yeh list sirf aapke paas"
+        ],
+        "peopleCount": "3 log",
+        "addedFromClip": "Clip se joda gaya",
+        "videoAlert": {
+          "message": "Aapki blocklist wala ek insaan abhi dukaan mein aaya hai.",
+          "action": "Clip dekhein"
+        }
+      }
+    },
+    "animatedMoments": {
+      "copy": [
+        "",
+        ""
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [
+        ""
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "liveView": {
+      "approvedHindiCopy": {
+        "heading": "Dukaan ka har ghanta, aapke phone pe.",
+        "description": "Din ho ya raat. Lights band hone ke baad bhi IR night vision se live view clear rehta hai.",
+        "videoOverlay": {
+          "heading": "IR Night Vision",
+          "description": "Kam roshni mein bhi saaf dikhai deta hai."
+        },
+        "privacyPanel": {
+          "heading": "Aapki privacy, pehle se shaamil.",
+          "description": "Pehli clip se hi, aapki dukaan sirf aapki rehti hai.",
+          "features": [
+            "Data India mein store hota hai",
+            "Encrypted",
+            "Ek tap mein privacy mode",
+            "Access aapke haath mein"
+          ]
+        }
+      },
+      "copy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [
+        ""
+      ],
+      "accessibleLabels": [],
+      "placeholders": [],
+      "dataCopy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    "dayTimeline": {
+      "copy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [
+        ""
+      ],
+      "accessibleLabels": [
+        "",
+        ""
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "appFeatures": {
+      "approvedHindiCopy": {
+        "heading": "Business sambhalna, ab aur aasaan.",
+        "description": "Smart App features jo business pe nazar rakhna aasaan banati hain.",
+        "floatCard": {
+          "heading": "Float par dekhein",
+          "description": "Dusre apps chalate hue bhi, dukaan ka live view screen ke kone mein."
+        },
+        "smartAlerts": {
+          "heading": "Smart Descriptive Alerts",
+          "description": "Sirf \"movement\" nahi, poori baat: kaun, kahan aur kab.",
+          "notifications": [
+            {
+              "label": "Shop 1 · Band hone ke baad halchal",
+              "message": "Counter ke paas ek vyakti",
+              "detail": "Jab tak aap jawab nahi dete, phone bajta rahega, silent par bhi."
+            },
+            {
+              "label": "Attendance",
+              "message": "9 mein se 8 staff aa gaye hain",
+              "detail": "Suresh abhi tak nahi aaya. Ramesh 9:48 AM par aaya."
+            },
+            {
+              "label": "Entrance camera",
+              "message": "Kapoor ji abhi aaye hain",
+              "detail": "Aapke khaas customers mein se ek."
+            }
+          ]
+        },
+        "dailyRecap": {
+          "heading": "Aapka Daily Recap",
+          "description": "Alaro din ke khaas pal chun leta hai, taaki aapko 24 ghante ki video na dekhni pade.",
+          "firstStory": {
+            "title": "Subah ke pakke grahak",
+            "schedule": "Har weekday"
+          },
+          "secondStory": {
+            "title": "Lunch pe poori team",
+            "schedule": "Lunch time"
+          },
+          "thirdStory": {
+            "title": "Shaam ki bheed",
+            "schedule": "Tyohar ka season"
+          },
+          "fourthStory": {
+            "title": "Aaj ka kaam poora",
+            "schedule": "Band hone ka samay"
+          }
+        },
+        "privacyMode": {
+          "cameraOff": "Camera band",
+          "description": "Ek tap mein camera band, jab aap chaho."
+        }
+      },
+      "copy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "installation": {
+      "approvedHindiCopy": {
+        "heading": "Kahin bhi aasaani se lagayein",
+        "description": "Alaro ko counter ya shelf par rakhiye, deewar par lagaiye, ya chhat par fit kariye. Jo setup aapki dukaan, café ya office ke liye sahi ho, woh chuniye.",
+        "placements": [
+          "Counter ya shelf par",
+          "Deewar par",
+          "Chhat par"
+        ]
+      },
+      "copy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [
+        "",
+        "",
+        ""
+      ],
+      "accessibleLabels": [],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "testimonials": {
+      "copy": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    }
+  },
+  "animatedOverlays": {
+    "everydayBusinessQuestions": [
+      {
+        "question": "",
+        "answer": "",
+        "detail": ""
+      },
+      {
+        "question": "",
+        "answer": "",
+        "detail": ""
+      },
+      {
+        "question": "",
+        "answer": "",
+        "detail": ""
+      },
+      {
+        "question": "",
+        "answer": "",
+        "detail": ""
+      },
+      {
+        "question": "",
+        "answer": "",
+        "detail": ""
+      }
+    ],
+    "animatedStatusLabels": [
+      "",
+      "",
+      ""
+    ],
+    "customerVisitTemplate": "",
+    "staffNames": [
+      "",
+      "",
+      ""
+    ],
+    "customerName": ""
+  },
+  "colourPicker": {
+    "heading": "",
+    "preOrderHeading": "",
+    "priceLabel": "",
+    "perCameraPriceTemplate": "",
+    "taxIncluded": "",
+    "includedDescription": "",
+    "preOrderIncludedDescription": "",
+    "colourLabel": "",
+    "colourGroupLabel": "",
+    "quantityLabel": "",
+    "cameraQuantityLabel": "",
+    "quantityOptionTemplate": "",
+    "buyNow": "",
+    "preOrder": "",
+    "notifyMe": "",
+    "outOfStock": "",
+    "outOfStockTemplate": "",
+    "imageDescriptions": [
+      "",
+      "",
+      ""
+    ]
+  },
+  "businessPlans": {
+    "heading": "",
+    "description": "",
+    "offers": [
+      "",
+      "",
+      ""
+    ],
+    "planNames": [
+      "",
+      "",
+      ""
+    ],
+    "premiumTag": "",
+    "freePrice": "",
+    "noSubscription": "",
+    "getApp": "",
+    "annualPlan": "",
+    "renewalsFree": "",
+    "period": "",
+    "plan28Day": "",
+    "getStandard": "",
+    "getPremium": "",
+    "annualPrices": {
+      "standard": "",
+      "premium": ""
+    },
+    "yearPrices": {
+      "standard": "",
+      "standardWas": "",
+      "premium": "",
+      "premiumWas": ""
+    },
+    "periodPrices": {
+      "standard": "",
+      "standardWas": "",
+      "premium": "",
+      "premiumWas": ""
+    },
+    "featureCopy": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "includedAlt": "",
+    "notIncludedLabel": ""
+  },
+  "faq": {
+    "heading": "",
+    "helpPrompt": "",
+    "helpCenterLink": "",
+    "mockItems": [
+      {
+        "question": "",
+        "answer": ""
+      },
+      {
+        "question": "",
+        "answer": ""
+      },
+      {
+        "question": "",
+        "answer": ""
+      },
+      {
+        "question": "",
+        "answer": ""
+      },
+      {
+        "question": "",
+        "answer": ""
+      },
+      {
+        "question": "",
+        "answer": ""
+      }
+    ]
+  },
+  "floatingPriceBar": {
+    "regionLabel": "",
+    "taxIncluded": "",
+    "preOrder": "",
+    "notifyMe": ""
+  },
+  "footer": {
+    "brandLabel": "",
+    "tagline": "",
+    "navigationLabel": "",
+    "columns": [
+      {
+        "title": "",
+        "links": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "",
+        "links": [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "",
+        "links": [
+          "",
+          "",
+          ""
+        ]
+      }
+    ],
+    "copyrightTemplate": ""
+  },
+  "warrantyAndReturnsModal": {
+    "closeLabel": "",
+    "productLabel": "",
+    "heading": "",
+    "description": "",
+    "draftNotice": "",
+    "sections": [
+      {
+        "title": "",
+        "lead": "",
+        "items": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "",
+        "lead": "",
+        "items": [
+          "",
+          ""
+        ]
+      },
+      {
+        "title": "",
+        "lead": "",
+        "items": [
+          "",
+          ""
+        ]
+      }
+    ],
+    "helpPrompt": "",
+    "contactSupport": ""
+  },
+  "backInStockModal": {
+    "closeLabel": "",
+    "headingTemplate": "",
+    "descriptionTemplate": "",
+    "mobileNumberLabel": "",
+    "countryCodeLabel": "",
+    "mobileNumberPlaceholder": "",
+    "invalidIndianNumber": "",
+    "invalidNumber": "",
+    "notifyMe": "",
+    "privacyNote": "",
+    "successHeading": "",
+    "successDescription": "",
+    "done": ""
+  }
+}

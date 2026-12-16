@@ -151,7 +151,85 @@ const BUSINESS_FEATURES: {group: string; icon: React.ReactNode; rows: BusinessFe
   },
 ];
 
+const FAMILY_FEATURES: {group: string; icon: React.ReactNode; rows: BusinessFeature[]}[] = [
+  {
+    group: 'Included in every plan',
+    icon: <path d="M3 8.5 6.5 12 13 5.5" />,
+    rows: [
+      {label: 'Live stream', note: 'viewers at a time', values: [{primary: '2 viewers'}, {primary: '4 viewers'}, {primary: '8 viewers'}]},
+      {
+        label: 'Motion / person alerts',
+        note: 'Basic: “Person detected” → Smart: “Mira entered the kitchen”',
+        values: [
+          {primary: 'Basic', secondary: 'alerts on every person'},
+          {primary: 'Smart', secondary: 'skips family, flags strangers'},
+          {primary: 'Smart', secondary: 'skips family, flags strangers'},
+        ],
+      },
+      {label: 'Two-way audio', values: [true, true, true]},
+      {label: 'Auto track', note: 'camera follows moving subjects', values: [true, true, true]},
+    ],
+  },
+  {
+    group: 'Cloud storage',
+    icon: ICON.cloud,
+    rows: [
+      {
+        label: 'Event history',
+        values: [
+          {primary: '24 hours', secondary: 'snapshots only'},
+          {primary: '7 days', secondary: 'full event video'},
+          {primary: '28 days', secondary: 'full event video'},
+        ],
+      },
+    ],
+  },
+  {
+    group: 'Family & pet safety',
+    icon: <path d="M8 2 3.33334 3.86667v3.6C3.33334 10.4 5.33334 12.8 8 14c2.66667-1.2 4.66667-3.6 4.66667-6.53333v-3.6L8 2Z" stroke="#6B655D" strokeWidth="1.16667" />,
+    rows: [
+      {label: 'Unfamiliar face recognition', values: [false, true, true]},
+      {label: 'Night intrusion call', values: [false, true, true]},
+      {label: 'Cry alerts', values: [false, true, true]},
+      {label: 'Pet recognition', values: [false, true, true]},
+      {label: 'Pet not seen in hours alert', values: [false, true, true]},
+      {label: 'Camera obstruction alert', values: [false, true, true]},
+    ],
+  },
+  {
+    group: 'Memories',
+    icon: ICON.memory,
+    rows: [
+      {label: 'Sweet Memories, auto-saved', values: [false, {primary: '2 GB'}, {primary: '20 GB'}]},
+      {label: 'Memory Reels', note: 'auto-edited shareable videos with music', values: [false, true, true]},
+      {label: 'Day in Stories', note: 'recap of the day', values: [false, {primary: 'Basic', secondary: 'key moments of the day'}, {primary: 'Full', secondary: 'AI-written story'}]},
+    ],
+  },
+  {
+    group: 'Smart tools',
+    icon: ICON.spark,
+    rows: [
+      {label: 'Just Ask Alaro', note: 'AI chat', values: [false, {primary: 'Last 7 days', secondary: 'of footage'}, {primary: 'Last 28 days', secondary: 'of footage'}]},
+      {label: 'Android TV support', values: [false, true, true]},
+      {label: 'Float', note: 'mini player', values: [false, true, true]},
+    ],
+  },
+  {
+    group: 'Add-on',
+    icon: <circle cx="8" cy="8" r="6" />,
+    rows: [
+      {label: 'Elder Care', note: 'fall alerts', values: [false, {primary: '+₹49 / 28 days'}, {primary: '+₹49 / 28 days'}]},
+    ],
+  },
+];
+
 const BUSINESS_PLANS = [
+  {key: 'free', name: 'Free'},
+  {key: 'standard', name: 'Standard'},
+  {key: 'premium', name: 'Premium', tag: 'More features'},
+] as const;
+
+const FAMILY_PLANS = [
   {key: 'free', name: 'Free'},
   {key: 'standard', name: 'Standard'},
   {key: 'premium', name: 'Premium', tag: 'More features'},
@@ -190,12 +268,23 @@ function BusinessValueView({value}: {value: BusinessValue}) {
   );
 }
 
-function BusinessPlansTable() {
+function BusinessPlansTable({variant}: {variant: 'business' | 'family'}) {
+  const plans = variant === 'family' ? FAMILY_PLANS : BUSINESS_PLANS;
+  const featureGroups = variant === 'family' ? FAMILY_FEATURES : BUSINESS_FEATURES;
+  const prices = variant === 'family'
+    ? {
+        standard: {annual: '₹84', yearly: '₹1,089/yr', yearlyWas: '₹2,189', monthly: '₹99', monthlyWas: '₹199'},
+        premium: {annual: '₹253', yearly: '₹3,289/yr', yearlyWas: '₹5,489', monthly: '₹299', monthlyWas: '₹499'},
+      }
+    : {
+        standard: {annual: '₹126', yearly: '₹1,639/yr', yearlyWas: '₹2,739', monthly: '₹149', monthlyWas: '₹249'},
+        premium: {annual: '₹295', yearly: '₹3,839/yr', yearlyWas: '₹6,589', monthly: '₹349', monthlyWas: '₹599'},
+      };
   return (
     <div className="plan-card business-plan-card" role="table" aria-labelledby="p-plans-h">
       <div className="business-plan-head" role="row">
         <div className="business-plan-intro" role="columnheader">
-          <h2 id="p-plans-h">Plans for your business</h2>
+          <h2 id="p-plans-h">{variant === 'family' ? 'Plans for your home' : 'Plans for your business'}</h2>
           <p>Flexible plans, priced per camera.</p>
           <ul className="business-plan-offer">
             <li>Launch special · up to 50% off</li>
@@ -203,7 +292,7 @@ function BusinessPlansTable() {
             <li>Launch price locked for 1 year</li>
           </ul>
         </div>
-        {BUSINESS_PLANS.map((plan) => (
+        {plans.map((plan) => (
           <div key={plan.key} className={`business-plan-tier business-plan-${plan.key}`} role="columnheader">
             <div className="business-plan-name">
               {plan.name}
@@ -232,19 +321,19 @@ function BusinessPlansTable() {
                   <small>2 renewals free</small>
                 </div>
                 <div className="business-plan-annual-price">
-                  <b>{plan.key === 'standard' ? '₹126' : '₹295'}</b>
+                  <b>{prices[plan.key].annual}</b>
                   <span>/ 28 days</span>
                 </div>
                 <p className="business-plan-year-price">
-                  {plan.key === 'standard' ? '₹1,639/yr' : '₹3,839/yr'}
-                  <s>{plan.key === 'standard' ? '₹2,739' : '₹6,589'}</s>
+                  {prices[plan.key].yearly}
+                  <s>{prices[plan.key].yearlyWas}</s>
                 </p>
                 <div className="business-plan-month">
                   <span>28-day plan</span>
                   <p>
-                    <b>{plan.key === 'standard' ? '₹149' : '₹349'}</b>
+                    <b>{prices[plan.key].monthly}</b>
                     <span>/ 28 days</span>
-                    <s>{plan.key === 'standard' ? '₹249' : '₹599'}</s>
+                    <s>{prices[plan.key].monthlyWas}</s>
                   </p>
                 </div>
                 <a className={`business-plan-cta${plan.key === 'premium' ? ' is-premium' : ''}`} href="#p-app">
@@ -255,7 +344,7 @@ function BusinessPlansTable() {
           </div>
         ))}
       </div>
-      {BUSINESS_FEATURES.map((group) => (
+      {featureGroups.map((group) => (
         <div key={group.group} className="business-plan-group" role="rowgroup">
           <div className="business-plan-group-head" role="row">
             <div role="rowheader">
@@ -284,10 +373,10 @@ function BusinessPlansTable() {
   );
 }
 
-export function Plans({variant = 'default'}: {variant?: 'default' | 'business'}) {
+export function Plans({variant = 'default'}: {variant?: 'default' | 'business' | 'family'}) {
   return (
-    <section className={`pp-plans${variant === 'business' ? ' plans-business' : ''}`} id="p-plans" aria-labelledby="p-plans-h">
-      {variant === 'business' ? <BusinessPlansTable /> : <div className="plan-card" role="table" aria-labelledby="p-plans-h">
+    <section className={`pp-plans${variant !== 'default' ? ' plans-business' : ''}${variant === 'family' ? ' plans-family' : ''}`} id="p-plans" aria-labelledby="p-plans-h">
+      {variant !== 'default' ? <BusinessPlansTable variant={variant} /> : <div className="plan-card" role="table" aria-labelledby="p-plans-h">
         <div className="plan-row plan-head" role="row">
           <div className="plan-intro" role="columnheader">
             <h2 id="p-plans-h">
@@ -352,7 +441,7 @@ export function Plans({variant = 'default'}: {variant?: 'default' | 'business'})
         ))}
       </div>}
 
-      {variant === 'business' && (
+      {variant !== 'default' && (
         <p className="business-plan-note">
           Every camera after the first is 5% off on Standard and Premium · Cancel any time, no lock-in · All prices in ₹, per camera
         </p>

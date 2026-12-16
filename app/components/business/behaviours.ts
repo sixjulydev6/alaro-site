@@ -12,6 +12,35 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
     const removeEventListener = (t, f, o) => dom.off(globalThis.window, t, f, o);
 
         (() => {
+          const hero = document.querySelector('#top.bh-static');
+          const buttons = [...document.querySelectorAll('#top.bh-static [data-bh-scene]')];
+          const alternateScene = hero?.querySelector('.bh-scene-alt');
+          const sceneSwitch = hero?.querySelector('.bh-scene-switch');
+          const activeDot = sceneSwitch?.querySelector('.bh-dot-active');
+          if (!hero || buttons.length !== 2 || !alternateScene || !sceneSwitch || !activeDot) return;
+          const defaultCallouts = [...hero.querySelectorAll('.bh-callout, .bh-footfall-answer')];
+          hero.dataset.bhScene = 'default';
+          const selectScene = button => {
+            const scene = button.dataset.bhScene;
+            const isAlternate = scene === 'alternate';
+            hero.dataset.bhScene = scene;
+            activeDot.style.transform = `translateX(${isAlternate ? 17 : 0}px)`;
+            alternateScene.setAttribute('aria-hidden', String(!isAlternate));
+            alternateScene.style.opacity = isAlternate ? '1' : '0';
+            alternateScene.style.visibility = 'visible';
+            defaultCallouts.forEach(callout => {
+              callout.style.opacity = isAlternate ? '0' : '1';
+              callout.style.visibility = 'visible';
+            });
+            buttons.forEach(option => {
+              const active = option === button;
+              option.setAttribute('aria-pressed', String(active));
+            });
+          };
+          buttons.forEach(button => dom.on(button, 'click', () => selectScene(button)));
+        })();
+
+        (() => {
           const tile = document.querySelector('#more .mf-sda'); if (!tile) return;
           const box = tile.querySelector('.sda'), cards = [...box.querySelectorAll('.sda-n')], sel = cards[0], v = sel.querySelector('video'), tapDot = box.querySelector('.sda-tap');
           const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -541,12 +570,12 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
 (() => {
   const sec = document.getElementById('day-view'); if (!sec) return;
   const track = sec.querySelector('.sd-track'), stage = sec.querySelector('.sd-stage'), head = sec.querySelector('.sd-head'), foot = sec.querySelector('.sd-foot');
-  const imgs = [...foot.querySelectorAll('img')], clock = foot.querySelector('.sd-time');
+  const imgs = [...foot.querySelectorAll('img')], clock = foot.querySelector('.sd-time'), nightNote = foot.querySelector('.sd-night-note');
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, lerp = (a, b, t) => a + (b - a) * t, cl = v => Math.min(1, Math.max(0, v));
   /* the day plays on its own: each hour fades into the next */
   let k = 0, tm = 0;
   imgs[0].classList.add('on');
-  const step = () => { const prev = imgs[k]; k = (k + 1) % imgs.length; imgs.forEach(im => im.classList.remove('was')); prev.classList.remove('on'); prev.classList.add('was'); imgs[k].classList.add('on'); clock.textContent = imgs[k].dataset.t; setTimeout(() => prev.classList.remove('was'), 950); tm = setTimeout(step, k === imgs.length - 1 ? 2600 : 1500); };
+  const step = () => { const prev = imgs[k]; k = (k + 1) % imgs.length; imgs.forEach(im => im.classList.remove('was')); prev.classList.remove('on'); prev.classList.add('was'); imgs[k].classList.add('on'); clock.textContent = imgs[k].dataset.t; nightNote?.classList.toggle('is-visible', k === imgs.length - 1); setTimeout(() => prev.classList.remove('was'), 950); tm = setTimeout(step, k === imgs.length - 1 ? 2600 : 1500); };
   new IntersectionObserver(es => es.forEach(e => { clearTimeout(tm); if (e.isIntersecting) tm = setTimeout(step, 1300); }), { threshold: .15 }).observe(stage);
   let raf = 0;
   function frame() {
@@ -1061,7 +1090,7 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
         tl.fromTo(cam, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1 }, { autoAlpha: 1, clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1, duration: .01 }, 0)
           .to(cam, { scale: 1.04, duration: 2.4, ease: 'expo.out' }, 2.0)
           .fromTo(chip, { autoAlpha: 0, y: -12, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2)' }, 2.6)
-          .call(() => { lbl.textContent = 'Scanning faces'; dot.style.setProperty('--dc', '#FF6400'); dot.classList.add('ping'); }, null, 2.6)
+          .call(() => { lbl.textContent = lbl.dataset.label || 'Scanning faces'; dot.style.setProperty('--dc', '#FF6400'); dot.classList.add('ping'); }, null, 2.6)
           .fromTo(scan, { yPercent: -100, opacity: 0 }, { yPercent: 420, opacity: 1, duration: 1.5, ease: 'power1.inOut' }, 2.75)
           .to(scan, { opacity: 0, duration: .3 }, 4.0)
           .fromTo(faces, { autoAlpha: 0, scale: 1.6 }, { autoAlpha: 1, scale: 1, duration: .55, ease: 'back.out(2.2)', stagger: .22 }, 2.95)
@@ -1105,7 +1134,8 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
           .fromTo(q(face, 'em'), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .45, ease: 'power3.out' }, 4.6)
           .fromTo(dim, { opacity: 0 }, { opacity: 1, duration: .7 }, 5.0)
           .to(cam, { scale: 1.1, duration: 4, ease: 'power1.out' }, 5.0);
-        q(note, '.tx').textContent = `${NAME} is here.`;
+        const arrival = q(note, '.tx');
+        arrival.textContent = arrival.dataset.arrivalText || `${NAME} is here.`;
         noteIn(tl, note, 5.15, 30);
         ending(tl, ms, 9.6);
         return tl;
@@ -1127,7 +1157,7 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
         tl.call(vplay, null, 2.1)
           .fromTo(cam, { autoAlpha: 0, clipPath: 'circle(0% at 50% 50%)', scale: 1.2 }, { autoAlpha: 1, clipPath: 'circle(75% at 50% 50%)', duration: 1.3, ease: 'expo.inOut' }, 2.25)
           .to(cam, { scale: 1.03, duration: 2, ease: 'expo.out' }, 2.7)
-          .call(() => { chip.classList.remove('hot'); lbl.textContent = 'Alarm set'; dot.classList.add('ping'); }, null, 2.7)
+          .call(() => { chip.classList.remove('hot'); lbl.textContent = lbl.dataset.alarmSetText || 'Alarm set'; dot.classList.add('ping'); }, null, 2.7)
           .fromTo(chip, { autoAlpha: 0, y: -12, scale: .9 }, { autoAlpha: 1, y: 0, scale: 1, duration: .6, ease: 'back.out(2)' }, 2.75)
           .fromTo(mo, { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1, duration: .6, ease: 'back.out(2)' }, 4.1)
           .fromTo(q(mo, 'em'), { autoAlpha: 0, y: 6 }, { autoAlpha: 1, y: 0, duration: .4, ease: 'power3.out' }, 4.3)
@@ -1226,6 +1256,7 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
 
 (() => {
   const sec = document.getElementById('top'), stage = document.getElementById('bh-stage'); if (!sec || !stage) return;
+  if (sec.classList.contains('bh-static')) { sec.classList.add('in'); return; }
   const boxes = [...stage.querySelectorAll('.bh-box')], h1 = stage.querySelector('.bh-h'), nav = document.querySelector('header.nav');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)'), fine = matchMedia('(hover: hover) and (pointer: fine)');
   const IW = 1630, IH = 965, HEAD_TOP = 444 / IH, R = IW / IH;
