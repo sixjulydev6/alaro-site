@@ -53,7 +53,12 @@
           "label": "Footfall",
           "message": "Aaj dukaan mein kitne customers aaye?"
         },
-        "customerCountNotification": "Aaj 5 customers dukaan mein aaye."
+        "customerCountNotification": "Aaj 5 customers dukaan mein aaye.",
+        "alternateScene": {
+          "blocklistMessage": "Aapki blocklist mein maujood ek person abhi dukaan mein aaya hai.",
+          "footageQuestion": "2 se 5 ke beech counter par kaun tha?",
+          "footageAnswer": "2 se 5 ke beech counter par Priya thi."
+        }
       }
     },
     "hiddenHero": {
@@ -181,11 +186,11 @@
       "approvedHindiAttendanceCopy": {
         "mainHeading": "Business chalao, smart aur safe tareeke se",
         "attendanceCard": {
-          "heading": "Apne staff ki haazri par nazar rakhein.",
+          "heading": "Apne staff ki attendance par nazar rakhein.",
           "description": "Alaro aapke staff ko chehre se pehchanta hai aur har vyakti ke aane ka samay note karta hai. Na register bharne ki zaroorat, na phone karke poochhne ki. Aap dekh sakte hain kaun samay par aaya aur kaun nahi.",
           "bullets": [
-            "Staff recognition: har staff ko naam se pehchane",
-            "Check-in time: kaun kab aaya",
+            "Staff recognition: har staff ko chehre se pehchane",
+            "Check-in/out time: kaun kab aaya, kaun kab gaya",
             "Monthly summary: mahine bhar ki attendance ek jagah"
           ],
           "imageOverlay": "Subah ki shift",
@@ -367,7 +372,7 @@
     "appFeatures": {
       "approvedHindiCopy": {
         "heading": "Business sambhalna, ab aur aasaan.",
-        "description": "Smart App features jo business pe nazar rakhna aasaan banati hain.",
+        "description": "Smart App features jo business pe nazar rakhna aasaan banatein hain.",
         "floatCard": {
           "heading": "Float par dekhein",
           "description": "Dusre apps chalate hue bhi, dukaan ka live view screen ke kone mein."
@@ -379,7 +384,7 @@
             {
               "label": "Shop 1 · Band hone ke baad halchal",
               "message": "Counter ke paas ek vyakti",
-              "detail": "Jab tak aap jawab nahi dete, phone bajta rahega, silent par bhi."
+              "detail": "Ek vyakti blue shirt pehne, counter pe billing ke liye 5 min se khada hai."
             },
             {
               "label": "Attendance",
@@ -513,30 +518,30 @@
     },
     "testimonials": {
       "copy": [
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        "",
-        ""
+        "Business owners kya kehte hain.",
+        "Ek general store owner",
+        "Sample testimonial",
+        "Kisi ko phone kiye bina dekh leta hoon ki dukaan time par khuli.",
+        "Store",
+        "Ek kirana dukaan ke maalik",
+        "Sample testimonial",
+        "Jab kisi baat par mera dhyaan chahiye hota hai, Alaro batata hai ki kya hua, sirf yeh nahi ki kuch hila.",
+        "Kirana",
+        "Ek supermarket ke maalik",
+        "Sample testimonial",
+        "Raat ko main din ke khaas pal kuch hi minute mein dekh leta hoon.",
+        "Supermarket",
+        "Ek store manager",
+        "Sample testimonial",
+        "Stock bharne wale din, godown se main dukaan par nazar rakh sakta hoon.",
+        "Manager"
       ],
       "imageAlt": [],
       "accessibleLabels": [
-        "",
-        "",
-        "",
-        ""
+        "Ek general store owner",
+        "Ek kirana dukaan ke maalik",
+        "Ek supermarket ke maalik",
+        "Ek store manager"
       ],
       "placeholders": [],
       "dataCopy": []
@@ -584,15 +589,15 @@
     "customerName": ""
   },
   "colourPicker": {
-    "heading": "",
+    "heading": "Har rang ka apna andaaz. Apna chuniye.",
     "preOrderHeading": "",
     "priceLabel": "",
     "perCameraPriceTemplate": "",
-    "taxIncluded": "",
-    "includedDescription": "",
-    "preOrderIncludedDescription": "",
-    "colourLabel": "",
-    "colourGroupLabel": "",
+    "taxIncluded": "18% GST shaamil",
+    "includedDescription": "Camera, power adapter, mount aur quick-start card saath mein.",
+    "preOrderIncludedDescription": "Camera, power adapter, mount aur quick-start card saath mein.",
+    "colourLabel": "Rang",
+    "colourGroupLabel": "Rang",
     "quantityLabel": "",
     "cameraQuantityLabel": "",
     "quantityOptionTemplate": "",
@@ -738,6 +743,41 @@
       {
         "question": "",
         "answer": ""
+      }
+    ]
+  },
+  "businessFaq": {
+    "heading": "Aksar poochhe jaane wale sawaal",
+    "helpPrompt": "Abhi bhi sawaal hain? Jawaab dhoondhiye hamare ",
+    "helpCenterLink": "help center mein.",
+    "items": [
+      {
+        "question": "Kya Alaro business ke liye hai?",
+        "answer": "Haan. Alaro dukaan maalikon aur chhoti teams ko apni jagah se jude rehne mein madad karta hai, kya hua uske alerts aur poochhne par jawab ke saath. Yeh staff ya productivity track karne ke liye nahi bana hai."
+      },
+      {
+        "question": "Mujhe kitne camera chahiye?",
+        "answer": "Yeh is baat par nirbhar karta hai ki aap kin jagahon par nazar rakhna chahte hain. Apni jagah ke hisaab se cameras chuniye aur har camera ke liye plan dekhiye."
+      },
+      {
+        "question": "Ise kahan lagaun?",
+        "answer": "Alaro ko counter ya shelf par rakhein, deewar par mount karein, ya chhat par lagayein. Apni dukaan, café ya office ke liye sahi jagah chuniye."
+      },
+      {
+        "question": "Kya ek se zyaada log camera dekh sakte hain?",
+        "answer": "Haan. Aap apne business se jude rehne wale logon ke saath access share kar sakte hain."
+      },
+      {
+        "question": "Kya mujhe GST invoice milega?",
+        "answer": "Order place hone ke baad aapko GST invoice ki jaankari di jaayegi."
+      },
+      {
+        "question": "Kya koi monthly plan hai?",
+        "answer": "Alaro ke paas businesses ke liye per-camera plans hain. Order karne se pehle available plans aur billing details dekh sakte hain."
+      },
+      {
+        "question": "Aap kaun se payment tareeke lete hain?",
+        "answer": "Aapke order ke liye available payment options checkout par surakshit tareeke se dikhaye jaayenge."
       }
     ]
   },

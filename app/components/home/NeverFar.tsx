@@ -64,7 +64,7 @@ export function NeverFar() {
               </i>
               <div>
                 <p className="kf-meta">
-                  <span>Moment found</span>
+                  <span>Special moment alert</span>
                   <small>2min</small>
                 </p>
                 <p className="kf-ans">Mom cuddling with Mira</p>
@@ -77,7 +77,7 @@ export function NeverFar() {
         </div>
       </div>
       <p className="sr-only nf-p2">
-        An alaro camera sits in the corner of a living room. It notices a mother cuddling her daughter Mira on the sofa and saves the moment, shown as a note: Moment found, Mom cuddling with Mira.
+        An alaro camera sits in the corner of a living room. It notices a mother cuddling her daughter Mira on the sofa and saves the moment, shown as a note: Special moment alert, Mom cuddling with Mira.
       </p>
       {" "}
       <div className="nf-stage" aria-hidden="true">

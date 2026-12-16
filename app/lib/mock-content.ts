@@ -45,30 +45,16 @@ export const MOCK_FAQ: FaqItem[] = [
 export const MOCK_SPECS: SpecGroup[] = [
   {id: 'camera', title: 'Camera', rows: [{label: 'Video', value: '4MP, 2K'}, {label: 'Field of view', value: 'Around 110°'}]},
   {id: 'movement', title: 'Movement', rows: [{label: 'Pan', value: '355°'}, {label: 'Tilt', value: '75°'}]},
-  {id: 'connectivity', title: 'Connectivity', rows: [{label: 'Wi-Fi', value: 'Single-band'}]},
+  {id: 'connectivity', title: 'Connectivity', rows: [{label: 'Wi-Fi', value: 'Single-band 2.4 GHz'}]},
+  {id: 'storage', title: 'Storage', rows: [{label: '', value: 'Supports microSD card up to 256 GB.'}, {label: '', value: 'Cloud storage.'}]},
   {id: 'audio', title: 'Audio', rows: [{label: 'Two-way talk', value: 'Built-in microphone and speaker'}]},
-  {id: 'design', title: 'Design', rows: [{label: 'Mounting', value: 'Tabletop or wall'}, {label: 'Colours', value: 'Black, Red, White'}]},
-  {
-    id: 'shipping',
-    title: 'Shipping',
-    rows: [
-      {label: 'Delivery', value: 'Free shipping on every order'},
-      {label: 'Pre-orders', value: 'Ship as soon as they’re ready, with an email before dispatch'},
-    ],
-  },
-  {id: 'warranty', title: 'Warranty', rows: [{label: 'Warranty', value: '1 year'}, {label: 'Replacement', value: '7 days, if it isn’t right'}]},
-  {
-    id: 'privacy',
-    title: 'Privacy',
-    rows: [{label: 'Your footage', value: 'Yours. You choose what is kept, who can see it, and when to switch it off.'}],
-  },
 ];
 
 export const MOCK_IN_THE_BOX: InTheBoxItem[] = [
-  {title: 'alaro home camera', note: '1 ×', image: '/images/alaro-camera-front.png', icon: 'camera'},
-  {title: 'Wall-mount plate', note: 'With screws', icon: 'plate'},
-  {title: 'Power adapter', note: '1 ×', icon: 'adapter'},
-  {title: 'Screws & anchors', note: 'For the wall', icon: 'screws'},
+  {title: 'Alaro cam', note: '1 ×', image: '/images/alaro-camera-front.png', icon: 'camera'},
+  {title: 'Wall-mount plate', note: 'Screws', icon: 'plate'},
+  {title: 'Power adapter & Cable', note: '1 ×', icon: 'adapter'},
+  {title: 'Quick start guide', note: 'Multi lingual', icon: 'guide'},
 ];
 
 /** Coupon cards in the cart. The codes must exist as discounts in Shopify Admin to actually apply. */

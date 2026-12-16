@@ -8,6 +8,9 @@ import {MOCK_LINE_ATTRIBUTE} from '~/lib/mock-content';
 import type {RootLoader} from '~/root';
 import {formatMoney, money} from '~/lib/money';
 import {bundleLabel, bundleOption, colourKey, colourOption, swatchColour} from '~/lib/product-content';
+import {useLanguage} from '~/components/site/Language';
+import en from '../../../src/locales/en.json';
+import hi from '../../../src/locales/hi.json';
 
 type Mode = 'home' | 'product' | 'preorder';
 
@@ -25,6 +28,7 @@ const KEY_NAME = {white: 'white', black: 'charcoal', red: 'red'};
  * (?Colour=Red&Bundle=2), so it can be shared and the server renders the right price.
  */
 export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {product: AlaroProductFragment; mode: Mode; buyLabel?: string; bundleSelector?: boolean}) {
+  const {language} = useLanguage();
   const navigate = useNavigate();
   const notify = useNotify();
   const variant = useOptimisticVariant(product.selectedOrFirstAvailableVariant, product.adjacentVariants);
@@ -51,6 +55,7 @@ export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {pr
   const available = !!variant?.availableForSale;
   // the homepage sells by quantity (one camera each, like the static site); the product pages by bundle
   const units = isHome && !bundleSelector ? qty : 1;
+  const copy = language === 'hi' ? hi.colourPicker : en.colourPicker;
 
   const shot = (file: string, alt: string, pos: string) =>
     KEYS.map((k) => (
@@ -83,29 +88,29 @@ export function ColourBuy({product, mode, buyLabel, bundleSelector = false}: {pr
             ))}
           </div>
           <div className="v1c-copy">
-            <h2 id={ids.h}>{mode === 'preorder' ? 'Pre-order yours. Pick a colour.' : 'Every colour is a vibe. Pick yours.'}</h2>
+            <h2 id={ids.h}>{mode === 'preorder' ? en.colourPicker.preOrderHeading : copy.heading}</h2>
             <p className="v1c-price">
               <span id={ids.total}>{formatMoney(times(price, units))}</span>
               {compare && <s id={ids.mrp}>MRP {formatMoney(times(compare, units))}</s>}
               {isHome && <small id="v1c-each">{units > 1 && price ? `${formatMoney(price)} each` : ''}</small>}
             </p>
-            <p className="px-gst">Inclusive of 18% GST</p>
+            <p className="px-gst">{copy.taxIncluded}</p>
             <p className="v1c-inc" id={isHome ? undefined : 'ppc-note'}>
               {isHome
-                ? 'Includes the camera, power adapter, mount and a quick-start card. The app is free.'
-                : 'Camera, power adapter, mount and quick-start card included.'}
+                ? copy.includedDescription
+                : copy.preOrderIncludedDescription}
             </p>
 
             {colourOpt && colourOpt.optionValues.length > 1 && (
               <>
                 <div className={isHome ? 'v1c-sw' : 'ppc-sw'}>
                   <p>
-                    {'Colour '}
+                    {`${copy.colourLabel} `}
                     <b className={isHome ? 'v1c-name' : undefined} id={isHome ? undefined : 'ppc-colour'} aria-live="polite">
                       {colourValue?.name}
                     </b>
                   </p>
-                  <div role="radiogroup" aria-label="Colour">
+                  <div role="radiogroup" aria-label={copy.colourGroupLabel}>
                     {colourOpt.optionValues.map((v) => (
                       <button
                         key={v.name}

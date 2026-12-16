@@ -9,7 +9,6 @@ export function LanguageSelector({
 }) {
   return (
     <div className="nav-language" role="group" aria-label="Language">
-      <span className="nav-language-temp" aria-hidden="true">Temp</span>
       <button type="button" aria-pressed={value === 'en'} onClick={() => onChange('en')}>
         English
       </button>

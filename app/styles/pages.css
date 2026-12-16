@@ -285,8 +285,9 @@ html.on-product #p-fx { overflow-x: clip; }
 /* For Family / For Business: the storefront's <main> has 10px side padding (for the homepage layout), but the original
    pages had none (their sections carry their own 10px margin). Cancel it around the ported sections only, so the
    colour picker and FAQ between them keep the homepage spacing. */
-.v2 main.fam-page > .fam,
-.v2 main.biz-page > .biz { margin-inline: calc(-1 * max(10px, env(safe-area-inset-left, 0px))) calc(-1 * max(10px, env(safe-area-inset-right, 0px))); }
+.v2 main.fam-page > .fam { margin-inline: calc(-1 * max(10px, env(safe-area-inset-left, 0px))) calc(-1 * max(10px, env(safe-area-inset-right, 0px))); }
+.v2 main.biz-page { padding: 10px; }
+.v2 main.biz-page > .biz { margin-inline: 0; }
 
 /* For Family / For Business story cards: the open card keeps the same flex-basis as the others and only grows, so the
    width animates the whole way (flex-basis to "auto" can't be animated, which made the card jump before expanding) */

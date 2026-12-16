@@ -236,14 +236,14 @@ export function AiIntro() {
           <div className="aii-side">
             <div className="aii-tile t-shop" data-st="idle">
               <p className="sr-only">
-                A shopkeeper types: How many customers came in between 3:30 and 4:30? alaro replies: 14 customers came in between 3:30 and 4:30 PM.
+                A shopkeeper types: How many customers came in between 3:30 PM and 4:30 PM? alaro replies: 14 customers came in between 3:30 PM and 4:30 PM.
               </p>
               {" "}
               <SiteImage className="v-a" src="/images/biz-shop-ask.webp" alt="" loading="lazy" aria-hidden="true" />
               {" "}
               <SiteImage className="v-b" src="/images/biz-shop-ans.webp" alt="" loading="lazy" aria-hidden="true" />
               {" "}
-              <div className="aii-q" aria-hidden="true" data-q="How many customers came in between 3:30 and 4:30?">
+              <div className="aii-q" aria-hidden="true" data-q="How many customers came in between 3:30 PM and 4:30 PM?">
                 <span className="aii-qt" />
                 <i className="aii-caret" />
               </div>
@@ -268,7 +268,7 @@ export function AiIntro() {
                       </small>
                     </p>
                     <p className="kf-ans">
-                      14 customers came in between 3:30 and 4:30 PM.
+                      14 customers came in between 3:30 PM and 4:30 PM.
                     </p>
                   </div>
                 </div>

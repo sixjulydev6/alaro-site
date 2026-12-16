@@ -29,6 +29,7 @@ export function Nav() {
   const navigate = useNavigate();
   const links = NAV_LINKS.filter((l) => isOn(l.feature));
   const isBusinessPage = pathname === '/for-business';
+  const isFamilyOrStoryPage = pathname === '/for-family' || pathname === '/our-story';
   const heroNav = useMatches().some((m) => (m.handle as RouteHandle | undefined)?.heroNav);
 
   useEffect(() => {
@@ -64,10 +65,26 @@ export function Nav() {
     navigate('/cart');
   };
 
+  const changeLanguage = (nextLanguage: 'en' | 'hi') => {
+    setLanguage(nextLanguage);
+    if (isBusinessPage) window.scrollTo({top: 0, behavior: 'auto'});
+  };
+
   return (
     <>
-      <header className={`nav${clear && heroNav ? ' clear' : ''}${isBusinessPage ? ' for-business-nav' : ''}`} id="nav">
-        <div className="nav-bar">
+      <header className={`nav${clear && (heroNav || isFamilyOrStoryPage) ? ' clear' : ''}${isBusinessPage ? ' for-business-nav' : ''}`} id="nav">
+        <div
+          className="nav-bar"
+          style={
+            isBusinessPage
+              ? {
+                  backgroundColor: clear ? 'transparent' : '#ffffff',
+                  WebkitBackdropFilter: clear ? 'none' : 'saturate(1.4) blur(16px)',
+                  backdropFilter: clear ? 'none' : 'saturate(1.4) blur(16px)',
+                }
+              : undefined
+          }
+        >
           <Link className="logo has-brand-logo" to="/" aria-label="alaro home" prefetch="intent">
             <span className="brand-logo brand-mask" aria-hidden="true" style={{width: '62px', height: '18.43px'}} />
           </Link>
@@ -107,7 +124,7 @@ export function Nav() {
               )
             }</CartCount>
             {isBusinessPage && (
-              <LanguageSelector value={language} onChange={setLanguage} />
+              <LanguageSelector value={language} onChange={changeLanguage} />
             )}
             <button
               className="menu-btn"

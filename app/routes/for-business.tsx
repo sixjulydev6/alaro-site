@@ -89,13 +89,9 @@ const businessContent = moveSectionAfter(BUSINESS_A
   .replace('The camera that makes you<br>a smarter business owner.', 'Become a smarter<br>business owner.')
   .replace('<h2 id="uc-title">Made for the way<br>your shop runs.</h2>', '<h2 id="uc-title">Run your business<br>smarter and safer</h2>')
   .replace('<p>Four ways alaro keeps watch for you, so you can step away from the counter.</p>', '')
+  .replace('<h3>Everyday activity</h3><p>Stay aware of what’s happening throughout your business day.</p>', '<h3>Keep a track of your warehouse.</h3><p>Know when a delivery arrived, who received it and when they finished, all in one place. No calls, no waiting, no guessing.</p>')
   .replace('<h2 id="mf-title">More ways alaro<br>fits your day.</h2>', '<h2 id="mf-title">Running your business,<br>now even easier.</h2>')
   .replace('<p>Small things that make keeping an eye on your shop effortless.</p>', '<p>Smart app features that make it easy to keep a watch in your absence.</p>')
-  .replace('<h3>Track who’s on time, and who isn’t.</h3>', '<h3>Track your staff’s<br>attendance.</h3>')
-  .replace(
-    '<p>Alaro knows your staff by face and notes the time each person walks in. No need for a register to fill or take updates on call.</p>',
-    '<p>Alaro knows your staff by face and notes the time each person walks in. No register to fill, no calls to check. You’ll see who’s on time, and who isn’t.</p>',
-  )
   .replace('<h3>Personal updates on your customers.</h3>', '<h3>Your regular customer walks in, and you know.</h3>')
   .replace(
     '<p>Set up your regular customers once, and alaro sends you personal updates about them, from the moment they walk in.</p>',
@@ -158,24 +154,84 @@ function updateHeroCopy(language: Language) {
   const footfallLabel = hero.querySelector<HTMLElement>('.bh-callout-footfall .bh-callout-label');
   const footfallMessage = hero.querySelector<HTMLElement>('.bh-callout-footfall p');
   const customerCount = hero.querySelector<HTMLElement>('.bh-footfall-answer span');
+  const alternateBlocklistMessage = hero.querySelector<HTMLElement>('.bh-alt-blocklist p');
+  const alternateFootageQuestion = hero.querySelector<HTMLElement>('.bh-alt-footage p');
+  const alternateFootageAnswer = hero.querySelector<HTMLElement>('.bh-alt-answer span');
   const attendanceLabelText = attendanceLabel && [...attendanceLabel.childNodes].find((node) => node.nodeType === Node.TEXT_NODE);
 
-  if (!heading || !attendanceLabelText || !attendanceMessage || !footfallLabel || !footfallMessage || !customerCount) {
+  if (!heading || !attendanceLabelText || !attendanceMessage || !footfallLabel || !footfallMessage || !customerCount || !alternateBlocklistMessage || !alternateFootageQuestion || !alternateFootageAnswer) {
     throw new Error('Could not find all For Business Hero copy elements for language update.');
   }
 
-  heading.innerHTML = copy.heading;
+  heading.innerHTML = language === 'hi' ? 'Ek smart camera,<br>poori business<br>ki samajh.' : copy.heading;
   attendanceLabelText.nodeValue = copy.attendanceNotification.label;
   attendanceMessage.innerHTML = copy.attendanceNotification.message;
   footfallLabel.textContent = copy.footfallNotification.label;
   footfallMessage.innerHTML = copy.footfallNotification.message;
   customerCount.textContent = copy.customerCountNotification;
+
+  if (language === 'hi') {
+    const alternateCopy = hi.sections.hero.approvedHindiCopy.alternateScene;
+    alternateBlocklistMessage.textContent = alternateCopy.blocklistMessage;
+    alternateFootageQuestion.textContent = alternateCopy.footageQuestion;
+    alternateFootageAnswer.textContent = alternateCopy.footageAnswer;
+    return;
+  }
+
+  const englishBlocklistMessage = en.sections.hero.copy[3];
+  const englishQuestionFirstLine = en.sections.hero.copy[5];
+  const englishQuestionSecondLine = en.sections.hero.copy[6];
+  const englishAnswer = en.sections.hero.copy[7];
+  if (!englishBlocklistMessage || !englishQuestionFirstLine || !englishQuestionSecondLine || !englishAnswer) {
+    throw new Error('Could not find English alternate Hero slide copy.');
+  }
+  alternateBlocklistMessage.textContent = englishBlocklistMessage;
+  alternateFootageQuestion.replaceChildren(
+    document.createTextNode(englishQuestionFirstLine),
+    document.createElement('br'),
+    document.createTextNode(englishQuestionSecondLine),
+  );
+  alternateFootageAnswer.textContent = englishAnswer;
 }
 
 function updateAskAlaroCopy(language: Language) {
   const heading = document.querySelector<HTMLElement>('#ask h2');
   if (!heading) throw new Error('Could not find the Ask Alaro heading for language update.');
   heading.textContent = language === 'hi' ? hi.sections.askAlaro.copy[1] : en.sections.askAlaro.copy[1];
+}
+
+function updateTestimonialsCopy(language: Language) {
+  const section = document.querySelector<HTMLElement>('#stories');
+  const heading = section?.querySelector<HTMLElement>('#fs-title');
+  const cards = section?.querySelectorAll<HTMLButtonElement>('.fs-card');
+  const copy = language === 'hi' ? hi.sections.testimonials : en.sections.testimonials;
+
+  if (!heading || !cards || cards.length !== 4 || copy.copy.length !== 17 || copy.accessibleLabels.length !== 4) {
+    throw new Error('Could not find all For Business testimonial copy elements for language update.');
+  }
+
+  heading.textContent = copy.copy[0];
+  cards.forEach((card, index) => {
+    const offset = index * 4 + 1;
+    const title = card.querySelector<HTMLElement>('.fs-title b');
+    const label = card.querySelector<HTMLElement>('.fs-title small');
+    const quote = card.querySelector<HTMLElement>('.fs-title q');
+    const pill = card.querySelector<HTMLElement>('.fs-pill');
+    const titleText = copy.copy[offset];
+    const labelText = copy.copy[offset + 1];
+    const quoteText = copy.copy[offset + 2];
+    const pillText = copy.copy[offset + 3];
+
+    if (!title || !label || !quote || !pill || !titleText || !labelText || !quoteText || !pillText) {
+      throw new Error(`Could not find all copy for For Business testimonial ${index + 1}.`);
+    }
+
+    title.textContent = titleText;
+    label.textContent = labelText;
+    quote.textContent = quoteText;
+    pill.textContent = pillText;
+    card.setAttribute('aria-label', copy.accessibleLabels[index] ?? titleText);
+  });
 }
 
 function updateAppFeaturesCopy(language: Language) {
@@ -380,45 +436,42 @@ function updateLiveViewCopy(language: Language) {
 function updateInstallationCopy(language: Language) {
   const section = document.querySelector<HTMLElement>('#install');
   const heading = section?.querySelector<HTMLElement>('#in-title');
+  const desktopHeading = heading?.querySelector<HTMLElement>('.in-title-desktop');
+  const mobileHeading = heading?.querySelector<HTMLElement>('.in-title-mobile');
   const description = section?.querySelector<HTMLElement>('.in-head p');
-  const placements = section?.querySelectorAll<HTMLElement>('.in-grid figcaption');
+  const captions = section?.querySelectorAll<HTMLElement>('.in-tile figcaption');
 
-  if (!section || !heading || !description || !placements || placements.length < 3) {
+  if (!section || !heading || !desktopHeading || !mobileHeading || !description || !captions || captions.length < 3) {
     throw new Error('Could not find all Installation section copy elements for language update.');
   }
 
-  const desktopHeading = heading.querySelector<HTMLElement>('.in-title-desktop');
-  const mobileHeading = heading.querySelector<HTMLElement>('.in-title-mobile');
-  if (!desktopHeading || !mobileHeading) throw new Error('Could not find responsive Installation headings.');
-
   if (language === 'hi') {
     const copy = hi.sections.installation.approvedHindiCopy;
-    desktopHeading.textContent = copy.heading;
+    desktopHeading.innerHTML = 'Kahin bhi aasaani<br>se lagayein';
     mobileHeading.textContent = copy.heading;
     description.textContent = copy.description;
     copy.placements.forEach((text, index) => {
-      const placement = placements[index];
-      if (!placement) throw new Error(`Could not find Installation placement ${index + 1}.`);
-      placement.textContent = text;
+      const caption = captions[index];
+      if (!caption) throw new Error(`Could not find Installation placement ${index + 1}.`);
+      caption.textContent = text;
     });
     return;
   }
 
   const copy = en.sections.installation.copy;
-  const englishFirstLine = copy[0];
-  const englishSecondLine = copy[1];
-  const englishMobileHeading = copy[2];
+  const firstHeadingLine = copy[0];
+  const secondHeadingLine = copy[1];
   const englishDescription = copy[3];
-  if (!englishFirstLine || !englishSecondLine || !englishMobileHeading || !englishDescription) {
+  if (!firstHeadingLine || !secondHeadingLine || !englishDescription) {
     throw new Error('Could not find English Installation heading and description.');
   }
-  desktopHeading.innerHTML = `${englishFirstLine}<br>${englishSecondLine}`;
-  mobileHeading.textContent = englishMobileHeading;
+  desktopHeading.innerHTML = `${firstHeadingLine}<br>${secondHeadingLine}`;
+  mobileHeading.textContent = copy[2] ?? `${firstHeadingLine} ${secondHeadingLine}`;
   description.textContent = englishDescription;
   copy.slice(4, 7).forEach((text, index) => {
-    const placement = placements[index];
-    if (!text || !placement) throw new Error(`Could not find English Installation placement ${index + 1}.`);
-    placement.textContent = text;
+    const caption = captions[index];
+    if (!text || !caption) throw new Error(`Could not find English Installation placement ${index + 1}.`);
+    caption.textContent = text;
   });
 }
 
@@ -616,6 +669,23 @@ function updateNightAlarmCopy(language: Language) {
   alarmState.textContent = copy[41];
 }
 
+function updateWarehouseCopy(language: Language) {
+  const section = document.querySelector<HTMLElement>('#one-view');
+  const cards = section?.querySelectorAll<HTMLElement>('.ov-card');
+  const card = cards?.[2];
+  const heading = card?.querySelector<HTMLElement>('.ov-txt h3');
+  const description = card?.querySelector<HTMLElement>('.ov-txt p');
+  if (!heading || !description) throw new Error('Could not find the warehouse card copy elements.');
+
+  if (language === 'hi') {
+    heading.textContent = 'Apne godown ko nazar mein rakhein.';
+    description.textContent = 'Jaanein ki delivery kab aayi, kisne receive ki aur kab kaam khatam hua, sab ek jagah. Na calls, na intezar, na guesswork.';
+  } else {
+    heading.textContent = 'Keep a track of your warehouse.';
+    description.textContent = 'Know when a delivery arrived, who received it and when they finished, all in one place. No calls, no waiting, no guessing.';
+  }
+}
+
 function updateBlocklistCopy(language: Language) {
   const card = document.querySelector<HTMLElement>('#uc-block');
   const heading = card?.querySelector<HTMLElement>('.uc-txt h3');
@@ -667,14 +737,17 @@ function updateBlocklistCopy(language: Language) {
 export default function Page() {
   const {product, faq} = useLoaderData<typeof loader>();
   const {language} = useLanguage();
+  const faqCopy = language === 'hi' ? hi.businessFaq : en.businessFaq;
 
   useEffect(() => {
     updateHeroCopy(language);
     updateAskAlaroCopy(language);
+    updateTestimonialsCopy(language);
     updateAppFeaturesCopy(language);
     updateLiveViewCopy(language);
     updateInstallationCopy(language);
     updateAttendanceCopy(language);
+    updateWarehouseCopy(language);
     updateCustomersCopy(language);
     updateNightAlarmCopy(language);
     updateBlocklistCopy(language);
@@ -682,7 +755,7 @@ export default function Page() {
 
   return (
     <>
-      <PortedPage content={CONTENT} product={product} faq={faq} buyLabel="Pre-order" bundleSelector beforeFaq={<Plans variant="business" />} />
+      <PortedPage content={CONTENT} product={product} faq={faq} faqCopy={faqCopy} buyLabel="Pre-order" bundleSelector beforeFaq={<Plans variant="business" />} />
       <V2Bar product={product} showAtTopAfterScroll />
     </>
   );

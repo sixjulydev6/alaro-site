@@ -51,7 +51,7 @@ export default function initPick(dom: DomScope) {
         pos: '91.5% 50%',
         place: 'Living room',
         ago: '7:45 AM',
-        answer: 'Dadaji is up and moving around.',
+        answer: 'Dadaji woke up and walked in the living room.',
         body: 'Alaro tells you when your parents or grandparents are up and moving around, in the living room or out on the lawn. A calm update, so you can get on with your day. It shows everyday activity and only you choose who sees it.'
       }
     }, {
@@ -64,11 +64,11 @@ export default function initPick(dom: DomScope) {
       chip: 'The kids are home \u00b7 3.40 PM',
       pc: '#00E16C',
       flow: {
-        q: 'Are the kids home? What are they doing?',
+        q: 'Are Arav and Mira fighting? Who ruined the sofas?',
         think: 'Checking for moments with the kids',
         place: 'Living room',
         ago: '4:32 PM',
-        answer: 'Yes, Aarav and Mira got in at 4:30 PM and are playing in the living room.',
+        answer: 'Arav and Mira did not fight, and Arav messed up the living room.',
         img: 'kids1',
         pos: '50% 50%',
         box: [0.402, 0.244, 0.670, 0.840],
@@ -100,20 +100,28 @@ export default function initPick(dom: DomScope) {
       chip: 'Recording all day',
       pc: '#FF424B'
     }, {
-      title: 'Check in on your team.',
-      body: 'See when the shop opens, who is at the counter and how the day is going, from wherever you are.',
+      title: 'Team’s attendance, with a single click.',
+      body: 'Whether you’re at the bank or still at home, you’ll see when your staff arrived. No sign-in sheet, and no checking up by phone.',
       panels: [['cafe', '50% 50%']],
-      fx: 'face',
+      fx: 'highlight',
       box: [0.485, 0.335, 0.625, 0.52],
-      chip: 'Ravi opened the café \u00b7 9.02 AM',
+      notification: {
+        place: 'Cafe door',
+        ago: '9:02 AM',
+        answer: 'Imran opened the café. At the counter since 9:05 AM.'
+      },
       pc: '#69352E'
     }, {
-      title: 'Keep track of your godown.',
-      body: 'Ask \u201cShow me today\u2019s deliveries\u201d and alaro finds every clip of stock coming in and going out.',
+      title: 'Keep a track of your warehouse.',
+      body: 'Know when a delivery arrived, who received it and when they finished, all in one place. No calls, no waiting, no guessing.',
       panels: [['godown', '50% 50%']],
       fx: 'ask',
-      ask: 'Show me today\u2019s deliveries',
-      chip: '4 deliveries found \u00b7 Godown, today',
+      ask: 'Who went into the warehouse today?',
+      notification: {
+        place: 'Warehouse',
+        ago: 'Today',
+        answer: 'Sonu at 10:20 AM, Deepak at 10:35 AM. Both were there till 12:10 PM.'
+      },
       pc: '#64AEFF'
     }]
   };
@@ -304,6 +312,8 @@ export default function initPick(dom: DomScope) {
         clone = pos === 0 || pos === order.length - 1;
       const fig = document.createElement('figure');
       fig.className = 'slide' + (d.panels.length > 1 ? ' split' : '') + (d.fx === 'highlight' ? ' nowipe' : '');
+      if (d.notification) fig.classList.add('kteam');
+      if (d.title === 'Keep a track of your warehouse.') fig.classList.add('kwarehouse');
       if (d.title === 'Keep an eye on the pets.') fig.classList.add('kpet');
       fig.setAttribute('aria-roledescription', 'slide');
       fig.setAttribute('aria-label', `${di + 1} of ${data.length}: ${d.title}`);
@@ -342,6 +352,7 @@ export default function initPick(dom: DomScope) {
         // A pill ring settles on the people, with the Orbit gradient creeping in from a thin white rim. The photo stays in colour.
         fig.querySelectorAll('.panel')[d.boxPanel || 0].insertAdjacentHTML('beforeend', '<span class="hl-ring" aria-hidden="true"></span>');
       } else if (d.box) fig.querySelectorAll('.panel')[d.boxPanel || 0].insertAdjacentHTML('beforeend', '<span class="ring" aria-hidden="true"></span>');
+      if (d.notification) last.insertAdjacentHTML('beforeend', note(d.notification, '#FF8333'));
       if (d.lens) first.insertAdjacentHTML('beforeend', '<div class="lens-rings" aria-hidden="true"><i></i><i></i><i></i></div>');
       if (d.ask) fig.insertAdjacentHTML('beforeend', `<div class="ask" aria-hidden="true"><span class="ask-text"></span><span class="send">${SEND}</span></div>`);
       /* the Figma pill: a coloured alaro badge with a white sparkle, the moment, and its time underneath */

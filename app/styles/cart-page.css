@@ -249,6 +249,7 @@
 .cart-page .pd-price b { font-size: clamp(1.5rem, 1.2rem + .6vw, 1.75rem); font-weight: 500; letter-spacing: -0.03em; }
 .cart-page .pd-price small { font-size: .9375rem; color: var(--ink-mute); }
 .cart-page .pd-price s { font-size: 1rem; color: var(--ink-mute); }
+.cart-page .pd-price .pk-extra { flex-basis: auto; align-self: center; }
 .cart-page .pd-price small { flex-basis: 100%; margin-top: -4px; font-size: .8125rem; }
 .cart-page .pd-price { flex-wrap: wrap; column-gap: 10px; row-gap: 0; }
 /* packs */

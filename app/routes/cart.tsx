@@ -276,6 +276,9 @@ export default function CartPage() {
   const fmt = (n: number) => formatMoney(money(n, currency));
   const unitOf = (l: CartLine) => amount(l.cost?.amountPerQuantity);
   const compareOf = (l: CartLine) => Math.max(unitOf(l), amount(l.cost?.compareAtAmountPerQuantity));
+  const discountPercent = compareOf(line) > unitOf(line)
+    ? Math.ceil(((compareOf(line) - unitOf(line)) / compareOf(line)) * 100)
+    : 0;
 
   // order summary: prices include 18% GST; the rows show it split out, as in the design
   const mrp = lines.reduce((s, l) => s + compareOf(l) * l.quantity, 0);
@@ -311,6 +314,7 @@ export default function CartPage() {
               <p className="pd-price">
                 <b className="num">{fmt(unitOf(line))}</b>
                 {compareOf(line) > unitOf(line) && <s className="num">{fmt(compareOf(line))}</s>}
+                {discountPercent > 0 && <span className="pk-extra">{discountPercent}% off</span>}
                 <small>Inclusive of 18% GST</small>
               </p>
 
@@ -419,9 +423,6 @@ export default function CartPage() {
                     <li key={`i-${l.id}`} className={l.isOptimistic ? 'is-busy' : undefined}>
                       <span className="si-name">
                         {l.quantity} × {l === line ? 'Individual camera' : l.merchandise.product.title}
-                        <small>
-                          {l.quantity} camera{l.quantity === 1 ? '' : 's'}
-                        </small>
                       </span>
                       <CartForm route="/cart" action={CartForm.ACTIONS.LinesRemove} inputs={{lineIds: [l.id]}}>
                         <button className="si-del" type="submit" aria-label={`Remove ${l.merchandise.product.title}`} disabled={l.isOptimistic}>
@@ -443,14 +444,6 @@ export default function CartPage() {
                 </dl>
                 <dl className="rows">
                   {lines.map((l) => (
-                    <div className="row" key={`m-${l.id}`}>
-                      <dt>
-                        MRP ({l.quantity} × {fmt(compareOf(l))})
-                      </dt>
-                      <dd>{compareOf(l) > unitOf(l) ? <s>{fmt(compareOf(l) * l.quantity)}</s> : fmt(compareOf(l) * l.quantity)}</dd>
-                    </div>
-                  ))}
-                  {lines.map((l) => (
                     <div className="row" key={`p-${l.id}`}>
                       <dt>
                         Price ({l.quantity} × {fmt(Math.round(unitOf(l) / (1 + GST)))})
@@ -459,12 +452,12 @@ export default function CartPage() {
                     </div>
                   ))}
                   <div className="row">
-                    <dt>Subtotal</dt>
-                    <dd>{fmt(subtotal)}</dd>
-                  </div>
-                  <div className="row">
                     <dt>GST (18%)</dt>
                     <dd>{fmt(total - subtotal)}</dd>
+                  </div>
+                  <div className="row">
+                    <dt>Subtotal</dt>
+                    <dd>{fmt(total)}</dd>
                   </div>
                   <div className="row">
                     <dt>Alaro AI Premium (30 days)</dt>
@@ -861,7 +854,7 @@ const ACC = [
     title: 'Key Specs',
     rows: [
       ['Video', '4MP, 2K'],
-      ['Field of view', 'Around 110°'],
+      ['Field of view', '110°'],
       ['Pan', '355°'],
       ['Tilt', '75°'],
       ['Night vision', 'Colour night vision'],

@@ -7,6 +7,7 @@ import {gsap} from 'gsap';
 import {ScrollTrigger} from 'gsap/ScrollTrigger';
 import type {AlaroProductFragment} from 'storefrontapi.generated';
 import type {FaqItem} from '~/lib/product-content';
+import type {ReactNode} from 'react';
 import {useDomBehaviour, type DomBehaviour} from '~/lib/useDomBehaviour';
 import {ColourSection} from '~/components/home/ColourSection';
 import {HomeFaq} from '~/components/home/HomeFaq';
@@ -28,14 +29,35 @@ function Raw({html, behaviours, name, cls}: {html: string; behaviours: DomBehavi
 
 export type PortedContent = {cls: string; name: string; a: string; b: string; aBehaviours: DomBehaviour[]; bBehaviours: DomBehaviour[]};
 
-export function PortedPage({content: c, product, faq, buyLabel, bundleSelector, beforeFaq}: {content: PortedContent; product: AlaroProductFragment; faq: FaqItem[]; buyLabel?: string; bundleSelector?: boolean; beforeFaq?: React.ReactNode}) {
+export function PortedPage({
+  content: c,
+  product,
+  faq,
+  faqCopy,
+  buyLabel,
+  bundleSelector,
+  beforeFaq,
+}: {
+  content: PortedContent;
+  product: AlaroProductFragment;
+  faq: FaqItem[];
+  faqCopy?: {items: FaqItem[]; heading: string; helpPrompt: string; helpCenterLink: string};
+  buyLabel?: string;
+  bundleSelector?: boolean;
+  beforeFaq?: ReactNode;
+}) {
   return (
     <main id="main" className={`${c.cls}-page`}>
       <Raw html={c.a} behaviours={[...c.aBehaviours, killTriggers]} name={c.name} cls={c.cls} />
       <ColourSection product={product} buyLabel={buyLabel} bundleSelector={bundleSelector} />
       <Raw html={c.b} behaviours={c.bBehaviours} name={`${c.name} stories`} cls={c.cls} />
       {beforeFaq}
-      <HomeFaq items={faq} />
+      <HomeFaq
+        items={faqCopy?.items ?? faq}
+        heading={faqCopy?.heading}
+        helpPrompt={faqCopy?.helpPrompt}
+        helpCenterLink={faqCopy?.helpCenterLink}
+      />
     </main>
   );
 }

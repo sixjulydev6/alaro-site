@@ -104,9 +104,9 @@
         "Customers",
         "Night alarm",
         "Blocklist",
-        "Track your staff’s",
-        "attendance.",
-        "Alaro knows your staff by face and notes the time each person walks in. No register to fill, no calls to check. You’ll see who’s on time, and who isn’t.",
+        "Team’s attendance,",
+        "with a single click.",
+        "Whether you’re at the bank or still at home, you’ll see when your staff arrived. No sign-in sheet, and no checking up by phone.",
         "Staff recognition: everyone, by name",
         "Check-in time: who came in when",
         "Monthly summary: the whole month’s attendance in one place",
@@ -114,10 +114,10 @@
         "0/4",
         "Morning shift",
         "9:30 AM",
-        "Attendance",
-        "9:31 AM",
-        "3/4 staff are in.",
-        "Ravi 9:02 AM, Divya 9:10 AM, Arjun 9:28 AM, Raj didn’t arrive.",
+        "Café door",
+        "9:02 AM",
+        "Imran opened the café.",
+        "At the counter since 9:05 AM.",
         "See check-ins",
         "Your regular customer walks in, and you know.",
         "Save your regular customers once. Each time they visit, Alaro lets you know, along with when they last came by.",
@@ -248,8 +248,8 @@
         "Quiet hours",
         "Restocking",
         "At the counter",
-        "Everyday activity",
-        "Stay aware of what’s happening throughout your business day.",
+        "Keep a track of your warehouse.",
+        "Know when a delivery arrived, who received it and when they finished, all in one place. No calls, no waiting, no guessing.",
         "9:45",
         "75",
         "ALARO",
@@ -329,7 +329,7 @@
         "Day Well Done",
         "Closing time",
         "Your Daily Recap",
-        "Each day’s key moments as short stories you can tap through.",
+        "Alaro automatically picks the key moments of your day, so you don’t scrub 24 hours of footage.",
         "Camera off",
         "Privacy mode",
         "Privacy mode",
@@ -586,6 +586,41 @@
       {
         "question": "What if it isn’t right for me?",
         "answer": "There is a 7 day replacement, and a 1 year warranty."
+      }
+    ]
+  },
+  "businessFaq": {
+    "heading": "Frequently asked questions",
+    "helpPrompt": "Still have questions? Find answers in our ",
+    "helpCenterLink": "help center.",
+    "items": [
+      {
+        "question": "Is Alaro for businesses?",
+        "answer": "Yes. Alaro helps shop owners and small teams stay connected to their space, with alerts about what happened and answers when they ask. It is not made for tracking staff or productivity."
+      },
+      {
+        "question": "How many cameras do I need?",
+        "answer": "It depends on the areas you want to keep an eye on. Start with the camera count that suits your space, and choose a plan for each camera."
+      },
+      {
+        "question": "Where can I install it?",
+        "answer": "Place Alaro on a counter or shelf, mount it on a wall, or position it on the ceiling. Choose the setup that suits your shop, café or office."
+      },
+      {
+        "question": "Can more than one person view the camera?",
+        "answer": "Yes. You can share access with the people who need to stay connected to your business."
+      },
+      {
+        "question": "Will I get a GST invoice?",
+        "answer": "Your GST invoice details will be shared with you after your order is placed."
+      },
+      {
+        "question": "Is there a monthly plan?",
+        "answer": "Alaro offers plans for businesses, priced per camera. You can review the available plans and billing details before you order."
+      },
+      {
+        "question": "What payment methods do you accept?",
+        "answer": "The payment methods available for your order will be shown securely at checkout."
       }
     ]
   },

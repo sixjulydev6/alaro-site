@@ -52,7 +52,7 @@ const FAMILY_A_CONTENT = swapMarkupElements(
   .replace('<b>Naps with Bruno</b><small>Lazy Sundays</small>', '<b>Bruno, off duty</b><small>Lazy Sundays</small>')
   .replace('<b>Sunset Smiles</b><small>Last month</small>', '<b>Grins all round</b><small>Last month</small>')
   .replace('<b>Tea with Nani</b><small>Monsoon evenings</small>', '<b>Nani’s evening company</b><small>Monsoon evenings</small>')
-  .replace('alaro keeps the laughs, firsts and get-togethers, ready to look back on or share.', 'Alaro gathers your family’s moments into albums and brings old ones back when it’s their turn to shine.')
+  .replace('alaro keeps the laughs, firsts and get-togethers, ready to look back on or share.', 'Alaro gathers your family’s moments into albums and brings old memories back when it’s their turn to shine.')
   .replace('Each day’s key moments as short stories you can tap through.', 'Alaro picks out the key moments of your day, so you don’t scrub 24 hours of footage.')
   .replace(
     /<h2 id="ak2-title">[\s\S]*?<\/h2>/,
