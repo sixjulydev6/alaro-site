@@ -37,7 +37,41 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
               option.setAttribute('aria-pressed', String(active));
             });
           };
-          buttons.forEach(button => dom.on(button, 'click', () => selectScene(button)));
+          /* as on the reference: the two slides move on by themselves every 20.5s while the hero is in view (held while a dot has keyboard focus) */
+          const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+          let timer = 0, held = false, seen = true;
+          const stop = () => { clearTimeout(timer); timer = 0; };
+          const go = () => { stop(); if (!reduce.matches && !held && seen && !globalThis.document.hidden) timer = setTimeout(() => {
+            const next = buttons.find(b => b.dataset.bhScene !== hero.dataset.bhScene); if (next) selectScene(next); go(); }, 20500); };
+          buttons.forEach(button => {
+            dom.on(button, 'click', () => { selectScene(button); go(); });
+            dom.on(button, 'focus', () => { held = true; stop(); });
+            dom.on(button, 'blur', () => { held = false; go(); });
+          });
+          /* Priya's ring follows the slide 2 photo (1671 x 941, background cover, centred): her face is 12.25% across, 42.5% down */
+          const back = hero.querySelector('.bh-back'), priya = hero.querySelector('.bh-alt-priya');
+          const placePriya = () => { if (!back || !priya) return; const b = back.getBoundingClientRect(), op = alternateScene.offsetParent; if (!b.width || !op) return;
+            const pr = op.getBoundingClientRect(), a = { left: pr.left + op.clientLeft + alternateScene.offsetLeft, top: pr.top + op.clientTop + alternateScene.offsetTop };   /* untransformed: the slide sits 22px aside while hidden */
+            const k = Math.max(b.width / 1671, b.height / 941), dw = 1671 * k, dh = 941 * k, x0 = b.left - a.left + (b.width - dw) / 2, y0 = b.top - a.top + (b.height - dh) / 2;
+            const w = .077 * dw, h = .0896 * dw, cx = x0 + .1225 * dw, cy = y0 + .425 * dh;
+            Object.assign(priya.style, { left: (cx - w / 2) + 'px', top: (cy - h / 2) + 'px', width: w + 'px', height: h + 'px', aspectRatio: 'auto' }); };
+          /* slide 1, as on the reference: Ravi's ring sits on his face (17.35% across, 32% down the photo, head to chin) and the Attendance card just below it */
+          const ravi = hero.querySelector('.bh-attendance-face'), card = hero.querySelector('.bh-callout-attendance');
+          const placeRavi = () => { if (!back || !ravi || !card) return;
+            const clear = () => { ['left', 'top', 'width', 'height', 'aspectRatio', 'visibility'].forEach(k => { ravi.style[k] = ''; }); ['left', 'top'].forEach(k => { card.style[k] = ''; }); };
+            if (!matchMedia('(min-width: 640px)').matches) return clear();
+            const b = back.getBoundingClientRect(), op = ravi.offsetParent; if (!b.width || !op) return;
+            const pr = op.getBoundingClientRect(), ox = b.left - pr.left - op.clientLeft, oy = b.top - pr.top - op.clientTop;
+            const k = Math.max(b.width / 1671, b.height / 941), dw = 1671 * k, dh = 941 * k, x0 = ox + (b.width - dw) / 2, y0 = oy + (b.height - dh) / 2;
+            const fw = .092 * dw, fh = .11 * dw, cx = x0 + .1735 * dw, cy = y0 + .32 * dh, L = cx - fw / 2, T = cy - fh / 2, B = cy + fh / 2;
+            Object.assign(ravi.style, { left: L + 'px', top: T + 'px', width: fw + 'px', height: fh + 'px', aspectRatio: 'auto', visibility: cx < fw * .3 ? 'hidden' : '' });
+            const ch = card.offsetHeight, below = oy + b.height - 14 - ch >= B + 12;
+            Object.assign(card.style, { left: Math.max(ox + 14, L - 6) + 'px', top: (below ? B + 12 : Math.max(oy + 74, T - 12 - ch)) + 'px' }); };
+          const placeAll = () => { placePriya(); placeRavi(); };
+          placeAll(); new ResizeObserver(placeAll).observe(hero); if (globalThis.document.fonts) globalThis.document.fonts.ready.then(placeRavi);
+          new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; go(); }), { threshold: 0.25 }).observe(hero);
+          dom.on(globalThis.document, 'visibilitychange', go);
+          go();
         })();
 
         (() => {
@@ -634,13 +668,26 @@ export const BUSINESS_A_BEHAVIOURS: DomBehaviour[] = [
       comp.dataset.st = 'talk'; words.forEach(w => w.classList.remove('on'));
       try { v.currentTime = 0; } catch (e) {} const pp = v.play(); if (pp) pp.catch(() => {});
       await wait(350);
-      for (const w of words) { w.classList.add('on'); await wait(260); if (!ok()) return; }
-      await new Promise(r => { if (v.ended) return r(); const f = () => { v.removeEventListener('ended', f); r(); }; v.addEventListener('ended', f); setTimeout(r, 3400); });
-      if (!ok()) return;
-      comp.dataset.st = 'seen'; await wait(4200); if (!ok()) return;
+      { const typed = comp.querySelector('.ua-type .ua-txt'), Q = typed ? ((lang() === 'hi' && typed.dataset.qHi) || typed.dataset.q) : '';   /* as on the For Family page: the question types itself in */
+        if (typed) { typed.textContent = ''; for (let i = 1; i <= Q.length; i++) { typed.textContent = Q.slice(0, i); await wait(Q[i - 1] === ' ' ? 90 : 55 + Math.random() * 30); if (!ok()) return; } } }
+      await wait(250); if (!ok()) return;
+      await wait(400); if (!ok()) return;   /* the question settles, then alaro checks on the beige panel */
+      comp.dataset.st = 'think'; await wait(1500); if (!ok()) return;
+      comp.dataset.st = 'res'; await wait(700); if (!ok()) return;   /* one result card, one thumbnail */
+      { const cur = comp.querySelector('.ua-cur'), th = comp.querySelector('.ua-th');
+        if (cur && th) {   /* the cursor comes in from the corner, moves to the thumbnail and clicks it */
+          cur.style.transition = 'none'; cur.style.left = '84%'; cur.style.top = '88%'; void cur.offsetWidth; cur.style.transition = '';
+          comp.dataset.st = 'aim'; await wait(150); if (!ok()) return;
+          const cr = comp.getBoundingClientRect(), tr = th.getBoundingClientRect();
+          cur.style.left = (tr.left - cr.left + tr.width * .5) + 'px'; cur.style.top = (tr.top - cr.top + tr.height * .5) + 'px';
+          await wait(750); if (!ok()) return;
+          comp.dataset.st = 'click'; await wait(350); if (!ok()) return;
+        } }
+      comp.dataset.st = 'seen'; await wait(5450); if (!ok()) return;   /* the moment, full frame */
     }
   }
-  const rest = () => { run++; v.pause(); try { v.currentTime = 0; } catch (x) {} comp.dataset.st = 'talk'; words.forEach(w => w.classList.remove('on')); };
+  function lang() { try { return globalThis.localStorage.getItem('alaro-language'); } catch (x) { return 'en'; } }
+  const rest = () => { run++; v.pause(); try { v.currentTime = 0; } catch (x) {} comp.dataset.st = 'talk'; words.forEach(w => w.classList.remove('on')); const tq = comp.querySelector('.ua-type .ua-txt'); if (tq) tq.textContent = ''; };
   /* plays only while at least half of the film is on screen; otherwise it rests on its first frame */
   const half = () => { const r = box.getBoundingClientRect(), vis = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); return r.height > 0 && vis / r.height >= .5; };
   let raf = 0;

@@ -2988,7 +2988,7 @@ html.v2 #features .ft-fly { display: none !important; }
      the heading is white on the film and comes out onto the page as the film pulls away */
   html.v2 #features .ft-fly { display: block !important; }
   @media (max-width: 760px) {
-    html.v2 #features .ft-fly { height: 125svh; }
+    html.v2 #features .ft-fly { height: 200svh; }   /* a full screen of scrolling for the film to shrink into its card; 125svh made it rush */
   }
   .ft-dnv { display: none; }
   html.v2 .ft-fly-box > video:not(.ft-dnv), html.v2 .ft-fly-img, html.v2 .ft-fly-cut { display: none !important; }
@@ -3980,3 +3980,317 @@ html.v2 #never-far .nf-kept { margin: 0 clamp(16px, 5.5vw, 79.2px); display: gri
 .k5-mm .mc-svbox video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .k5-mm .mc-svbox .mc-prog { top: auto; bottom: 3.6cqw; left: 2.4cqw; right: 2.4cqw; }
 .k5-mm .mc-svbox .mc-prog i { height: 2px; background: rgb(255 255 255 / .22); }
+
+/* ===== Story cards, ported from the reference site (Dec 8–9) ===== */
+/* Two-way audio: she speaks on the left; on the right the kitchen camera plays her words (ripples, the spoken line,
+   the "Playing on Kitchen camera" chip), then her reply comes back as a second bubble beside the woman cooking */
+.slide.ktalk .ta-speak { z-index: 3; }
+.slide.ktalk .ta-rip { left: var(--cx, 62.5%); top: var(--cy, 59%); }
+.slide.ktalk:not([data-st="talk"]):not([data-st="said"]) .ta-rip { opacity: 0; }
+.slide.ktalk .ta-chip { left: auto; right: calc(var(--q) * 24); top: calc(var(--q) * 24); translate: 0 0; background: rgb(255 240 230 / .94); color: #1f1a17;
+  box-shadow: 0 0 0 1px rgb(255 100 0 / .14), 0 8px 20px -12px rgb(82 38 0 / .45); }
+.slide.ktalk:is([data-st="talk"], [data-st="said"]) .ta-chip { opacity: 1; transform: none; }
+.slide.ktalk .ta-say { top: calc(var(--cy, 59%) - var(--q) * 44); max-width: calc(100% - 24px); }
+.slide.ktalk .ta-say::after { left: calc(50% + var(--dx, 0px)); }
+@media (max-width: 700px) { .slide.ktalk .ta-chip { top: auto; bottom: calc(var(--q) * 24); } }
+.ta-rep { position: absolute; z-index: 3; left: 66%; top: 28%; translate: 0 -50%; max-width: 76%; display: grid; box-sizing: border-box; padding: 10px 15px 10px 16px;
+  border-radius: 16px; background: rgb(255 240 230 / .96); color: #1f1a17; box-shadow: inset 3px 0 0 #FF6400, 0 10px 24px -12px rgb(30 14 2 / .55);
+  opacity: 0; transform: translateY(10px) scale(.96); transform-origin: 0 50%; transition: opacity .4s ease, transform .55s cubic-bezier(.2, 1.2, .35, 1); pointer-events: none; }
+.ta-rep[data-st="on"] { opacity: 1; transform: none; }
+.ta-rep::before { content: ""; position: absolute; left: -7px; top: 50%; translate: 0 -50%; border-style: solid; border-width: 7px 8px 7px 0; border-color: transparent #FF6400 transparent transparent; }
+.ta-rep[data-st="out"] { opacity: 0; transform: translateY(-6px); }
+.ta-rep-t { font-size: 15px; font-weight: 500; line-height: 1.25; letter-spacing: -0.02em; }
+@media (prefers-reduced-motion: reduce) { .ta-rep, .ta-say { transition: none; } .ta-rip i, .ta-bars i { animation: none; } }
+/* pets: the kids card's Ask alaro story with Bruno's film; the question bubble in deep sky blue */
+.slide.k-pet .kf-q { background: #2963A7; }
+
+/* ===== Alaro Memories (#mem-share), ported from the reference site: the share demo (Instagram Story, then WhatsApp) ===== */
+  #mem-share { --ink: #111111; --ink-soft: #5c5249; --orange: #FF6400; --cream: #FEF7EA; --sand: #F3ECDF; --ease: cubic-bezier(.2, .8, .2, 1);
+    --pad-x: 5.5vw; position: relative; background: #ffffff; color: var(--ink); font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; line-height: 1.5;
+    padding: 120px 0; overflow: hidden; overflow: clip; }
+  html.on-product #mem-share { display: none; }
+  #mem-share *, #mem-share *::before, #mem-share *::after { box-sizing: border-box; }
+  #mem-share .ms-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); align-items: center; gap: clamp(32px, 6vw, 96px);
+    max-width: 1440px; margin: 0 auto; padding: 0 var(--pad-x); }
+  #mem-share .ms-eye { margin: 0 0 18px; font-size: .8125rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--orange); }
+  #mem-share h2 { margin: 0; max-width: 13ch; font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem); font-weight: 500; line-height: 1.054; letter-spacing: -0.045em; text-wrap: balance; }
+  #mem-share .ms-copy p.ms-lede { margin: 24px 0 0; max-width: 34ch; font-size: clamp(1rem, .9rem + .3vw, 1.1875rem); line-height: 1.55; color: var(--ink-soft); }
+
+  /* ---- the memory stack ---- */
+  #mem-share .ms-stage { position: relative; width: 100%; max-width: 640px; aspect-ratio: 1 / 1; justify-self: center; }
+  #mem-share .ms-card { position: absolute; left: 50%; top: 50%; width: 56%; aspect-ratio: 4 / 5; margin: 0; border-radius: clamp(20px, 2vw, 30px); overflow: hidden;
+    background: var(--sand); color: #fff; box-shadow: 0 2px 6px rgb(40 20 5 / .08), 0 30px 60px -24px rgb(40 20 5 / .42);
+    transform: translate(-50%, -50%) translate(var(--tx, 0), var(--ty, 0)) rotate(var(--rot, 0deg)) scale(var(--sc, 1));
+    transition: transform .75s var(--ease), filter .6s ease, box-shadow .6s ease, z-index 0s linear .3s; will-change: transform; }
+  #mem-share .ms-card img, #mem-share .ms-card video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  #mem-share .ms-card::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(180deg, rgb(0 0 0 / 0), rgb(0 0 0 / .55)); pointer-events: none; }
+  #mem-share .ms-card figcaption { position: absolute; z-index: 1; left: 7%; right: 7%; bottom: 6.5%; display: grid; gap: 4px; line-height: 1.15; }
+  #mem-share .ms-card figcaption b { font-size: clamp(1rem, .82rem + .55vw, 1.375rem); font-weight: 500; letter-spacing: -0.025em; }
+  #mem-share .ms-card figcaption small { font-size: clamp(.75rem, .7rem + .15vw, .875rem); color: rgb(255 255 255 / .82); }
+  /* slots: 0 = in front, 1 and 2 peek out behind it */
+  /* (Nov 25 v3) a symmetrical stack: the front card upright and centred, the two behind it mirrored left and right at the same size and angle */
+  #mem-share .ms-card[data-slot="0"] { --tx: 0%; --ty: 0%; --rot: 0deg; --sc: 1; z-index: 3; }
+  #mem-share .ms-card[data-slot="1"] { --tx: 30%; --ty: 3%; --rot: 7deg; --sc: .88; z-index: 2; filter: brightness(.92); }
+  #mem-share .ms-card[data-slot="2"] { --tx: -30%; --ty: 3%; --rot: -7deg; --sc: .88; z-index: 1; filter: brightness(.92); }
+  /* going to the back: it dips down and away first, then settles behind */
+  #mem-share .ms-card.ms-leave { animation: ms-leave 1.05s var(--ease); }
+  @keyframes ms-leave { 0% { transform: translate(-50%, -50%) rotate(0deg); } 40% { transform: translate(-50%, -50%) translate(-6%, 14%) rotate(-7deg) scale(.9); } }
+  /* share button: only on the card in front */
+  #mem-share .ms-sh { position: absolute; z-index: 2; top: 5.5%; right: 5.5%; width: clamp(38px, 3.2vw, 46px); height: clamp(38px, 3.2vw, 46px); border: 0; border-radius: 50%; padding: 0;
+    display: grid; place-items: center; background: rgb(255 255 255 / .28); color: #fff; cursor: pointer; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    opacity: 0; scale: .8; transition: opacity .35s ease, scale .35s var(--ease), background-color .2s ease; pointer-events: none; }
+  /* (Nov 25 v2) the share button appears once a memory is selected: by the demo cursor, a click or tap, or keyboard focus */
+  #mem-share .ms-card[data-slot="0"]:is(.ms-sel, :focus-within) .ms-sh, #mem-share.ms-man .ms-card[data-slot="0"] .ms-sh { opacity: 1; scale: 1; pointer-events: auto; transition-delay: .15s; }
+  #mem-share .ms-sh:hover, #mem-share .ms-sh.ms-hot { background: rgb(255 255 255 / .46); }
+  #mem-share .ms-sh:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  #mem-share .ms-sh svg { width: 46%; height: 46%; }
+  #mem-share .ms-sh::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .7); opacity: 0; }
+  #mem-share .ms-card.ms-sel .ms-sh::after { animation: ms-ping 1.6s ease-out .4s 1; }
+  @keyframes ms-ping { 0% { opacity: .9; transform: scale(.9); } 100% { opacity: 0; transform: scale(1.5); } }
+
+  /* the stack breathes a little, and the selected memory lifts towards you */
+  #mem-share .ms-card { cursor: pointer; animation: ms-bob 7s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -2.3s); }
+  #mem-share .ms-card[data-k="family"] { --i: 0; } #mem-share .ms-card[data-k="grandpa"] { --i: 1; } #mem-share .ms-card[data-k="pet"] { --i: 2; }
+  @keyframes ms-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -1.4%; } }
+  #mem-share .ms-card[data-slot="0"].ms-sel { --rot: 0deg; --sc: 1.04; box-shadow: 0 4px 10px rgb(40 20 5 / .1), 0 40px 80px -26px rgb(40 20 5 / .5); }
+  #mem-share .ms-stage:has(.ms-sel) .ms-card:not(.ms-sel) { filter: brightness(.8) saturate(.9); }
+
+  /* share options: a small floating panel attached to the selected memory, by its share button */
+  #mem-share .ms-pop { position: absolute; z-index: 8; right: var(--pr, 22%); top: var(--pt, 22%); width: max-content; min-width: 172px; margin: 0; padding: 6px; border-radius: 20px;
+    background: #ffffff; color: #111; box-shadow: 0 2px 6px rgb(40 20 5 / .1), 0 24px 48px -16px rgb(40 20 5 / .45); display: grid; gap: 2px;
+    opacity: 0; transform: translateY(-6px) scale(.9); transform-origin: 88% 0; visibility: hidden; transition: opacity .28s ease, transform .4s var(--ease), visibility 0s linear .4s; }
+  #mem-share .ms-pop.on { opacity: 1; transform: none; visibility: visible; transition: opacity .28s ease, transform .45s cubic-bezier(.34, 1.4, .64, 1), visibility 0s; }
+  #mem-share .ms-pop p { margin: 4px 10px 4px; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: #8a7d72; }
+  #mem-share .ms-po { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 6px 16px 6px 8px; border: 0; border-radius: 14px; background: none; color: inherit;
+    font: inherit; font-size: 15px; font-weight: 500; letter-spacing: -0.01em; text-align: left; cursor: pointer; transition: background-color .2s ease; }
+  #mem-share .ms-po:hover, #mem-share .ms-po:focus-visible, #mem-share .ms-po.ms-hot { background: #F6F1EA; outline: none; }
+  #mem-share .ms-po i { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; color: #fff; }
+  #mem-share .ms-po i svg { width: 62%; height: 62%; }
+  #mem-share .ms-po.ig i { background: radial-gradient(circle at 30% 107%, #FDF497 0%, #FDF497 5%, #FD5949 45%, #D6249F 60%, #285AEB 90%); }
+  #mem-share .ms-po.wa i { background: #25D366; }
+
+  /* the demo cursor (the same pointer as the Memories card above) */
+  #mem-share .ms-cur { position: absolute; z-index: 30; left: 0; top: 0; width: 28px; height: 28px; pointer-events: none; opacity: 0;
+    transform: translate(calc(var(--cx, 600px) - 6px), calc(var(--cy, 600px) - 4px)); transition: transform .6s cubic-bezier(.45, .05, .2, 1), opacity .25s ease; }
+  #mem-share .ms-cur.on { opacity: 1; }
+  #mem-share .ms-cur svg { position: relative; z-index: 1; display: block; width: 100%; height: 100%; fill: #111; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round;
+    filter: drop-shadow(0 2px 4px rgb(0 0 0 / .3)); transition: transform .15s ease; transform-origin: 25% 15%; }
+  #mem-share .ms-cur.down svg { transform: scale(.82); }
+  #mem-share .ms-cur span { position: absolute; left: 6px; top: 4px; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .9);
+    background: rgb(255 255 255 / .25); opacity: 0; transform: scale(.3); }
+  #mem-share .ms-cur.down span { animation: ms-click .6s ease-out forwards; }
+  @keyframes ms-click { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.4); } }
+
+  /* ---- share overlay: Instagram Story preview, WhatsApp preview (prototype only) ---- */
+  #mem-share .ms-ov { position: absolute; z-index: 10; inset: -2%; border-radius: clamp(26px, 2.6vw, 38px); overflow: hidden; visibility: hidden; pointer-events: none; }
+  #mem-share .ms-ov.on { visibility: visible; pointer-events: auto; }
+  #mem-share .ms-dim { position: absolute; inset: 0; background: rgb(20 12 6 / .38); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; transition: opacity .4s ease; }
+  #mem-share .ms-ov.on .ms-dim { opacity: 1; }
+  /* Story preview */
+  /* the Story preview: just the memory in a 9:16 frame over the softly dimmed stack, no black backdrop; only the progress bar and "Your story" on it */
+  #mem-share .ms-story { position: absolute; inset: 0; background: transparent; display: grid; place-items: center; opacity: 0; transform: scale(.94); transition: opacity .3s ease, transform .4s var(--ease); pointer-events: none; }
+  #mem-share .ms-story :is(.ms-post, .ms-stk, .ms-ring) { display: none !important; }
+  #mem-share .ms-ov[data-v^="ig"] .ms-story { opacity: 1; transform: none; pointer-events: auto; }
+  #mem-share .ms-frame { position: relative; height: 96%; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #F3ECDF; box-shadow: 0 30px 60px -24px rgb(40 20 5 / .5); }
+  #mem-share .ms-frame > img, #mem-share .ms-frame > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #mem-share .ms-frame::before { content: ""; position: absolute; inset: 0 0 auto; height: 22%; background: linear-gradient(180deg, rgb(0 0 0 / .45), rgb(0 0 0 / 0)); z-index: 1; }
+  #mem-share .ms-frame::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(0deg, rgb(0 0 0 / .55), rgb(0 0 0 / 0)); z-index: 1; }
+  #mem-share .ms-bars { position: absolute; z-index: 2; left: 8px; right: 8px; top: 8px; display: flex; gap: 3px; }
+  #mem-share .ms-bars i { flex: 1; height: 2.5px; border-radius: 2px; background: rgb(255 255 255 / .35); overflow: hidden; }
+  #mem-share .ms-bars b { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+  #mem-share .ms-ov[data-v^="ig"] .ms-bars i:first-child b { transform: scaleX(1); }
+  #mem-share .ms-ov[data-v^="ig"] .ms-bars i:nth-child(2) b { animation: ms-bar 2.2s linear .1s forwards; }
+  @keyframes ms-bar { to { transform: scaleX(1); } }
+  #mem-share .ms-who { position: absolute; z-index: 2; left: 10px; right: 10px; top: 20px; display: flex; align-items: center; gap: 8px; color: #fff; font-size: 12px; font-weight: 600; }
+  #mem-share .ms-who i { width: 26px; height: 26px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+  #mem-share .ms-who i svg { width: 60%; height: 60%; }
+  #mem-share .ms-who small { font-weight: 400; opacity: .75; }
+  #mem-share .ms-stk { position: absolute; z-index: 2; left: 50%; bottom: 23%; translate: -50% 0; rotate: -3deg; padding: 7px 12px; border-radius: 10px; background: #fff; color: #111;
+    font-size: clamp(12px, 1.1vw, 14px); font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+  #mem-share .ms-stk small { display: block; font-size: 10px; font-weight: 500; color: #8a7d72; }
+  #mem-share .ms-post { position: absolute; z-index: 3; left: 8px; right: 8px; bottom: 10px; display: flex; gap: 6px; }
+  #mem-share .ms-post button { flex: 1; height: 36px; border: 0; border-radius: 999px; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+  #mem-share .ms-post .yours { background: #fff; color: #111; }
+  #mem-share .ms-post .close { flex: none; width: 36px; background: rgb(255 255 255 / .2); color: #fff; }
+  #mem-share .ms-post .close svg { width: 12px; height: 12px; }
+  #mem-share .ms-post .yours i { width: 18px; height: 18px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 2px #fff, 0 0 0 3px #E3336E; }
+  /* posting */
+  #mem-share .ms-frame > :is(img, video) { clip-path: circle(120% at 50% 45%); transition: clip-path .9s var(--ease); }
+  #mem-share .ms-ov[data-v="ig-post"] .ms-frame > :is(img, video) { clip-path: circle(20.5% at 50% 45%); }
+  #mem-share .ms-ov[data-v="ig-post"] :is(.ms-post, .ms-stk, .ms-who, .ms-bars) { opacity: 0; transition: opacity .3s ease; }
+  #mem-share .ms-ring { position: absolute; z-index: 3; left: 50%; top: 45%; width: 66%; aspect-ratio: 1; translate: -50% -50%; opacity: 0; transition: opacity .3s ease .3s; }
+  #mem-share .ms-ov[data-v="ig-post"] .ms-ring, #mem-share .ms-ov[data-v="ig-done"] .ms-ring { opacity: 1; }
+  #mem-share .ms-ring circle { fill: none; stroke-width: 3.5; stroke-linecap: round; }
+  #mem-share .ms-ring .bg { stroke: rgb(255 255 255 / .2); }
+  #mem-share .ms-ring .fg { stroke: url(#ms-ig-g); stroke-dasharray: 289; stroke-dashoffset: 289; transform: rotate(-90deg); transform-origin: 50% 50%; }
+  #mem-share .ms-ov[data-v="ig-post"] .ms-ring .fg { animation: ms-ring 1.5s var(--ease) .4s forwards; }
+  #mem-share .ms-ov[data-v="ig-done"] .ms-ring .fg { stroke-dashoffset: 0; }
+  #mem-share .ms-ov[data-v="ig-done"] :is(.ms-post, .ms-stk, .ms-who, .ms-bars) { opacity: 0; }
+  @keyframes ms-ring { to { stroke-dashoffset: 0; } }
+
+  /* WhatsApp preview */
+  #mem-share .ms-wa { position: absolute; inset: 0; background: #EFE7DD; display: flex; flex-direction: column; opacity: 0; transform: translateY(6%); transition: opacity .45s ease, transform .55s var(--ease); pointer-events: none; color: #111; }
+  #mem-share .ms-ov[data-v^="wa"] .ms-wa { opacity: 1; transform: none; pointer-events: auto; }
+  #mem-share .ms-wa-top { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px; background: #F6F5F2; border-bottom: 1px solid rgb(0 0 0 / .06); }
+  #mem-share .ms-wa-top .av { width: 34px; height: 34px; border-radius: 50%; background: #FFD9DB; display: grid; place-items: center; font-size: 13px; font-weight: 600; color: #8B3A2B; flex: none; }
+  #mem-share .ms-wa-top div { flex: 1; display: grid; line-height: 1.2; }
+  #mem-share .ms-wa-top b { font-size: 14px; font-weight: 600; }
+  #mem-share .ms-wa-top small { font-size: 11.5px; color: #667781; }
+  #mem-share .ms-wa-chat { flex: 1; position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding: 14px; overflow: hidden; }
+  #mem-share .ms-wa-chat .in { align-self: flex-start; max-width: 70%; padding: 7px 10px; border-radius: 10px 10px 10px 2px; background: #fff; font-size: 13px; line-height: 1.35; box-shadow: 0 1px 1px rgb(0 0 0 / .06); }
+  #mem-share .ms-wa-chat .in small { display: block; font-size: 10px; color: #667781; text-align: right; }
+  #mem-share .ms-wa-msg { align-self: flex-end; width: min(62%, 260px); padding: 4px; border-radius: 10px 10px 2px 10px; background: #D9FDD3; box-shadow: 0 1px 1px rgb(0 0 0 / .06);
+    opacity: 0; transform: translateY(30px) scale(.96); transform-origin: 100% 100%; transition: opacity .35s ease, transform .5s var(--ease); }
+  #mem-share .ms-ov[data-v="wa-sent"] .ms-wa-msg { opacity: 1; transform: none; }
+  #mem-share .ms-wa-msg .pic { position: relative; aspect-ratio: 4 / 3; border-radius: 7px; overflow: hidden; }
+  #mem-share .ms-wa-msg .pic :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #mem-share .ms-wa-msg p { margin: 5px 6px 2px; font-size: 13px; line-height: 1.35; }
+  #mem-share .ms-wa-msg small { display: flex; justify-content: flex-end; align-items: center; gap: 3px; margin: 0 6px 2px; font-size: 10px; color: #667781; }
+  #mem-share .ms-wa-msg small svg { width: 15px; height: 15px; color: #8696A0; transition: color .3s ease .9s; }
+  #mem-share .ms-ov[data-v="wa-sent"] .ms-wa-msg small svg { color: #53BDEB; }
+  /* the compose card before sending */
+  #mem-share .ms-wa-comp { position: absolute; inset: 0; display: grid; grid-template-rows: 1fr auto; background: #0b0b0c; transition: opacity .35s ease, transform .45s var(--ease); }
+  #mem-share .ms-ov[data-v="wa-sent"] .ms-wa-comp { opacity: 0; transform: translateY(8%); pointer-events: none; }
+  #mem-share .ms-wa-comp .pv { position: relative; margin: 14px 14px 0; border-radius: 14px; overflow: hidden; }
+  #mem-share .ms-wa-comp .pv :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #mem-share .ms-wa-comp .pv span { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: rgb(0 0 0 / .45); color: #fff; font-size: 11.5px; }
+  #mem-share .ms-wa-bar { display: flex; align-items: center; gap: 8px; padding: 12px 14px 14px; }
+  #mem-share .ms-wa-bar p { flex: 1; margin: 0; padding: 10px 14px; border-radius: 999px; background: #1F2C33; color: #E9EDEF; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #mem-share .ms-wa-bar button { width: 44px; height: 44px; border: 0; border-radius: 50%; background: #25B862; color: #fff; display: grid; place-items: center; cursor: pointer; flex: none; padding: 0; }
+  #mem-share .ms-wa-bar button svg { width: 20px; height: 20px; margin-left: 2px; }
+  #mem-share .ms-wa-bar button.close { background: rgb(255 255 255 / .12); }
+  #mem-share .ms-wa-bar button.close svg { width: 13px; height: 13px; margin: 0; }
+  #mem-share .ms-wa-to { position: absolute; left: 24px; bottom: 74px; padding: 5px 10px; border-radius: 999px; background: rgb(255 255 255 / .14); color: #fff; font-size: 11.5px; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+
+  /* confirmation (both) */
+  #mem-share .ms-toast { position: absolute; z-index: 5; left: 50%; bottom: 7%; translate: -50% 16px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px 10px 10px; border-radius: 999px;
+    background: #fff; color: #111; font-size: 14px; font-weight: 500; white-space: nowrap; box-shadow: 0 14px 36px rgb(0 0 0 / .28); opacity: 0; pointer-events: none; transition: opacity .35s ease, translate .45s var(--ease); }
+  #mem-share .ms-toast .ms-dm { margin-left: 2px; padding: 2px 7px; border-radius: 999px; background: #F3ECDF; color: #8a7d72; font-size: 11px; font-weight: 500; }
+  #mem-share .ms-toast i { width: 24px; height: 24px; border-radius: 50%; background: #0A9D58; color: #fff; display: grid; place-items: center; }
+  #mem-share .ms-toast i svg { width: 14px; height: 14px; }
+  #mem-share .ms-ov:is([data-v="ig-done"], [data-v="wa-sent"].ms-ok) .ms-toast { opacity: 1; translate: -50% 0; }
+
+  /* (v4) the full-stage overlay now serves the WhatsApp journey only, as it did before; Instagram plays inside the card */
+  /* ---- (Nov 25 v4) the share journey plays inside the chosen card: it grows a little and comes forward, the other two stay in view ---- */
+  #mem-share .ms-stage.ms-xing .ms-card[data-slot="1"] { --tx: 36%; --rot: 8deg; --sc: .84; filter: brightness(.86); }
+  #mem-share .ms-stage.ms-xing .ms-card[data-slot="2"] { --tx: -36%; --rot: -8deg; --sc: .84; filter: brightness(.86); }
+  #mem-share .ms-card[data-slot="0"].ms-x { --sc: 1.12; z-index: 4; box-shadow: 0 6px 14px rgb(40 20 5 / .12), 0 46px 90px -30px rgb(40 20 5 / .55); }
+  #mem-share .ms-card.ms-x .ms-sh { opacity: 0; pointer-events: none; transition-delay: 0s; }
+  #mem-share .ms-card.ms-x[data-mode] .ms-sh, #mem-share .ms-card[data-mode] figcaption { opacity: 0; transition: opacity .25s ease; }
+  #mem-share .ms-card.ms-x:not([data-mode]) .ms-sh { opacity: 1; pointer-events: auto; }
+  #mem-share .ms-lay { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+  #mem-share .ms-lay > * { opacity: 0; transition: opacity .3s ease, transform .4s var(--ease); }
+  /* Instagram Story: the memory itself, with a thin progress bar and "Your story" */
+  #mem-share .ms-lig { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(0 0 0 / .4), rgb(0 0 0 / 0) 26%); }
+  #mem-share .ms-card[data-mode="ig"] .ms-lig { opacity: 1; }
+  #mem-share .ms-lig .bars { position: absolute; left: 4%; right: 4%; top: 3.2%; display: flex; gap: 4px; }
+  #mem-share .ms-lig .bars i { flex: 1; height: 2.5px; border-radius: 2px; background: rgb(255 255 255 / .38); overflow: hidden; }
+  #mem-share .ms-lig .bars b { display: block; height: 100%; background: #fff; transform-origin: 0 50%; transform: scaleX(0); }
+  #mem-share .ms-lig .bars i:first-child b { transform: scaleX(1); }
+  #mem-share .ms-card[data-mode="ig"] .ms-lig .bars i:last-child b { animation: ms-bar 2.4s linear .1s forwards; }
+  @keyframes ms-bar { to { transform: scaleX(1); } }
+  #mem-share .ms-lig .who { position: absolute; left: 4%; top: calc(3.2% + 12px); display: flex; align-items: center; gap: 8px; color: #fff; font-size: 12.5px; font-weight: 600; }
+  #mem-share .ms-lig .who i { width: 24px; height: 24px; border-radius: 50%; background: #FF6400; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+  #mem-share .ms-lig .who i svg { width: 60%; height: 60%; }
+  #mem-share .ms-lig .who small { font-weight: 400; opacity: .75; }
+  /* WhatsApp: a chat header on the memory and the sent message with its ticks */
+  #mem-share .ms-lwa { position: absolute; inset: 0; color: #111; }
+  #mem-share .ms-card[data-mode="wa"] .ms-lwa { opacity: 1; }
+  #mem-share .ms-lwa .hd { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: rgb(255 255 255 / .94);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transform: translateY(-100%); transition: transform .45s var(--ease); }
+  #mem-share .ms-card[data-mode="wa"] .ms-lwa .hd { transform: none; }
+  #mem-share .ms-lwa .hd i { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #25D366; display: grid; place-items: center; color: #fff; }
+  #mem-share .ms-lwa .hd i svg { width: 62%; height: 62%; }
+  #mem-share .ms-lwa .hd span { display: grid; line-height: 1.2; }
+  #mem-share .ms-lwa .hd b { font-size: 13.5px; font-weight: 600; }
+  #mem-share .ms-lwa .hd small { font-size: 11px; color: #667781; }
+  #mem-share .ms-lwa .msg { position: absolute; right: 5%; bottom: 6%; max-width: 72%; padding: 7px 10px 5px; border-radius: 12px 12px 3px 12px; background: #D9FDD3; box-shadow: 0 2px 6px rgb(0 0 0 / .18);
+    font-size: 13px; line-height: 1.3; opacity: 0; transform: translateY(14px) scale(.95); transform-origin: 100% 100%; transition: opacity .3s ease .25s, transform .45s var(--ease) .25s; }
+  #mem-share .ms-card[data-mode="wa"] .ms-lwa .msg { opacity: 1; transform: none; }
+  #mem-share .ms-lwa .msg small { display: flex; justify-content: flex-end; align-items: center; gap: 3px; margin-top: 2px; font-size: 10px; color: #667781; }
+  #mem-share .ms-lwa .msg small svg { width: 15px; height: 15px; color: #53BDEB; }
+  /* the confirmation, small, at the foot of the card */
+  #mem-share .ms-done { position: absolute; left: 50%; bottom: 5%; translate: -50% 10px; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px;
+    background: #fff; color: #111; font-size: 13px; font-weight: 500; white-space: nowrap; box-shadow: 0 12px 30px -10px rgb(0 0 0 / .35); }
+  #mem-share .ms-card.ms-ok .ms-done { opacity: 1; translate: -50% 0; }
+  #mem-share .ms-card.ms-ok .ms-lwa .msg { opacity: 0; }
+  #mem-share .ms-done i { width: 22px; height: 22px; border-radius: 50%; background: #0A9D58; color: #fff; display: grid; place-items: center; }
+  #mem-share .ms-done i svg { width: 13px; height: 13px; }
+  #mem-share .ms-done em { font-style: normal; margin-left: 2px; padding: 2px 7px; border-radius: 999px; background: #F3ECDF; color: #8a7d72; font-size: 10.5px; }
+
+  @media (max-width: 1023px) { #mem-share { padding: 88px 0; --pad-x: 40px; } #mem-share .ms-in { gap: 40px; } }
+  @media (max-width: 860px) {
+    #mem-share .ms-in { grid-template-columns: 1fr; gap: 32px; }
+    #mem-share h2 { max-width: 15ch; }
+    #mem-share .ms-stage { max-width: 520px; width: 100%; }
+  }
+  @media (max-width: 639px) {
+    #mem-share { padding: 72px 0; --pad-x: 16px; }
+    #mem-share .ms-card { width: 58%; }
+    #mem-share .ms-lwa .hd { padding: 9px 10px; } #mem-share .ms-lwa .msg, #mem-share .ms-done { font-size: 12px; }
+    #mem-share .ms-ov { inset: -1%; }
+    #mem-share .ms-pop { min-width: 164px; }
+    #mem-share .ms-po { font-size: 14.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #mem-share .ms-card, #mem-share .ms-pop, #mem-share .ms-lay > *, #mem-share .ms-lwa .hd, #mem-share .ms-lwa .msg { transition-duration: .01s !important; }
+    #mem-share .ms-card, #mem-share .ms-card.ms-leave { animation: none; }
+  }
+  /* Dec 2 (comment): the WhatsApp screens at about the size of a memory card (a little wider), centred over the cards, and the
+     first screen (the photo about to be sent) on a light background like the chat that follows. Flow, timing and text unchanged. */
+  /* Dec 2 (comment 2): exactly the size, shape, corners, shadow and place of the selected memory card in the Instagram share
+     (the card is 56% of the stage, grown to 1.12; the overlay is 104% of the stage), and no grey wash behind it */
+  #mem-share .ms-wa { inset: auto; left: 50%; top: 50%; width: calc(56% * 1.12 / 1.04); height: auto; aspect-ratio: 4 / 5; translate: -50% -50%;
+    border-radius: calc(clamp(20px, 2vw, 30px) * 1.12); overflow: hidden; box-shadow: 0 4px 10px rgb(40 20 5 / .1), 0 40px 80px -26px rgb(40 20 5 / .5); }
+  #mem-share .ms-ov .ms-dim { display: none; }
+  #mem-share .ms-wa-comp { background: #F6F5F2; }
+  #mem-share .ms-wa-bar p { background: #ffffff; color: #111111; box-shadow: inset 0 0 0 1px rgb(17 17 17 / .08); }
+  #mem-share .ms-wa-bar button.close { background: rgb(17 17 17 / .06); color: #111111; }
+
+/* ===== Business: the shop card's Ask alaro story, ported from the reference site ===== */
+  /* Dec 9 (comment): the shop card's Ask alaro story, built from the kids and pets cards' parts */
+  /* the question bubble in the brand's warm brown (the café attendance colour), a sibling of the Kids and Pets bubbles */
+  .slide.k-shop .kf-q { background: #69352E !important; color: #ffffff !important; }
+  /* the chosen clip's time, on the footage once it opens */
+  .slide.k-shop .ks-clip { position: absolute; z-index: 8; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 999px;
+    background: rgb(17 17 17 / .62); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #ffffff; font-size: 13px; font-weight: 500; line-height: 1.2; white-space: nowrap;
+    opacity: 0; transform: translateY(-6px); transition: opacity .4s ease .35s, transform .5s ease .35s; pointer-events: none; }
+  .slide.k-shop .ks-clip i { width: 7px; height: 7px; border-radius: 50%; background: #FF424B; }
+  .slide.k-shop[data-sh="clip"] .ks-clip { opacity: 1; transform: none; }
+  .slide.k-shop .kf-qt { color: #ffffff; }
+  .slide.k-shop .kf-ring, .slide.k-shop .lens-rings { display: none !important; }
+  /* results: the beige panel stays, with the alert centred on it (question, then thinking, then this, then the footage) */
+  .slide.k-shop .ks-res { position: absolute; inset: 0; z-index: 7; display: grid; place-items: center; box-sizing: border-box; padding: 6%;
+    background: #F3ECDF; opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+  .slide.k-shop:is([data-sh="res"], [data-sh="cur"], [data-sh="click"]) .ks-res { opacity: 1; }
+  .slide.k-shop .ks-card { width: min(420px, 100%); box-sizing: border-box; padding: 16px; border-radius: 22px; background: #ffffff; color: #111111;
+    box-shadow: 0 18px 40px -22px rgb(30 14 2 / .45); opacity: 0; transform: translateY(14px) scale(.96);
+    transition: opacity .45s ease .15s, transform .6s cubic-bezier(.2, 1.2, .35, 1) .15s; }
+  .slide.k-shop:is([data-sh="res"], [data-sh="cur"], [data-sh="click"]) .ks-card { opacity: 1; transform: none; }
+  .slide.k-shop .ks-nh { display: flex; gap: 12px; align-items: flex-start; }
+  .slide.k-shop .ks-ic { flex: none; display: block; width: 34px; height: 34px; }
+  .slide.k-shop .ks-ic .ai-b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 30%; background: var(--c); box-shadow: inset 0 0 8px rgb(255 255 255 / .45); }
+  .slide.k-shop .ks-ic svg { width: 70%; height: 70%; }
+  .slide.k-shop .ks-meta { margin: 0; display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .slide.k-shop .ks-meta small { font-size: 12px; font-weight: 400; color: #85827a; }
+  .slide.k-shop .ks-ans { margin: 3px 0 0; font-size: 15px; font-weight: 500; line-height: 1.3; letter-spacing: -0.01em; }
+  .slide.k-shop .ks-ths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .slide.k-shop .ks-th { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: #e9e2d6; transition: transform .2s ease, box-shadow .25s ease; }
+  .slide.k-shop .ks-th img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; display: block; }
+  .slide.k-shop .ks-th small { position: absolute; left: 6px; bottom: 6px; padding: 1px 7px; border-radius: 999px; background: rgb(17 17 17 / .62); color: #ffffff;
+    font-size: 11px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+  .slide.k-shop:is([data-sh="click"], [data-sh="clip"]) .ks-th:first-child { box-shadow: 0 0 0 2px #FF6400; }
+  .slide.k-shop[data-sh="click"] .ks-th:first-child { transform: scale(.94); }
+  @media (max-width: 520px) { .slide.k-shop .ks-card { padding: 12px; border-radius: 18px; } .slide.k-shop .ks-ans { font-size: 14px; } .slide.k-shop .ks-th small { font-size: 10px; padding: 1px 5px; } }
+  /* the cursor, as on the Memories card */
+  .slide .kf-cur { position: absolute; z-index: 9; left: 84%; top: 88%; width: 26px; height: 26px; pointer-events: none; opacity: 0;
+    transition: left .95s cubic-bezier(.45, .05, .2, 1), top .95s cubic-bezier(.45, .05, .2, 1), opacity .3s ease; }
+  .slide .kf-cur svg { display: block; width: 100%; height: 100%; fill: #111111; stroke: #ffffff; stroke-width: 1.4; stroke-linejoin: round;
+    filter: drop-shadow(0 2px 4px rgb(0 0 0 / .3)); transition: transform .15s ease; transform-origin: 25% 15%; }
+  .slide.k-shop:is([data-sh="cur"], [data-sh="click"]) .kf-cur { opacity: 1; }
+  .slide.k-shop[data-sh="click"] .kf-cur svg { transform: scale(.82); }
+  /* after the click the results panel clears away and the shop footage is left clear (no alert over it) */
+  .slide.k-shop .kf-note { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { .slide .kf-cur { display: none; } }
+/* our card's text column is a little narrower than the reference's: let the shop title use the column's right padding so it sits on two lines */
+@media (min-width: 1024px) { .slide.k-shop .cap h3 { margin-right: -24px; } }

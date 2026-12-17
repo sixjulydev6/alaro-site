@@ -20,11 +20,8 @@ export default function initPick(dom: DomScope) {
   const SETS = {
     family: [{
       title: 'Not worth a call? Just say it.',
-      body: 'Say it into the alaro app and your voice plays from the camera at home. They can talk right back.',
+      body: 'Speak into the app and your voice plays from the camera at home. Whoever\u2019s there hears you and can answer back.',
       panels: [['talkL', '62% 40%'], ['talkR', '62% 50%']],
-      fx: 'talk',
-      chip: 'Playing on Bedroom camera \u00b7 Live',
-      pc: '#FF6400',
       flow: {
         kind: 'talk',
         title: 'Not worth a call? Just say it.',
@@ -32,9 +29,11 @@ export default function initPick(dom: DomScope) {
         sidePos: '62% 40%',
         img: 'talkR',
         pos: '62% 50%',
-        cam: [0.625, 0.59],
-        chip: 'Playing on Bedroom camera',
-        say: 'Hi Papa, don\u2019t forget your evening medicine!'
+        cam: [0.339, 0.567],
+        chip: 'Playing on Kitchen camera',
+        say: 'Dadi, guests are coming at 5. Dinner bana lena',
+        reply: 'Ji, theek hai.',
+        replyAt: [0.635, 0.285]
       }
     }, {
       title: 'Check in on your grandparents.',
@@ -85,19 +84,48 @@ export default function initPick(dom: DomScope) {
       chip: 'Cat napping on the sofa \u00b7 3.30 PM',
       pc: '#FFD034',
       flow: {
-        kind: 'video',
-        src: "/videos/pet-follow.mp4",
+        q: 'When did Bruno wake up? What\u2019s he been up to?',
+        think: 'Checking for moments with Bruno',
+        place: 'Living room',
+        ago: '3:45 PM',
+        answer: 'At 2:40 PM. He\u2019s been playing since 3:05 PM.',
+        img: 'pet1',
         pos: '50% 28%',
+        vid: '/videos/pet-follow.mp4',
+        nat: [560, 752],
+        th: 'blank',
+        thPos: '50% 50%',
+        acc: 'pet',
+        body1: 'Alaro learns what your pet looks like, so it knows your dog from the neighbour\u2019s dog, a stray or any other animal. It tells you when yours wakes up, plays or naps.',
+        body2: '',
+        /* where Bruno is in the film (share of its width and height), every 0.25s of its 4.4s loop */
+        track: [[0.3, 0.41], [0.32, 0.34], [0.35, 0.38], [0.34, 0.37], [0.33, 0.35], [0.32, 0.35], [0.38, 0.32], [0.44, 0.32], [0.49, 0.31], [0.49, 0.3], [0.53, 0.3], [0.54, 0.31], [0.55, 0.32], [0.53, 0.34], [0.56, 0.36], [0.57, 0.37], [0.57, 0.375], [0.57, 0.39]],
         chip: 'Following the pup around \u00b7 Live'
       }
     }],
     business: [{
-      title: 'Focus on selling. alaro keeps watch.',
-      body: 'alaro records everything in the background, so you can give every customer your full attention and enjoy a calmer day at the counter.',
+      title: 'You run the counter. Alaro watches the rest.',
+      body: 'Serve your customers while Alaro keeps watch over the rest of the shop. Something missing from a shelf? Ask who was there, and see the clips.',
       panels: [['shop', '50% 45%']],
       fx: 'rec',
       lens: [817 / 1563, 185 / 1006, 18 / 1563],
       chip: 'Recording all day',
+      /* the kids and pets Ask alaro story for the shop: the question, the thinking state, an alert with three clips,
+         then a cursor picks the first clip (2:18 PM) and the shop footage comes back up, clear */
+      flow: {
+        q: 'Who was in the shop wearing a blue shirt and long hair between 2 and 5 PM?',
+        think: 'Checking the shop\u2019s clips from 2 to 5 PM',
+        place: 'Shop floor',
+        ago: 'Today, 2\u20135 PM',
+        answer: '3 people found. Tap to see each clip.',
+        img: 'shop',
+        pos: '50% 45%',
+        acc: 'shop',
+        /* each clip: its time, where its frame sits in the shop photo, how close it is (1 = the whole frame), its own picture */
+        clips: [['2:18 PM', '50% 45%', 1], ['3:40 PM', '50% 45%', 1, '/images/shop-clip-340.webp'], ['4:52 PM', '50% 45%', 1, '/images/shop-clip-452.webp']],
+        body1: 'Serve your customers while Alaro keeps watch over the rest of the shop. Something missing from a shelf? Ask who was there, and see the clips.',
+        body2: ''
+      },
       pc: '#FF424B'
     }, {
       title: 'Team’s attendance, with a single click.',
@@ -147,10 +175,10 @@ export default function initPick(dom: DomScope) {
     cafe: [1254, 1254],
     godown: [1498, 1050],
     talkL: [1200, 800],
-    talkR: [1774, 887]
+    talkR: [1688, 932]
   };
   IMG.talkL = '/images/ta-lady.jpg';
-  IMG.talkR = '/images/ta-cam.jpg';
+  IMG.talkR = '/images/ta-cam-kitchen.jpg';
   IMG.godown = "/images/godown-deliveries-clean.png"; /* the loading dock: deliveries coming in (no camera in the picture) */
   IMG.cafe = "/images/uc-staff-cafe-2.png"; /* the For Business attendance café, reused as is */
   const SEND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
@@ -201,9 +229,14 @@ export default function initPick(dom: DomScope) {
     kfTimers.forEach(dom.clearTimeout);
     kfTimers = [];
     document.querySelectorAll('.slide.kflow').forEach(f => {
-      if (f !== fig) f.dataset.st = f.classList.contains('kask') ? 'ask' : 'idle';
+      if (f !== fig) {
+        f.dataset.st = f.classList.contains('kask') ? 'ask' : 'idle';
+        f.querySelectorAll('.ta-l, .ta-say, .ta-rep').forEach(x => {
+          x.dataset.st = 'idle';
+        });
+      }
     });
-    document.querySelectorAll('.slide.kvideo video').forEach(v => {
+    document.querySelectorAll('.slide.kvideo video, .slide.k-pet .kf-vid').forEach(v => {
       if (!fig || !fig.contains(v)) v.pause();
     });
     if (!fig || !fig.classList.contains('kflow')) return;
@@ -218,31 +251,50 @@ export default function initPick(dom: DomScope) {
       return;
     }
     if (fig.classList.contains('ktalk')) {
-      /* she speaks: the words land one by one at the camera while it plays her voice, then it settles and loops */
-      const ws = [...fig.querySelectorAll('.kt-t > span')];
+      /* two-way audio: her words appear at the camera one by one while her voice plays there,
+         the message clears, then the reply comes back through the kitchen camera, and it starts again */
+      const l = fig.querySelector('.ta-l'),
+        say = fig.querySelector('.ta-say'),
+        t = say.querySelector('.ta-say-t'),
+        words = say.dataset.t.split(' ');
+      const rep = fig.querySelector('.ta-rep');
+      const set = st => {
+        fig.dataset.st = st;
+        l.dataset.st = st;
+        say.dataset.st = st;
+        if (rep) rep.dataset.st = st === 'out' ? 'out' : 'idle';
+      };
+      const reply = () => {
+        if (rep) rep.dataset.st = 'on';
+      };
+      t.innerHTML = words.map(w => '<span>' + w + '</span>').join(' ');
+      kfTalkPlace(fig);
       if (reduce.matches) {
-        ws.forEach(w => w.classList.add('on'));
-        fig.dataset.st = 'said';
+        t.querySelectorAll('span').forEach(w => w.classList.add('on'));
+        set('said');
+        say.dataset.st = 'out';
+        reply();
         return;
       }
-      ws.forEach(w => w.classList.remove('on'));
-      fig.dataset.st = 'idle';
-      let t = 700;
-      at(t, () => {
-        fig.dataset.st = 'talk';
+      set('idle');
+      let ms = 700;
+      at(ms, () => set('talk'));
+      ms += 250;
+      [...t.children].forEach((w, k) => {
+        ms += 170 + k % 3 * 30;
+        at(ms, () => w.classList.add('on'));
       });
-      t += 250;
-      ws.forEach((w, i) => {
-        at(t, () => w.classList.add('on'));
-        t += 170 + i % 3 * 30;
+      ms += 900;
+      at(ms, () => set('said'));
+      /* the message clears first, then her reply comes back, so the two are never up together */
+      at(ms + 1800, () => {
+        say.dataset.st = 'out';
       });
-      at(t + 900, () => {
-        fig.dataset.st = 'said';
-      });
-      at(t + 900 + 2200, () => {
-        fig.dataset.st = 'out';
-      });
-      at(t + 900 + 2200 + 700, () => {
+      at(ms + 2400, reply);
+      ms += 4900;
+      at(ms, () => set('out'));
+      ms += 900;
+      at(ms, () => {
         if (fig.classList.contains('active')) kfRun(fig);
       });
       return;
@@ -265,8 +317,21 @@ export default function initPick(dom: DomScope) {
       });
       return;
     }
+    fig.dataset.sh = '';
     const qt = fig.querySelector('.kf-qt'),
       full = qt.dataset.q;
+    /* pets: the same story as the kids card, with Bruno's film playing from the start under the question */
+    const pv = fig.classList.contains('k-pet') ? fig.querySelector('.kf-vid') : null;
+    if (pv) {
+      kfPetTrack(fig);
+      if (window.__kfMid && !reduce.matches) {
+        try {
+          pv.currentTime = 0;
+        } catch (e) {}
+        const pr = pv.play();
+        if (pr && pr.catch) pr.catch(() => {});
+      }
+    }
     if (reduce.matches) {
       qt.textContent = full;
       fig.dataset.st = 'done';
@@ -292,11 +357,192 @@ export default function initPick(dom: DomScope) {
     at(typed + 650 + 2600, () => {
       fig.dataset.st = 'done';
     });
+    /* shop: once the three clips are up, the cursor comes in, clicks the first (2:18 PM), the alert clears and the footage stays */
+    if (fig.classList.contains('k-shop')) {
+      const t0 = typed + 650 + 2600;
+      at(t0, () => kfShopCursor(fig, 'res'));
+      at(t0 + 1700, () => kfShopCursor(fig, 'in'));
+      at(t0 + 2000, () => kfShopCursor(fig, 'aim'));
+      at(t0 + 3100, () => {
+        fig.dataset.sh = 'click';
+      });
+      at(t0 + 3550, () => {
+        fig.dataset.sh = 'clip';
+      });
+      at(t0 + 9000, () => {
+        if (fig.classList.contains('active')) kfRun(fig);
+      });
+      return;
+    }
     at(typed + 650 + 2600 + 7000, () => {
       if (fig.classList.contains('active')) kfRun(fig);
     });
   }
   window.__kfRun = f => kfRun(f);
+  /* the shop's results: an Alaro alert, centred on the same beige panel as the question, with its three clips */
+  function ksRes(F) {
+    return `<div class="ks-res" aria-hidden="true"><div class="ks-card"><div class="ks-nh"><i class="ks-ic">${aiIcon('#FF6400')}</i><div><p class="ks-meta"><span>${F.place}</span><small>${F.ago}</small></p><p class="ks-ans">${F.answer}</p></div></div>` + `<div class="ks-ths">${F.clips.map(([t, p, z, src]) => `<span class="ks-th"><img alt="" src="${src || IMG[F.img]}" style="object-position:${p}${z > 1 ? `;transform:scale(${z});transform-origin:${p}` : ''}"><small>${t}</small></span>`).join('')}</div></div></div>`;
+  }
+  /* shop: the cursor starts at the lower right of the photo, then glides to the first clip's thumbnail */
+  function kfShopCursor(fig, step) {
+    if (step === 'res') {
+      /* the results panel takes the question panel's own beige, so the two read as one panel */
+      const cv = fig.querySelector('.kf-cover'),
+        r = fig.querySelector('.ks-res');
+      if (cv && r) {
+        const cs = getComputedStyle(cv);
+        if (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || cs.backgroundImage !== 'none') {
+          r.style.backgroundColor = cs.backgroundColor;
+          r.style.backgroundImage = cs.backgroundImage;
+        }
+      }
+      fig.dataset.sh = 'res';
+      return;
+    }
+    const c = fig.querySelector('.kf-cur'),
+      p = c && c.parentElement,
+      th = fig.querySelector('.ks-th');
+    if (!c || !th || !p.clientWidth) return;
+    if (step === 'in') {
+      c.style.transition = 'none';
+      c.style.left = p.clientWidth * .84 + 'px';
+      c.style.top = p.clientHeight * .88 + 'px';
+      void c.offsetWidth;
+      c.style.transition = '';
+      fig.dataset.sh = 'cur';
+      return;
+    }
+    const r = th.getBoundingClientRect(),
+      b = p.getBoundingClientRect(),
+      sc = b.width / p.clientWidth || 1;
+    c.style.left = (r.left - b.left + r.width * .5) / sc - c.offsetWidth * 5 / 24 + 'px';
+    c.style.top = (r.top - b.top + r.height * .5) / sc - c.offsetHeight * 3 / 24 + 'px';
+  }
+  /* pets: the highlight follows Bruno round the room, keyed to the film's own clock (one point every 0.25s) */
+  function kfPetTrack(fig) {
+    if (fig.__pt) return;
+    fig.__pt = 1;
+    const d = SETS.family.find(x => x.flow && x.flow.acc === 'pet');
+    if (!d) return;
+    const v = fig.querySelector('.kf-vid'),
+      r = fig.querySelector('.kf-ring'),
+      p = fig.querySelector('.panel'),
+      K = d.flow.track,
+      [iw, ih] = d.flow.nat,
+      ti = fig.querySelector('.kf-th img');
+    const [px, py] = d.flow.pos.split(' ').map(s => parseFloat(s) / 100);
+    /* the time of the frame on screen, so the highlight stays on him when the film loops */
+    let mt = -1;
+    if (v.requestVideoFrameCallback) {
+      const cb = (now, m) => {
+        mt = m.mediaTime;
+        if (fig.isConnected) v.requestVideoFrameCallback(cb);
+      };
+      v.requestVideoFrameCallback(cb);
+    }
+    const step = () => {
+      if (!fig.isConnected) return;
+      const W = p.clientWidth,
+        H = p.clientHeight;
+      if (W && fig.classList.contains('active')) {
+        const s = Math.max(W / iw, H / ih),
+          dw = iw * s,
+          dh = ih * s,
+          ox = (W - dw) * px,
+          oy = (H - dh) * py;
+        const t = Math.max(0, (mt >= 0 ? mt : v.currentTime || 0) / .25),
+          i = Math.min(K.length - 1, Math.floor(t)),
+          j = Math.min(K.length - 1, i + 1),
+          f = t - i;
+        const x = K[i][0] + (K[j][0] - K[i][0]) * f,
+          y = K[i][1] + (K[j][1] - K[i][1]) * f,
+          bw = .34 * dw,
+          bh = .27 * dh;
+        Object.assign(r.style, {
+          left: ox + x * dw - bw / 2 + 'px',
+          top: oy + y * dh - bh / 2 + 'px',
+          width: bw + 'px',
+          height: bh + 'px'
+        });
+      }
+      /* the moment's thumbnail is Bruno himself, taken from the film once it reaches him (about 3s in) */
+      if (!fig.__th && ti && v.readyState >= 2 && v.currentTime >= 2.9) {
+        try {
+          const c = document.createElement('canvas');
+          c.width = 300;
+          c.height = 182;
+          c.getContext('2d').drawImage(v, .57 * iw - 150, .36 * ih - 91, 300, 182, 0, 0, 300, 182);
+          ti.src = c.toDataURL('image/jpeg', .82);
+        } catch (e) {}
+        fig.__th = 1;
+      }
+      dom.requestAnimationFrame(step);
+    };
+    dom.requestAnimationFrame(step);
+  }
+  /* two-way audio card: the camera's ripples, the spoken line and the reply sit on the kitchen photo, whatever the card's shape */
+  function kfTalkPlace(s) {
+    const d = SETS.family.find(x => x.flow && x.flow.kind === 'talk');
+    if (!d || !s.classList.contains('ktalk')) return;
+    const p = [...s.querySelectorAll('.panel')].pop();
+    if (!p.clientWidth) return;
+    const b = coverBox(p, d.flow.img, d.flow.pos, [d.flow.cam[0], d.flow.cam[1], d.flow.cam[0], d.flow.cam[1]]);
+    p.style.setProperty('--q', p.clientWidth / 640 + 'px');
+    p.style.setProperty('--cx', b.x + 'px');
+    p.style.setProperty('--cy', b.y + 'px');
+    /* the reply sits just right of the cooking woman's face, its pointer towards her, kept inside the photo */
+    const rep = p.querySelector('.ta-rep'),
+      ra = d.flow.replyAt;
+    if (rep && ra) {
+      const rb = coverBox(p, d.flow.img, d.flow.pos, [ra[0], ra[1], ra[0], ra[1]]),
+        rw = rep.offsetWidth,
+        rh = rep.offsetHeight,
+        pad = 12;
+      rep.style.left = Math.max(pad, Math.min(p.clientWidth - rw - pad, rb.x + 14)) + 'px';
+      rep.style.top = Math.max(rh / 2 + pad, Math.min(p.clientHeight - rh / 2 - pad, rb.y)) + 'px';
+    }
+    const say = p.querySelector('.ta-say');
+    if (!say) return;
+    const w = say.offsetWidth,
+      pad = 12,
+      left = Math.max(w / 2 + pad, Math.min(p.clientWidth - w / 2 - pad, b.x));
+    say.style.left = left + 'px';
+    say.style.setProperty('--dx', b.x - left + 'px');
+  }
+  /* the pets card's blue question bubble fits the whole question: one line where there is room, else two balanced lines */
+  function kfFitQ(q) {
+    const qt = q.querySelector('.kf-qt');
+    if (!qt || !q.offsetWidth) return;
+    q.removeAttribute('style');
+    qt.removeAttribute('style');
+    const box = q.parentElement,
+      typed = qt.textContent,
+      full = qt.dataset.q || typed;
+    const W = box.clientWidth;
+    if (!W) return;
+    const avail = Math.min(W - 32, W * .9);
+    qt.textContent = full;
+    Object.assign(qt.style, { whiteSpace: 'nowrap', overflow: 'visible', textOverflow: 'clip' });
+    q.style.width = 'max-content';
+    q.style.maxWidth = 'none';
+    const need = q.offsetWidth + 1;
+    if (need <= avail) {
+      q.style.width = need + 'px';
+    } else {
+      const lh = parseFloat(getComputedStyle(qt).lineHeight) || qt.getBoundingClientRect().height;
+      /* keep the one-line bubble's own padding (measured on the full question it would already be two lines tall) */
+      const padY = parseFloat(getComputedStyle(q).paddingTop) || 0;
+      Object.assign(qt.style, { whiteSpace: 'normal', textWrap: 'balance', overflowWrap: 'normal' });
+      Object.assign(q.style, { width: Math.floor(avail) + 'px', height: 'auto', paddingTop: padY + 'px', paddingBottom: padY + 'px', whiteSpace: 'normal' });
+      q.style.minHeight = q.offsetHeight + 'px';
+    }
+    qt.textContent = typed;
+  }
+  let fitT = 0;
+  const fitPetQ = () => {
+    dom.clearTimeout(fitT);
+    fitT = dom.setTimeout(() => track.querySelectorAll('.slide.k-pet .kf-q, .slide.k-shop .kf-q').forEach(kfFitQ), 80);
+  };
   function build(set) {
     data = SETS[set];
     if (set === 'family' && kfOn()) {
@@ -320,6 +566,7 @@ export default function initPick(dom: DomScope) {
       const kf = d.flow && kfOn(),
         kind = kf ? d.flow.kind || 'ask' : '';
       if (kf) fig.classList.add('kflow', 'k' + kind);
+      if (kf && d.flow.acc) fig.classList.add('k-' + d.flow.acc);
       const pList = !kf ? d.panels : kind === 'kept' || kind === 'talk' ? [[d.flow.side, d.flow.sidePos], [d.flow.img, d.flow.pos]] : kind === 'video' ? [['__video', d.flow.pos]] : [[d.flow.img, d.flow.pos]];
       pList.forEach(([name, pos], i) => {
         const p = document.createElement('div');
@@ -340,13 +587,18 @@ export default function initPick(dom: DomScope) {
       } else if (kf && kind === 'talk') {
         const F = d.flow,
           bars = '<i></i><i></i><i></i><i></i><i></i>';
-        first.insertAdjacentHTML('beforeend', `<span class="kt-speak" aria-hidden="true">${bars}</span>`);
-        last.insertAdjacentHTML('beforeend', `<span class="kt-rip" aria-hidden="true"><i></i><i></i><i></i></span><span class="kt-chip" aria-hidden="true"><span class="kt-bars">${bars}</span>${F.chip}</span>` + `<div class="kt-say" aria-hidden="true"><i class="kt-ic">${aiIcon('#FF6400')}</i><span class="kt-t">${F.say.split(' ').map(w => '<span>' + w + '</span>').join(' ')}</span></div>`);
+        first.classList.add('ta-l');
+        first.dataset.st = 'idle';
+        first.insertAdjacentHTML('beforeend', `<span class="ta-speak" aria-hidden="true">${bars}</span>`);
+        last.classList.add('ta-r');
+        last.insertAdjacentHTML('beforeend', '<span class="ta-rip" aria-hidden="true"><i></i><i></i><i></i></span>' + `<span class="ta-chip" aria-hidden="true"><span class="ta-bars">${bars}</span>${F.chip}</span>` + `<div class="ta-say" data-st="idle" data-t="${F.say}" aria-hidden="true"><i class="ta-say-ic"><svg viewBox="0 0 24 24"><path d="M12.4424 6.10327C12.8174 9.16577 15.3174 11.6658 18.3799 12.0408C15.3174 12.4158 12.8174 14.9158 12.4424 17.9783C12.0674 14.9158 9.56738 12.4158 6.50488 12.0408C9.56738 11.6658 12.0674 9.16577 12.4424 6.10327Z" fill="#fff"/></svg></i><span class="ta-say-t"></span></div>`);
+        /* her reply comes back through the kitchen camera, as a second bubble beside the woman cooking */
+        if (F.reply) last.insertAdjacentHTML('beforeend', `<div class="ta-rep" data-st="idle" aria-hidden="true"><span class="ta-rep-t">${F.reply}</span></div>`);
         fig.dataset.st = 'idle';
       } else if (kf && kind === 'video') {} else if (kf) {
         const F = d.flow,
-          th = (u, im, pos) => `<span class="kf-th"><img alt="" src="${IMG[im]}" style="object-position:${pos}"></span>`;
-        first.insertAdjacentHTML('beforeend', `<video class="kf-vid" muted loop playsinline preload="auto" poster="/videos/kids-play.jpg" aria-hidden="true"><source src="/videos/kids-play.mp4" type="video/mp4"></video><span class="kf-ring" aria-hidden="true"></span>` + `<div class="kf-note" aria-hidden="true"><div class="kf-nh"><i class="kf-ic">${aiIcon('#FF6400')}</i><div><p class="kf-meta"><span>${F.place}</span><small>${F.ago}</small></p><p class="kf-ans">${F.answer}</p></div></div>` + `<div class="kf-ths">${th(0, 'kids1', '40% 40%')}</div></div>` + `<div class="kf-cover" aria-hidden="true"><div class="kf-q"><span class="kf-qt" data-q="${F.q}">${F.q}</span></div>` + `<div class="kf-think"><i class="kf-ic">${aiIcon('#FF6400')}</i><p>${F.think}</p></div></div>`);
+          th = (u, im, pos) => `<span class="kf-th"><img alt="" src="${im === 'blank' ? 'data:image/gif;base64,R0lGODlhAQABAAAAACw=' : IMG[im]}" style="object-position:${pos}"></span>`;
+        first.insertAdjacentHTML('beforeend', (F.acc === 'shop' ? `<span class="ks-clip" aria-hidden="true"><i></i>${F.clips[0][0]}</span>` + '<span class="kf-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L16 20l-2.6 1.2-3.5-7.6L5 18z"/></svg></span>' : `<video class="kf-vid" muted loop playsinline preload="auto"${F.vid ? ` style="object-position:${F.pos}"` : ' poster="/videos/kids-play.jpg"'} aria-hidden="true"><source src="${F.vid || '/videos/kids-play.mp4'}" type="video/mp4"></video>`) + `<span class="kf-ring" aria-hidden="true"></span>` + (F.acc === 'shop' ? ksRes(F) : `<div class="kf-note" aria-hidden="true"><div class="kf-nh"><i class="kf-ic">${aiIcon('#FF6400')}</i><div><p class="kf-meta"><span>${F.place}</span><small>${F.ago}</small></p><p class="kf-ans">${F.answer}</p></div></div>` + `<div class="kf-ths">${th(0, F.th || 'kids1', F.thPos || '40% 40%')}</div></div>`) + `<div class="kf-cover" aria-hidden="true"><div class="kf-q"><span class="kf-qt" data-q="${F.q}">${F.q}</span></div>` + `<div class="kf-think"><i class="kf-ic">${aiIcon('#FF6400')}</i><p>${F.think}</p></div></div>`);
         fig.dataset.st = 'ask';
       } else if (d.fx === 'highlight') {
         // A pill ring settles on the people, with the Orbit gradient creeping in from a thin white rim. The photo stays in colour.
@@ -443,6 +695,7 @@ export default function initPick(dom: DomScope) {
     if (s.classList.contains('kflow')) {
       chip.hidden = true;
       if (s.classList.contains('ktalk')) {
+        kfTalkPlace(s);
         const p = [...s.querySelectorAll('.panel')].pop(),
           c = coverBox(p, d.flow.img, d.flow.pos, [d.flow.cam[0], d.flow.cam[1], d.flow.cam[0], d.flow.cam[1]]);
         p.style.setProperty('--cx', c.x + 'px');
@@ -521,7 +774,10 @@ export default function initPick(dom: DomScope) {
       chip.style.cssText = `--c:${chip.dataset.c}; ` + (sw < 700 ? 'left:16px; top:72px' : 'right:clamp(86px, 8vw, 100px); bottom:calc(clamp(14px, 2vw, 26px) + 68px)');
     }
   }
-  const layoutAll = () => slides.forEach((_, i) => layout(i));
+  const layoutAll = () => {
+    slides.forEach((_, i) => layout(i));
+    fitPetQ();
+  };
   // The recording clock ticks on every slide that has one.
   const t0 = performance.now();
   const tickRec = () => document.querySelectorAll('.chip .t').forEach(t => {
@@ -610,6 +866,7 @@ export default function initPick(dom: DomScope) {
     });
   });
   build('family');
+  if (document.fonts) document.fonts.ready.then(fitPetQ);
   /* (from a later script) the kids story waits until the slides are in the middle of the screen: then the question types and the film plays from the start */
   (() => {
     const play = v => {

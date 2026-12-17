@@ -65,6 +65,7 @@ function moveSectionAfter(html: string, movingId: string, anchorId: string) {
 const HERO_SCENE_CONTROLS = `
     <div class="bh-scene-alt" aria-hidden="true">
       <div class="bh-alt-face"></div>
+      <div class="bh-alt-priya"></div>
       <div class="bh-alt-blocklist"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6" cy="5" r="2.2"></circle><path d="M2.5 13c.3-2.2 1.5-3.4 3.5-3.4 1 0 1.8.3 2.4.9M10 6l3.5 3.5m0-3.5L10 9.5"></path></svg>Blocklist</span><p>Someone on your blocklist just walked in.</p></div>
       <div class="bh-alt-footage"><span><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.3"></circle><path d="m10 10 3.5 3.5M5 6.8h3.6"></path></svg>Footage Search</span><p>Can you tell me who was at<br>the counter between 2–5 PM?</p></div>
       <div class="bh-alt-answer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.28 9.78L16.9 9.59 16.59 9.48 16.15 9.4 15.6 9.38 15.42 9.32 15.3 9.23 15.18 9.09 15.11 8.92 15.09 8.8 15.08 8.27 14.98 7.83 14.87 7.52 14.68 7.18 14.45 6.86 14.12 6.54 13.75 6.29 13.34 6.1 12.9 5.98 12.44 5.94 11.99 5.98 11.55 6.09 11.13 6.28 10.76 6.54 10.43 6.86 10.18 7.2 11.85 10.77 12.44 10.18 13.71 11.45ZM7.6 14.3L7.98 14.49 8.29 14.6 8.73 14.68 9.28 14.7 9.46 14.76 9.58 14.85 9.7 14.99 9.77 15.16 9.79 15.28 9.8 15.81 9.9 16.25 10.01 16.56 10.2 16.9 10.43 17.22 10.76 17.54 11.13 17.8 11.54 17.98 11.98 18.1 12.44 18.14 12.89 18.1 13.33 17.99 13.75 17.8 14.12 17.54 14.45 17.22 14.7 16.88 13.03 13.31 12.44 13.9 11.17 12.63Z" fill="#fff"/><path d="M9.79 8.82L9.76 8.97 9.69 9.11 9.59 9.23 9.43 9.33 9.25 9.38 8.74 9.4 8.35 9.47 7.92 9.61 7.52 9.83 7.21 10.08 6.94 10.36 6.72 10.68 6.54 11.03 6.4 11.46 6.34 11.91 6.36 12.37 6.41 12.63 6.47 12.87 6.65 13.29 6.9 13.68 7.21 14.01 7.6 14.3 11.17 12.63 10.58 12.04 11.85 10.77 10.18 7.2 9.99 7.58 9.86 7.95 9.8 8.34Z" fill="#fff" fill-opacity=".72"/></svg></i><span>Priya was at the counter between 2–5 PM.</span></div>
@@ -76,6 +77,13 @@ const HERO_SCENE_CONTROLS = `
     </div>`;
 
 const businessContent = moveSectionAfter(BUSINESS_A
+  .replace(/<div class="ua-say">[\s\S]*?<span class="ua-wave">[\s\S]*?<\/span><\/div>/, `<span class="ua-tag" aria-hidden="true"><i></i>Shop door · Today, 9:02 AM</span>
+<div class="ua-res" aria-hidden="true">
+<div class="ua-think"><i class="ua-tic"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="9"/><path d="M12.4424 6.10327C12.8174 9.16577 15.3174 11.6658 18.3799 12.0408C15.3174 12.4158 12.8174 14.9158 12.4424 17.9783C12.0674 14.9158 9.56738 12.4158 6.50488 12.0408C9.56738 11.6658 12.0674 9.16577 12.4424 6.10327Z" fill="#fff"/></svg></i><p>Finding the moment…</p></div>
+<div class="ua-card"><div class="ua-nh"><i class="ua-ic"><span class="ua-aib"><svg viewBox="0 0 24 24"><path d="M12.4424 6.10327C12.8174 9.16577 15.3174 11.6658 18.3799 12.0408C15.3174 12.4158 12.8174 14.9158 12.4424 17.9783C12.0674 14.9158 9.56738 12.4158 6.50488 12.0408C9.56738 11.6658 12.0674 9.16577 12.4424 6.10327Z" fill="#fff"/></svg></span></i><div><p class="ua-meta"><span>Shop door</span><small>Today, 9:02 AM</small></p><p class="ua-ans">Rajesh opened the shop at 9:02 AM today.</p></div></div><div class="ua-ths"><span class="ua-th"><img src="/images/uc-rajesh.jpg" alt="" decoding="async" style="object-position: 72% 42%"><small>9:02 AM</small></span></div></div>
+</div>
+<i class="ua-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.2v15.6c0 .5.6.8 1 .4l3.7-3.6 2.4 5.6c.2.4.6.5 1 .4l2-.9c.4-.2.5-.6.4-1l-2.4-5.5h5.2c.5 0 .8-.6.4-1L6.5 2.8c-.4-.4-1-.1-1 .4Z"/></svg></i>
+<div class="ua-say ua-type"><i class="ua-mic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></i><span class="ua-txt" data-q="When did Rajesh open the shop today?" data-q-hi="Rajesh ne aaj dukaan kab kholi?"></span><i class="ua-caret"></i></div>`)
   .replace('<section class="bh" id="top"', '<section class="bh bh-static" id="top"')
   .replace('src="/bz/hero-shop2.webp"', 'src="/bz/bh-slide-is-on.webp"')
   .replace(

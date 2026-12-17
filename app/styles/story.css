@@ -760,7 +760,7 @@
   .sto .as-feed.as-feed-still { aspect-ratio: 479 / 318; }
   .sto .as-feed-dim { position: absolute; z-index: 1; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
   .sto .as-feed[data-st="done"] .as-feed-dim { opacity: .12; }
-  .sto .as-feed-target { position: absolute; z-index: 2; left: 62%; top: 16%; width: 19%; height: 63%; border: 2px solid rgb(255 100 0 / .9); border-radius: 14px; box-sizing: border-box; pointer-events: none; opacity: 0;
+  .sto .as-feed-target { position: absolute; z-index: 2; left: 59.5%; top: 15%; width: 18%; height: 66%; border: 2px solid rgb(255 100 0 / .9); border-radius: 14px; box-sizing: border-box; pointer-events: none; opacity: 0;
     transform: scale(.9); filter: blur(6px); background: rgb(255 100 0 / .1); box-shadow: 0 0 16px 3px rgb(255 100 0 / .48), inset 0 0 18px rgb(255 100 0 / .18);
     transition: opacity .6s ease, transform 1s cubic-bezier(.2, .9, .25, 1.15), filter .8s ease; }
   .sto .as-feed[data-st="ring"] .as-feed-target { opacity: 1; transform: none; filter: none; }
@@ -1317,3 +1317,8 @@
   .sto header.nav:not(#nav) { top: calc(env(safe-area-inset-top, 0px) + 18px) !important; height: 56px !important; padding-left: 16px !important; }
   .sto header.nav:not(#nav) .nav-buy { height: 40px !important; padding: 0 14px !important; }
 }
+
+/* Dec 17: the two cameras side by side line up: one-line labels on phones (the long one wrapped and pushed its photo down),
+   and the orange box sits round the man as he stands in the photo (about 62-75% across, 18-78% down) */
+.sto .as-gap-label { white-space: nowrap; }
+@media (max-width: 640px) { .sto .as-gap-label { font-size: 13px; line-height: 24px; letter-spacing: -.01em; } }

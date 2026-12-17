@@ -43,7 +43,7 @@ const storyContent = STORY_A.replace(
         </div>
         <div class="as-gap-card">
           <p class="as-gap-label as-gap-label-alaro">WITH ALARO</p>
-          <figure class="as-feed as-feed-still as-gap-shot" id="as-feed" data-par=".04">
+          <figure class="as-feed as-feed-still as-gap-shot" id="as-feed">
             <img class="on" src="/images/our-story-alaro-camera.png" alt="Night-time camera footage showing a person at the front door" decoding="async">
             <span class="as-feed-dim" aria-hidden="true"></span>
             <span class="as-feed-target" aria-hidden="true"></span>
