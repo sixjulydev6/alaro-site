@@ -45,30 +45,16 @@ export const MOCK_FAQ: FaqItem[] = [
 export const MOCK_SPECS: SpecGroup[] = [
   {id: 'camera', title: 'Camera', rows: [{label: 'Video', value: '4MP, 2K'}, {label: 'Field of view', value: 'Around 110°'}]},
   {id: 'movement', title: 'Movement', rows: [{label: 'Pan', value: '355°'}, {label: 'Tilt', value: '75°'}]},
-  {id: 'connectivity', title: 'Connectivity', rows: [{label: 'Wi-Fi', value: 'Single-band'}]},
+  {id: 'connectivity', title: 'Connectivity', rows: [{label: 'Wi-Fi', value: 'Single-band 2.4 GHz'}]},
+  {id: 'storage', title: 'Storage', rows: [{label: '', value: 'Supports microSD card up to 256 GB.'}, {label: '', value: 'Cloud storage.'}]},
   {id: 'audio', title: 'Audio', rows: [{label: 'Two-way talk', value: 'Built-in microphone and speaker'}]},
-  {id: 'design', title: 'Design', rows: [{label: 'Mounting', value: 'Tabletop or wall'}, {label: 'Colours', value: 'Black, Red, White'}]},
-  {
-    id: 'shipping',
-    title: 'Shipping',
-    rows: [
-      {label: 'Delivery', value: 'Free shipping on every order'},
-      {label: 'Pre-orders', value: 'Ship as soon as they’re ready, with an email before dispatch'},
-    ],
-  },
-  {id: 'warranty', title: 'Warranty', rows: [{label: 'Warranty', value: '1 year'}, {label: 'Replacement', value: '7 days, if it isn’t right'}]},
-  {
-    id: 'privacy',
-    title: 'Privacy',
-    rows: [{label: 'Your footage', value: 'Yours. You choose what is kept, who can see it, and when to switch it off.'}],
-  },
 ];
 
 export const MOCK_IN_THE_BOX: InTheBoxItem[] = [
-  {title: 'alaro home camera', note: '1 ×', image: '/images/alaro-camera-front.png', icon: 'camera'},
-  {title: 'Wall-mount plate', note: 'With screws', icon: 'plate'},
-  {title: 'Power adapter', note: '1 ×', icon: 'adapter'},
-  {title: 'Screws & anchors', note: 'For the wall', icon: 'screws'},
+  {title: 'Alaro cam', note: '1 ×', image: '/images/alaro-camera-front.png', icon: 'camera'},
+  {title: 'Wall-mount plate', note: 'Screws', icon: 'plate'},
+  {title: 'Power adapter & Cable', note: '1 ×', icon: 'adapter'},
+  {title: 'Quick start guide', note: 'Multi lingual', icon: 'guide'},
 ];
 
 /** Coupon cards in the cart. The codes must exist as discounts in Shopify Admin to actually apply. */
@@ -132,6 +118,11 @@ export const MOCK_SHOP_VARIANTS_QUERY = `#graphql
 
 const UNIT = 2999;
 const UNIT_MRP = 6000;
+const bundlePrice = (bundle: string) => {
+  const quantity = Number(bundle) || 1;
+  const discount = quantity === 2 ? 0.2 : quantity === 4 ? 0.3 : 0;
+  return Math.round(UNIT * quantity * (1 - discount));
+};
 const COLOURS = [
   {name: 'White', key: 'white', swatch: '#F4F2EE', inStock: true},
   {name: 'Charcoal', key: 'black', swatch: '#2B2B2E', inStock: false},
@@ -157,7 +148,7 @@ export function mockLine(value?: string | null): MockLine | null {
   const c = COLOURS.find((x) => x.name === colourName);
   if (!c || !BUNDLES.includes(bundle as (typeof BUNDLES)[number])) return null;
   const n = Number(bundle);
-  return {title: 'Alaro Indoor Cam', colour: c.name, bundle, image: image(c.key), price: UNIT * n, compareAt: UNIT_MRP * n};
+  return {title: 'Alaro Camera', colour: c.name, bundle, image: image(c.key), price: bundlePrice(bundle), compareAt: UNIT_MRP * n};
 }
 
 /**
@@ -178,14 +169,14 @@ export function mockAlaroProduct(
         title: `${c.name} / ${b}`,
         availableForSale: c.inStock,
         sku: `ALARO-CAM-${c.key.toUpperCase()}-${b}`,
-        price: inr(UNIT * n),
+        price: inr(bundlePrice(b)),
         compareAtPrice: inr(UNIT_MRP * n),
         selectedOptions: [
           {name: 'Colour', value: c.name},
           {name: 'Bundle', value: b},
         ],
         image: image(c.key),
-        product: {handle: 'alaro-indoor-cam', title: 'Alaro Indoor Cam'},
+        product: {handle: 'alaro-indoor-cam', title: 'Alaro Camera'},
       } as AlaroVariantFragment);
     }),
   );
@@ -197,7 +188,7 @@ export function mockAlaroProduct(
   return {
     id: 'gid://shopify/Product/mock-alaro-indoor-cam',
     handle: 'alaro-indoor-cam',
-    title: 'Alaro Indoor Cam',
+    title: 'Alaro Camera',
     description:
       'alaro is an AI indoor camera that notices the little things: 2K video, 355° pan and 75° tilt, two-way talk, and answers to questions in plain words. Your footage stays yours.',
     vendor: 'alaro',
@@ -223,7 +214,7 @@ export function mockAlaroProduct(
     selectedOrFirstAvailableVariant: selected,
     adjacentVariants: variants,
     priceRange: {minVariantPrice: inr(UNIT)},
-    seo: {title: 'Alaro Indoor Cam · alaro', description: null},
+    seo: {title: 'Alaro Camera · alaro', description: null},
     specs: null,
     inTheBox: null,
     faq: null,

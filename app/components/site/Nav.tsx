@@ -4,6 +4,8 @@ import {useOptimisticCart} from '@shopify/hydrogen';
 import type {RootLoader, RouteHandle} from '~/root';
 import {NAV_LINKS, PRODUCT_PATH, isOn} from '~/config/site';
 import {useCartUI} from '~/components/cart/CartUI';
+import {LanguageSelector} from '~/components/site/LanguageSelector';
+import {useLanguage} from '~/components/site/Language';
 
 /* the Pre-order button's bag (the design's 18px icon; stroke follows the button's text colour) */
 const BAG = (
@@ -21,10 +23,13 @@ const BAG = (
 export function Nav() {
   const [clear, setClear] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const {language, setLanguage} = useLanguage();
   const {pathname} = useLocation();
   const {close} = useCartUI();
   const navigate = useNavigate();
   const links = NAV_LINKS.filter((l) => isOn(l.feature));
+  const isBusinessPage = pathname === '/for-business';
+  const isFamilyOrStoryPage = pathname === '/for-family' || pathname === '/our-story';
   const heroNav = useMatches().some((m) => (m.handle as RouteHandle | undefined)?.heroNav);
 
   useEffect(() => {
@@ -60,10 +65,26 @@ export function Nav() {
     navigate('/cart');
   };
 
+  const changeLanguage = (nextLanguage: 'en' | 'hi') => {
+    setLanguage(nextLanguage);
+    if (isBusinessPage) window.scrollTo({top: 0, behavior: 'auto'});
+  };
+
   return (
     <>
-      <header className={`nav${clear && heroNav ? ' clear' : ''}`} id="nav">
-        <div className="nav-bar">
+      <header className={`nav${clear && (heroNav || isFamilyOrStoryPage) ? ' clear' : ''}${isBusinessPage ? ' for-business-nav' : ''}`} id="nav">
+        <div
+          className="nav-bar"
+          style={
+            isBusinessPage
+              ? {
+                  backgroundColor: clear ? 'transparent' : '#ffffff',
+                  WebkitBackdropFilter: clear ? 'none' : 'saturate(1.4) blur(16px)',
+                  backdropFilter: clear ? 'none' : 'saturate(1.4) blur(16px)',
+                }
+              : undefined
+          }
+        >
           <Link className="logo has-brand-logo" to="/" aria-label="alaro home" prefetch="intent">
             <span className="brand-logo brand-mask" aria-hidden="true" style={{width: '62px', height: '18.43px'}} />
           </Link>
@@ -102,6 +123,9 @@ export function Nav() {
                 </Link>
               )
             }</CartCount>
+            {isBusinessPage && (
+              <LanguageSelector value={language} onChange={changeLanguage} />
+            )}
             <button
               className="menu-btn"
               id="menu-btn"

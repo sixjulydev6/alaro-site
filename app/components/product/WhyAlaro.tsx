@@ -43,7 +43,7 @@ export function WhyAlaro({product}: {product: AlaroProductFragment}) {
               </span>
             </th>
             <th className="why-o" scope="col">
-              <img src="/images/why/other-cam.svg" width="74" height="92" alt="" loading="lazy" />
+              <img src="/images/why/other-cam-comparison.png" width="97" height="86" alt="" loading="lazy" decoding="async" />
               <span>Others</span>
               <small>4MP Wi-Fi Camera</small>
             </th>

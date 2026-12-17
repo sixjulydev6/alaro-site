@@ -277,7 +277,7 @@ html:not(.on-product) main > :is(#pick, #features, #ai-intro, #v1-colour, #v1-st
   .biz #stories .fs-band { padding-bottom: 120px !important; }
   :is(.fam, .biz) > section#more { padding-inline: var(--edge) !important; }
   .fam > section#more { padding-inline: 235px !important; }
-  .biz > section#more { padding: 120px !important; }
+  .biz > section#more { padding: 120px clamp(20px, calc((100vw - 980px) / 2), 355px) !important; }
   :is(.fam, .biz) #more .mf-grid { max-width: none !important; }
 }
 
@@ -292,4 +292,11 @@ html:not(.on-product) main > :is(#pick, #features, #ai-intro, #v1-colour, #v1-st
   :is(p, li, blockquote, figcaption, dd, dt, label, small) { text-wrap: pretty; }
   /* text split into one animated span per word (.uw): spaces can't be joined there, so balance the lines instead */
   :is(h1, h2, h3, h4, p, li):has(.uw) { text-wrap: balance !important; }
+}
+
+/* Alaro Memories (#mem-share): the text starts on the same edge as the sections around it */
+@media (min-width: 1024px) {
+  #mem-share .ms-in { max-width: none !important; padding-left: clamp(24px, 8.33vw, 120px) !important; padding-right: calc(var(--edge) - 10px) !important; }
+  #mem-share h2 { font-size: 56px !important; }
+  #mem-share .ms-eye { font-size: 13px !important; }
 }

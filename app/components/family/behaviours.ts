@@ -675,9 +675,14 @@ export const FAMILY_A_BEHAVIOURS: DomBehaviour[] = [
   const track = sec.querySelector('.ak2-track'), stage = sec.querySelector('.ak2-stage'), head = sec.querySelector('.ak2-head'), box = sec.querySelector('.ak2-box');
   const comp = box.querySelector('.uc-ask'), v = comp.querySelector('video'), words = [...comp.querySelectorAll('.ua-txt > span')];
   const typed = comp.querySelector('.ua-type .ua-txt'), Q = typed ? typed.dataset.q : '';
+  const thinkingIcon = comp.querySelector('.ua-thinking-icon'), resultIcon = comp.querySelector('.ua-result-icon'), answerIcon = comp.querySelector('.ua-note .uc-ai svg');
+  if (answerIcon) {
+    if (thinkingIcon) thinkingIcon.append(answerIcon.cloneNode(true));
+    if (resultIcon) resultIcon.append(answerIcon.cloneNode(true));
+  }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, lerp = (a, b, t) => a + (b - a) * t, cl = x => Math.min(1, Math.max(0, x));
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  /* the story: he asks (his words light up as he speaks), then alaro shows Rajesh at the door */
+  /* the story: Kabir's question types in, a result card appears, then the matching clip plays */
   let seen = false, run = 0;
   async function loop() {
     const id = ++run, ok = () => id === run && seen;
@@ -694,10 +699,28 @@ export const FAMILY_A_BEHAVIOURS: DomBehaviour[] = [
         await new Promise(r => { if (v.ended) return r(); const f = () => { v.removeEventListener('ended', f); r(); }; v.addEventListener('ended', f); setTimeout(r, 3400); });
         if (!ok()) return;
       }
-      comp.dataset.st = 'seen'; await wait(4200); if (!ok()) return;
+      await wait(400); if (!ok()) return;   /* the question settles, then alaro checks on the beige panel */
+      comp.dataset.st = 'think'; await wait(1500); if (!ok()) return;
+      comp.dataset.st = 'res'; await wait(2700); if (!ok()) return;   /* one result card, one thumbnail, held so the answer can be read */
+      { const cur = comp.querySelector('.ua-cur'), th = comp.querySelector('.ua-th');
+        if (cur && th) {   /* the cursor comes in from the corner, moves to the thumbnail and clicks it */
+          cur.style.transition = 'none'; cur.style.left = '84%'; cur.style.top = '88%'; void cur.offsetWidth; cur.style.transition = '';
+          comp.dataset.st = 'aim'; await wait(150); if (!ok()) return;
+          const cr = comp.getBoundingClientRect(), tr = th.getBoundingClientRect();
+          cur.style.left = (tr.left - cr.left + tr.width * .5) + 'px'; cur.style.top = (tr.top - cr.top + tr.height * .5) + 'px';
+          await wait(750); if (!ok()) return;
+          comp.dataset.st = 'click'; await wait(350); if (!ok()) return;
+        } }
+      comp.dataset.st = 'seen'; await wait(5450); if (!ok()) return;   /* the clip, full frame, with its place and time */
+      /* a clean reset before the next round: the whole film fades out, everything goes back to the start while hidden, then fades back in */
+      comp.classList.add('ua-clear'); await wait(500); if (!ok()) return;
+      comp.dataset.st = 'talk'; words.forEach(w => w.classList.remove('on')); if (typed) typed.textContent = '';
+      try { v.pause(); v.currentTime = 0; } catch (e) {}
+      await wait(800); if (!ok()) return;
+      comp.classList.remove('ua-clear');
     }
   }
-  const rest = () => { run++; v.pause(); try { v.currentTime = 0; } catch (x) {} comp.dataset.st = 'talk'; words.forEach(w => w.classList.remove('on')); if (typed) typed.textContent = ''; };
+  const rest = () => { run++; v.pause(); try { v.currentTime = 0; } catch (x) {} comp.classList.remove('ua-clear'); comp.dataset.st = 'talk'; words.forEach(w => w.classList.remove('on')); if (typed) typed.textContent = ''; };
   /* plays only while at least half of the film is on screen; otherwise it rests on its first frame */
   const half = () => { const r = box.getBoundingClientRect(), vis = Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(r.top, 0)); return r.height > 0 && vis / r.height >= .5; };
   let raf = 0;
@@ -1300,11 +1323,12 @@ document.querySelectorAll('#uses .uc-card').forEach(c => { const v = c.querySele
     const addEventListener = (t, f, o) => dom.on(globalThis.window, t, f, o);
     const removeEventListener = (t, f, o) => dom.off(globalThis.window, t, f, o);
 
-/* Ask (family): the answer is now Kabir's own clip; it starts from the top when alaro shows it, and stops when the question resets */
+/* Ask (family): show the result card, then play Kabir's clip after its thumbnail click animation */
 (() => {
   const box = document.querySelector('#ask .uc-ask'), v = box && box.querySelector('video.ua-i'); if (!v) return;
   const sync = () => {
-    if (box.dataset.st === 'seen') { v.preload = 'auto'; try { v.currentTime = 0; } catch (e) {} const p = v.play(); if (p) p.catch(() => {}); }
+    if (box.dataset.st === 'clicking') { v.preload = 'auto'; try { v.currentTime = 0; } catch (e) {} v.pause(); }
+    else if (box.dataset.st === 'seen') { const p = v.play(); if (p) p.catch(() => {}); }
     else v.pause();
   };
   new MutationObserver(sync).observe(box, { attributes: true, attributeFilter: ['data-st'] }); sync();

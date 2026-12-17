@@ -3,7 +3,9 @@ import type {Route} from './+types/for-family';
 import {SITE} from '~/config/site';
 import {loadPortedPage} from '~/lib/load-ported-page';
 import {PortedPage, type PortedContent} from '~/components/site/PortedPage';
+import {PRIVACY_ITEMS} from '~/components/site/privacy-items';
 import {V2Bar} from '~/components/site/PriceBars';
+import {Plans} from '~/components/product/Plans';
 import {FAMILY_A, FAMILY_B} from '~/components/family/markup';
 import {FAMILY_A_BEHAVIOURS, FAMILY_B_BEHAVIOURS} from '~/components/family/behaviours';
 import styles from '~/styles/family.css?url';
@@ -36,33 +38,37 @@ function swapMarkupElements(markup: string, tag: string, firstMarker: string, se
   return `${markup.slice(0, firstStart)}${markup.slice(secondStart, secondEnd)}${markup.slice(firstEnd, secondStart)}${markup.slice(firstStart, firstEnd)}${markup.slice(secondEnd)}`;
 }
 
-const FAMILY_PRIVACY_ITEMS = `
-<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="9" cy="5" rx="5" ry="2.5"/><path d="M4 5v10c0 1.7 2.2 3 5 3 1 0 1.9-.1 2.7-.4M4 10c0 1.7 2.2 3 5 3 1.3 0 2.4-.3 3.4-.7"/><path d="M17 13.5c1.7 0 3 1.3 3 3 0 2.2-3 5-3 5s-3-2.8-3-5c0-1.7 1.3-3 3-3Z"/><circle cx="17" cy="16.5" r=".5"/></svg></i><div><b>Data stored in India</b></div></li>
-<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></i><div><b>End-to-end encryption</b></div></li>
-<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z"/><path d="M3 3l18 18"/></svg></i><div><b>One-tap privacy mode</b></div></li>
-<li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 19c.5-3.1 2.7-5 6-5 1.3 0 2.3.3 3.2.8M17 13l4 1.5v3.2c0 1.7-1.2 2.8-4 4.3-2.8-1.5-4-2.6-4-4.3v-3.2L17 13Z"/></svg></i><div><b>You control access</b></div></li>
-`;
-
 const FAMILY_A_CONTENT = swapMarkupElements(
   swapMarkupElements(FAMILY_A, 'button', '>Kids</button>', '>Elders</button>'),
   'article',
   'id="uc-kids"',
   'id="uc-care"',
 )
+  .replace(
+    '<div class="uc-ask" data-st="talk">',
+    '<div class="uc-ask" data-st="talk"><span class="ua-tag" aria-hidden="true"><i></i>Living room · 9:00 PM</span><div class="ua-res" aria-hidden="true"><div class="ua-think"><i class="ua-tic"><svg viewBox="0 0 24 24"><rect width="24" height="24" rx="9"/><path d="M12.4424 6.10327C12.8174 9.16577 15.3174 11.6658 18.3799 12.0408C15.3174 12.4158 12.8174 14.9158 12.4424 17.9783C12.0674 14.9158 9.56738 12.4158 6.50488 12.0408C9.56738 11.6658 12.0674 9.16577 12.4424 6.10327Z" fill="#fff"/></svg></i><p>Finding the moment…</p></div><div class="ua-card"><div class="ua-nh"><i class="ua-ic"><span class="ua-aib"><svg viewBox="0 0 24 24"><path d="M12.4424 6.10327C12.8174 9.16577 15.3174 11.6658 18.3799 12.0408C15.3174 12.4158 12.8174 14.9158 12.4424 17.9783C12.0674 14.9158 9.56738 12.4158 6.50488 12.0408C9.56738 11.6658 12.0674 9.16577 12.4424 6.10327Z" fill="#fff"/></svg></span></i><div><p class="ua-meta"><span>Living room</span><small>9:00 PM</small></p><p class="ua-ans">Yes, Kabir finished his milk at 9:00 PM and is now playing with building blocks.</p></div></div><div class="ua-ths"><span class="ua-th"><img src="/videos/kid-night.jpg" alt="" decoding="async"><small>9:00 PM</small></span></div></div></div><i class="ua-cur" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.5 3.2v15.6c0 .5.6.8 1 .4l3.7-3.6 2.4 5.6c.2.4.6.5 1 .4l2-.9c.4-.2.5-.6.4-1l-2.4-5.5h5.2c.5 0 .8-.6.4-1L6.5 2.8c-.4-.4-1-.1-1 .4Z"/></svg></i>',
+  )
   .replace('<b>Fort Builders</b><small>Last weekend</small>', '<b>The weekend crew</b><small>Last weekend</small>')
   .replace('<b>Naps with Bruno</b><small>Lazy Sundays</small>', '<b>Bruno, off duty</b><small>Lazy Sundays</small>')
   .replace('<b>Sunset Smiles</b><small>Last month</small>', '<b>Grins all round</b><small>Last month</small>')
   .replace('<b>Tea with Nani</b><small>Monsoon evenings</small>', '<b>Nani’s evening company</b><small>Monsoon evenings</small>')
+  .replace('alaro keeps the laughs, firsts and get-togethers, ready to look back on or share.', 'Alaro gathers your family’s moments into albums and brings old memories back when it’s their turn to shine.')
+  .replace('Each day’s key moments as short stories you can tap through.', 'Alaro picks out the key moments of your day, so you don’t scrub 24 hours of footage.')
   .replace(
     /<h2 id="ak2-title">[\s\S]*?<\/h2>/,
   '<h2 id="ak2-title">Ask in your native language.</h2><h2 class="ak2-subtitle">Alaro answers and takes you straight to the moment.</h2><p class="ak2-languages">हिंदी, English, मराठी, தமிழ், ಕನ್ನಡ, ગુજરાતી</p>',
   )
   .replace(/<p>Ask anything about home,[\s\S]*?<\/p>/, '')
+  .replace('Is Kabir still up?', 'Did Kabir have his milk? What is he up to?')
+  .replace('Kabir’s room', 'Living room')
+  .replace('10:42 PM', '9:00 PM')
+  .replace('Still up, building with his blocks', 'Yes, Kabir finished his milk at 9:00 PM and is now playing with building blocks.')
+  .replace('A mother asks the alaro app at night: Did Kabir have his milk? What is he up to? alaro shows Kabir in his room, still up and building with his blocks.', 'A mother asks Alaro: Did Kabir have his milk? What is he up to? Alaro shows that Kabir finished his milk at 9:00 PM and is now playing with building blocks in the living room.')
   .replace(
     'Whether your dog is home alone or your cat is up to something, alaro helps you stay in the loop with meaningful, pet-specific updates.',
     'Alaro knows each pet by name and tells you when they’re barking non-stop, sleeping for hours or heading out an open door. If it hasn’t seen them for a while, you’ll hear about it, and you can call them through the app to check.',
   )
-  .replace('Know when your pet is active or resting', 'Pet recognition: each pet, by name')
+  .replace('Know when your pet is active or resting', 'Pet recognition: each pet, by name and face')
   .replace('Relevant alerts, without needless motion pings', 'Activity updates: barking, long naps, out the door')
   .replace(
     'Ask “Has Bruno eaten?” or “What has Bruno been up to?”',
@@ -127,7 +133,7 @@ const FAMILY_A_CONTENT = swapMarkupElements(
     'Place Alaro on a table or shelf, mount it on a wall, or position it on the ceiling. Choose the setup that works naturally for your space.',
     'Put Alaro on a shelf, on a wall or on the ceiling, and take it along when you travel. Plug it in, scan the code in the app, and it’s ready.',
   )
-  .replace(/(<div class="pv2">[\s\S]*?<ul>)[\s\S]*?(<\/ul>)/, `$1${FAMILY_PRIVACY_ITEMS}$2`);
+  .replace(/(<div class="pv2">[\s\S]*?<ul>)[\s\S]*?(<\/ul>)/, `$1${PRIVACY_ITEMS}$2`);
 
 const CONTENT: PortedContent = {cls: 'fam', name: 'For Family', a: FAMILY_A_CONTENT, b: FAMILY_B, aBehaviours: FAMILY_A_BEHAVIOURS, bBehaviours: FAMILY_B_BEHAVIOURS};
 
@@ -136,6 +142,7 @@ export default function Page() {
   return (
     <>
       <PortedPage content={CONTENT} product={product} faq={faq} buyLabel="Pre-order" bundleSelector />
+      <Plans variant="family" />
       <V2Bar product={product} />
     </>
   );

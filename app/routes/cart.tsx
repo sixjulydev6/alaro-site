@@ -12,6 +12,12 @@ import {bundleLabel, bundleOption, colourKey, colourOption, swatchColour} from '
 import {MOCK_LINE_ATTRIBUTE, MOCK_SHOP_VARIANTS_QUERY, mockAlaroProduct, mockLine} from '~/lib/mock-content';
 import cartPageStyles from '~/styles/cart-page.css?url';
 import {WhyAlaro} from '~/components/product/WhyAlaro';
+import {CartUseCases} from '~/components/product/CartUseCases';
+import {Fx} from '~/components/product/Fx';
+import {CartStorage} from '~/components/product/CartStorage';
+import {Privacy} from '~/components/product/Privacy';
+import {NotifyButton} from '~/components/product/ColourBuy';
+import {useNotify} from '~/components/site/Notify';
 
 export const links: Route.LinksFunction = () => [{rel: 'stylesheet', href: cartPageStyles}];
 
@@ -223,10 +229,10 @@ const PERKS: [string, React.ReactNode][] = [
     </svg>,
   ],
 ];
-const PACK_INFO: Record<string, {note: string; tag?: string; best?: boolean}> = {
+const PACK_INFO: Record<string, {note: string; tag?: string; best?: boolean; popular?: boolean; extra?: string}> = {
   '1': {note: 'Single purchase'},
-  '2': {note: 'Bundle offer', tag: 'Bundle offer'},
-  '4': {note: 'Best-value bundle', tag: 'Best value', best: true},
+  '2': {note: 'Bundle offer', tag: 'Most ordered', popular: true, extra: 'Save extra 20%'},
+  '4': {note: 'Best-value bundle', tag: 'Best value', best: true, extra: 'Save extra 30%'},
 };
 
 const amount = (m?: {amount?: string | null} | null) => Number(m?.amount ?? 0);
@@ -240,6 +246,12 @@ export default function CartPage() {
   const lines = ((cart?.lines?.nodes ?? []) as CartLine[]).map(cartLineForDisplay);
   const count = cart?.totalQuantity ?? 0;
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [previewColour, setPreviewColour] = useState<string | null>(null);
+  const firstLineId = lines[0]?.merchandise.id;
+
+  useEffect(() => {
+    setPreviewColour(null);
+  }, [firstLineId]);
 
   if (!lines.length) {
     return (
@@ -264,6 +276,9 @@ export default function CartPage() {
   const fmt = (n: number) => formatMoney(money(n, currency));
   const unitOf = (l: CartLine) => amount(l.cost?.amountPerQuantity);
   const compareOf = (l: CartLine) => Math.max(unitOf(l), amount(l.cost?.compareAtAmountPerQuantity));
+  const discountPercent = compareOf(line) > unitOf(line)
+    ? Math.ceil(((compareOf(line) - unitOf(line)) / compareOf(line)) * 100)
+    : 0;
 
   // order summary: prices include 18% GST; the rows show it split out, as in the design
   const mrp = lines.reduce((s, l) => s + compareOf(l) * l.quantity, 0);
@@ -271,7 +286,12 @@ export default function CartPage() {
   const subtotal = Math.round(total / (1 + GST));
   const saved = Math.max(0, mrp - total);
 
-  const colourName = optionValue(line.merchandise.selectedOptions, COLOUR_RE);
+  const cartColourName = optionValue(line.merchandise.selectedOptions, COLOUR_RE);
+  const colourName = previewColour ?? cartColourName;
+  const selectedColourVariant = colourName && product
+    ? variantWith(product, line, colourOption(product.options)?.name ?? '', colourName)
+    : undefined;
+  const showingUnavailableColour = !!colourName && (!selectedColourVariant || !selectedColourVariant.availableForSale);
   const bundle = optionValue(line.merchandise.selectedOptions, BUNDLE_RE);
 
   return (
@@ -294,6 +314,7 @@ export default function CartPage() {
               <p className="pd-price">
                 <b className="num">{fmt(unitOf(line))}</b>
                 {compareOf(line) > unitOf(line) && <s className="num">{fmt(compareOf(line))}</s>}
+                {discountPercent > 0 && <span className="pk-extra">{discountPercent}% off</span>}
                 <small>Inclusive of 18% GST</small>
               </p>
 
@@ -302,31 +323,41 @@ export default function CartPage() {
                   <p className="pd-label">
                     Colour {colourName && <span>{colourName}</span>}
                   </p>
-                  <Swatches line={line} product={product} />
+                  <Swatches
+                    line={line}
+                    product={product}
+                    selectedColour={colourName}
+                    mockShop={mockShop}
+                    onSelectUnavailable={setPreviewColour}
+                    onSelectAvailable={() => setPreviewColour(null)}
+                  />
                 </div>
-                <div className="pd-col">
-                  <p className="pd-label">Quantity</p>
-                  <div className="pd-qty">
-                    <Qty line={line} />
-                    <CartForm route="/cart" action={CartForm.ACTIONS.LinesRemove} inputs={{lineIds: [line.id]}}>
-                      <button className="link remove" type="submit" disabled={line.isOptimistic}>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M4 7h16M9 7V5h6v2M6.5 7l1 12.5h9l1-12.5" />
-                        </svg>
-                        Remove
-                      </button>
-                    </CartForm>
+                {!showingUnavailableColour && (
+                  <div className="pd-col">
+                    <p className="pd-label">Quantity</p>
+                    <div className="pd-qty">
+                      <Qty line={line} />
+                      <CartForm route="/cart" action={CartForm.ACTIONS.LinesRemove} inputs={{lineIds: [line.id]}}>
+                        <button className="link remove" type="submit" disabled={line.isOptimistic}>
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M4 7h16M9 7V5h6v2M6.5 7l1 12.5h9l1-12.5" />
+                          </svg>
+                          Remove
+                        </button>
+                      </CartForm>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
 
-              {bundle ? (
-                <Packs line={line} product={product} current={bundle} fmt={fmt} />
-              ) : (
-                <QtyPacks line={line} unit={unitOf(line)} compare={compareOf(line)} fmt={fmt} />
-              )}
+              {!showingUnavailableColour &&
+                (bundle ? (
+                  <Packs line={line} product={product} current={bundle} fmt={fmt} mockShop={mockShop} />
+                ) : (
+                  <QtyPacks line={line} unit={unitOf(line)} compare={compareOf(line)} fmt={fmt} />
+                ))}
 
-              {others.length > 0 && (
+              {!showingUnavailableColour && others.length > 0 && (
                 <div className="pd-sec pd-more">
                   <p className="pd-label">Also in your cart</p>
                   <ul>
@@ -363,16 +394,19 @@ export default function CartPage() {
                 </span>
                 <div className="ai-txt">
                   <div className="ai-head">
-                    <b>A month of Alaro AI premium subscription included</b>
+                    <b>Alaro AI Premium subscription included</b>
                     <span className="ai-price">
-                      <s>₹299/month</s>
-                      <span className="free">Free</span>
+                      <span className="free">FREE</span>
                     </span>
                   </div>
-                  <p>Starts when you set up your camera in the alaro app. Nothing extra to pay today.</p>
+                  <p>
+                    Your first month. Starts when you set up your camera in the alaro app.
+                    <br />
+                    Nothing extra to pay today.
+                  </p>
                 </div>
               </div>
-              <p className="ai-note">After the 1-month trial, some features require a paid subscription plan.</p>
+              <p className="ai-note">Few advanced features require a paid subscription plan.</p>
               <ul className="pd-perks" aria-label="Included with your order">
                 {PERKS.map(([label, icon]) => (
                   <li key={label}>
@@ -389,19 +423,16 @@ export default function CartPage() {
                     <li key={`i-${l.id}`} className={l.isOptimistic ? 'is-busy' : undefined}>
                       <span className="si-name">
                         {l.quantity} × {l === line ? 'Individual camera' : l.merchandise.product.title}
-                        <small>
-                          {l.quantity} camera{l.quantity === 1 ? '' : 's'}
-                        </small>
-                      </span>
-                      <span className="si-price">
-                        <b className="num">{fmt(unitOf(l) * l.quantity)}</b>
-                        {compareOf(l) > unitOf(l) && <s className="num">{fmt(compareOf(l) * l.quantity)}</s>}
                       </span>
                       <CartForm route="/cart" action={CartForm.ACTIONS.LinesRemove} inputs={{lineIds: [l.id]}}>
                         <button className="si-del" type="submit" aria-label={`Remove ${l.merchandise.product.title}`} disabled={l.isOptimistic}>
                           {BIN}
                         </button>
                       </CartForm>
+                      <span className="si-price">
+                        <b className="num">{fmt(unitOf(l) * l.quantity)}</b>
+                        {compareOf(l) > unitOf(l) && <s className="num">{fmt(compareOf(l) * l.quantity)}</s>}
+                      </span>
                     </li>
                   ))}
                 </ul>
@@ -413,14 +444,6 @@ export default function CartPage() {
                 </dl>
                 <dl className="rows">
                   {lines.map((l) => (
-                    <div className="row" key={`m-${l.id}`}>
-                      <dt>
-                        MRP ({l.quantity} × {fmt(compareOf(l))})
-                      </dt>
-                      <dd>{compareOf(l) > unitOf(l) ? <s>{fmt(compareOf(l) * l.quantity)}</s> : fmt(compareOf(l) * l.quantity)}</dd>
-                    </div>
-                  ))}
-                  {lines.map((l) => (
                     <div className="row" key={`p-${l.id}`}>
                       <dt>
                         Price ({l.quantity} × {fmt(Math.round(unitOf(l) / (1 + GST)))})
@@ -429,16 +452,16 @@ export default function CartPage() {
                     </div>
                   ))}
                   <div className="row">
-                    <dt>Subtotal</dt>
-                    <dd>{fmt(subtotal)}</dd>
-                  </div>
-                  <div className="row">
                     <dt>GST (18%)</dt>
                     <dd>{fmt(total - subtotal)}</dd>
                   </div>
                   <div className="row">
-                    <dt>Alaro AI, 1 month</dt>
-                    <dd className="free">Included</dd>
+                    <dt>Subtotal</dt>
+                    <dd>{fmt(total)}</dd>
+                  </div>
+                  <div className="row">
+                    <dt>Alaro AI Premium (30 days)</dt>
+                    <dd className="free">FREE</dd>
                   </div>
                   <div className="row total">
                     <dt>
@@ -461,17 +484,26 @@ export default function CartPage() {
                   </div>
                 </div>
                 <div className="actions">
-                  <button className="btn lg block" type="button" disabled={!cart?.checkoutUrl} aria-haspopup="dialog" onClick={() => setSheetOpen(true)}>
+                  <button className="btn lg block" type="button" disabled={!cart?.checkoutUrl || showingUnavailableColour} onClick={() => goToCheckout(cart)}>
                     Proceed to checkout {ARROW}
                   </button>
                 </div>
               </div>
 
-              <Accordion />
+              <Accordion onWarranty={() => window.dispatchEvent(new Event('alaro:open-warranty'))} />
             </div>
           </div>
         </div>
       </section>
+      <CartSectionNav />
+      <CartUseCases />
+      <div className="cart-product-features" id="specs">
+        <Fx manual />
+      </div>
+      <CartStorage />
+      <div className="cart-product-privacy" id="privacy">
+        <Privacy />
+      </div>
       {product && (
         <div className="cart-why">
           <WhyAlaro product={product} />
@@ -490,6 +522,62 @@ export default function CartPage() {
         totals={{mrp, total, subtotal, saved}}
       />
     </main>
+  );
+}
+
+function CartSectionNav() {
+  const [activeSection, setActiveSection] = useState('use-cases');
+  const sections = [
+    {id: 'use-cases', target: 'use-cases', label: 'Use cases'},
+    {id: 'specs', target: 'specs', label: 'Specs'},
+    {id: 'storage', target: 'storage', label: 'Storage'},
+    {id: 'privacy', target: 'privacy', label: 'Privacy'},
+    {id: 'compare', target: 'p-why', label: 'Compare'},
+  ];
+
+  useEffect(() => {
+    const observedSections = sections
+      .map(({id, target}) => ({id, element: document.getElementById(target)}))
+      .filter((section): section is {id: string; element: HTMLElement} => !!section.element);
+    const updateActiveSection = () => {
+      let active: (typeof observedSections)[number] | undefined;
+      for (let index = observedSections.length - 1; index >= 0; index -= 1) {
+        if (observedSections[index].element.getBoundingClientRect().top <= 150) {
+          active = observedSections[index];
+          break;
+        }
+      }
+      setActiveSection((active ?? observedSections[0])?.id ?? 'use-cases');
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, {passive: true});
+    window.addEventListener('resize', updateActiveSection);
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+    };
+  }, []);
+
+  function navigateToSection(target: string, id: string) {
+    setActiveSection(id);
+    document.getElementById(target)?.scrollIntoView({behavior: 'smooth', block: 'start'});
+  }
+
+  return (
+    <nav className="cart-section-nav" aria-label="Alaro Camera sections">
+      {sections.map(({id, target, label}) => (
+        <button
+          key={id}
+          type="button"
+          className={activeSection === id ? 'on' : undefined}
+          aria-pressed={activeSection === id}
+          onClick={() => navigateToSection(target, id)}
+        >
+          {label}
+        </button>
+      ))}
+    </nav>
   );
 }
 
@@ -551,18 +639,43 @@ function variantWith(product: AlaroProductFragment | null, line: CartLine, name:
 }
 
 /** Swap the line to another variant, keeping its quantity. */
-function SwapForm({line, variant, children}: {line: CartLine; variant?: AlaroVariantFragment; children: (disabled: boolean) => React.ReactNode}) {
-  const usable = !!variant && variant.availableForSale && variant.id !== line.merchandise.id;
+function SwapForm({
+  line,
+  variant,
+  mockShop = false,
+  children,
+}: {
+  line: CartLine;
+  variant?: AlaroVariantFragment;
+  mockShop?: boolean;
+  children: (disabled: boolean) => React.ReactNode;
+}) {
+  const nextMockValue = variant
+    ? `${optionValue(variant.selectedOptions, COLOUR_RE) ?? ''}|${optionValue(variant.selectedOptions, BUNDLE_RE) ?? ''}`
+    : '';
+  const currentMockValue = line.attributes?.find((attribute) => attribute.key === MOCK_LINE_ATTRIBUTE)?.value;
+  const needsMockUpdate = mockShop && !!variant && nextMockValue !== currentMockValue;
+  const usable = !!variant && variant.availableForSale && (variant.id !== line.merchandise.id || needsMockUpdate);
   if (!usable) return <>{children(!variant?.availableForSale)}</>;
+  const attributes = mockShop && variant
+    ? [
+        ...(line.attributes ?? [])
+          .filter((attribute): attribute is {key: string; value: string} => !!attribute.key && attribute.value != null && attribute.key !== MOCK_LINE_ATTRIBUTE),
+        {
+          key: MOCK_LINE_ATTRIBUTE,
+          value: nextMockValue,
+        },
+      ]
+    : undefined;
   return (
-    <CartForm route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id: line.id, merchandiseId: variant.id, quantity: line.quantity}]}}>
+    <CartForm route="/cart" action={CartForm.ACTIONS.LinesUpdate} inputs={{lines: [{id: line.id, merchandiseId: variant.id, quantity: line.quantity, ...(attributes ? {attributes} : {})}]}}>
       {children(false)}
     </CartForm>
   );
 }
 
 /** The cart lists the colours White, Black, Red (as in the design); any other colour keeps its place after them. */
-const COLOUR_ORDER = ['white', 'black', 'red'];
+const COLOUR_ORDER = ['white', 'black', 'charcoal', 'red'];
 function byColourOrder<T extends {name: string}>(values: T[]): T[] {
   const rank = (n: string) => {
     const i = COLOUR_ORDER.findIndex((c) => n.toLowerCase().includes(c));
@@ -571,38 +684,85 @@ function byColourOrder<T extends {name: string}>(values: T[]): T[] {
   return values.map((v, i) => ({v, i})).sort((a, b) => rank(a.v.name) - rank(b.v.name) || a.i - b.i).map((x) => x.v);
 }
 
-function Swatches({line, product}: {line: CartLine; product: AlaroProductFragment | null}) {
+function Swatches({
+  line,
+  product,
+  selectedColour,
+  mockShop,
+  onSelectUnavailable,
+  onSelectAvailable,
+}: {
+  line: CartLine;
+  product: AlaroProductFragment | null;
+  selectedColour?: string;
+  mockShop: boolean;
+  onSelectUnavailable: (colour: string) => void;
+  onSelectAvailable: () => void;
+}) {
+  const notify = useNotify();
   const opt = product && colourOption(product.options);
   const current = optionValue(line.merchandise.selectedOptions, COLOUR_RE);
   if (!opt) return null;
+  const selected = selectedColour ?? current;
+  const selectedOption = opt.optionValues.find((value) => value.name === selected);
+  const selectedVariant = selected ? variantWith(product, line, opt.name, selected) : undefined;
+  const selectedIsUnavailable = !!selected && (!selectedVariant || !selectedVariant.availableForSale);
   return (
     <div className="sw">
       <div role="radiogroup" aria-label="Colour">
         {byColourOrder(opt.optionValues).map((v) => {
           const variant = variantWith(product, line, opt.name, v.name);
-          const on = v.name === current;
+          const on = v.name === selected;
+          const unavailable = !variant || !variant.availableForSale;
+          const button = (
+            <button
+              key={v.name}
+              type={unavailable || v.name === current ? 'button' : 'submit'}
+              role="radio"
+              aria-checked={on}
+              aria-label={`${v.name}${unavailable ? ', out of stock' : ''}`}
+              title={unavailable ? `${v.name} (out of stock)` : v.name}
+              style={{'--sw': swatchColour(v)} as React.CSSProperties}
+              onClick={unavailable ? () => onSelectUnavailable(v.name) : onSelectAvailable}
+            />
+          );
+          if (unavailable) {
+            return button;
+          }
           return (
-            <SwapForm key={v.name} line={line} variant={variant}>
-              {(disabled) => (
-                <button
-                  type={on || disabled ? 'button' : 'submit'}
-                  role="radio"
-                  aria-checked={on}
-                  aria-disabled={!on && disabled}
-                  aria-label={`${v.name}${!on && disabled ? ', sold out' : ''}`}
-                  title={`${v.name}${!on && disabled ? ' (sold out)' : ''}`}
-                  style={{'--sw': swatchColour(v)} as React.CSSProperties}
-                />
-              )}
+            <SwapForm key={v.name} line={line} variant={variant} mockShop={mockShop}>
+              {(disabled) =>
+                disabled ? (
+                  <button type="button" role="radio" aria-checked={on} aria-disabled="true" aria-label={v.name} style={{'--sw': swatchColour(v)} as React.CSSProperties} />
+                ) : (
+                  button
+                )
+              }
             </SwapForm>
           );
         })}
       </div>
+      {selectedIsUnavailable && selected && (
+        <div className="sw-stock-row">
+          <NotifyButton
+            className="v1c-buy"
+            colour={selected}
+            swatch={swatchColour(selectedOption ?? {name: selected})}
+            notify={notify.open}
+          />
+          <p className="so-stock-message" aria-live="polite">
+            <span className="so-stock-label">Out of stock</span>
+            <span className="so-stock-copy">
+            We’re not sure when {selected} will be back. <br />White is available if you’d like to order now.
+            </span>
+          </p>
+        </div>
+      )}
     </div>
   );
 }
 
-function Packs({line, product, current, fmt}: {line: CartLine; product: AlaroProductFragment | null; current: string; fmt: (n: number) => string}) {
+function Packs({line, product, current, fmt, mockShop}: {line: CartLine; product: AlaroProductFragment | null; current: string; fmt: (n: number) => string; mockShop: boolean}) {
   const opt = product && bundleOption(product.options);
   if (!opt) return null;
   return (
@@ -617,18 +777,21 @@ function Packs({line, product, current, fmt}: {line: CartLine; product: AlaroPro
           const compare = Math.max(price, amount(variant?.compareAtPrice));
           const on = v.name === current;
           return (
-            <SwapForm key={v.name} line={line} variant={variant}>
+            <SwapForm key={v.name} line={line} variant={variant} mockShop={mockShop}>
               {(disabled) => (
                 <button
                   type={on || disabled ? 'button' : 'submit'}
-                  className={`pk${info.best ? ' pk-best' : ''}`}
+                  className={`pk${info.best ? ' pk-best' : ''}${info.popular ? ' pk-popular' : ''}`}
                   role="radio"
                   aria-checked={on}
                   aria-disabled={!on && disabled}
                 >
                   {info.tag && <span className="pk-tag">{info.tag}</span>}
-                  <span className="pk-n">
-                    {n} Camera{n === 1 ? '' : 's'}
+                  <span className="pk-head">
+                    <span className="pk-n">
+                      {n} Camera{n === 1 ? '' : 's'}
+                    </span>
+                    {info.extra && <span className="pk-extra">{info.extra}</span>}
                   </span>
                   {variant && (
                     <span className="pk-price">
@@ -644,7 +807,6 @@ function Packs({line, product, current, fmt}: {line: CartLine; product: AlaroPro
           );
         })}
       </div>
-      <p className="pk-foot">Bundle discount coming soon</p>
     </div>
   );
 }
@@ -689,28 +851,38 @@ function QtyPacks({line, unit, compare, fmt}: {line: CartLine; unit: number; com
 const ACC = [
   {
     id: 'specs',
-    title: 'Key specifications',
+    title: 'Key Specs',
     rows: [
       ['Video', '4MP, 2K'],
-      ['Field of view', 'Around 110°'],
+      ['Field of view', '110°'],
       ['Pan', '355°'],
       ['Tilt', '75°'],
       ['Night vision', 'Colour night vision'],
       ['Two-way talk', 'Built-in microphone and speaker'],
-      ['Wi-Fi', 'Single-band'],
+      ['Wi-Fi', 'Single-band 2.4 GHz'],
+      ['Storage', 'Supports microSD card up to 256 GB (card not included). Optional paid Cloud plan.'],
     ],
   },
-  {id: 'box', title: 'In the box', items: ['Alaro Indoor Cam', 'Power adapter', 'Mount', 'Quick-start card']},
-  {id: 'war', title: 'Warranty information', items: ['1-year product warranty']},
+  {id: 'box', title: 'In the box', items: ['Alaro Camera', 'Power Adapter', 'Cable', 'Mount', 'Quick Start Guide']},
+  {id: 'war', title: 'Warranty information', items: ['1-year limited product warranty.']},
   {
     id: 'ship',
     title: 'Shipping details',
     items: ['Free shipping on every order.', 'Pre-orders ship as soon as they are ready.', 'Customers receive an email notification before dispatch.'],
   },
+  {
+    id: 'support',
+    title: 'Installation & Support',
+    items: [
+      'Installation is DIY: Set it up yourself with the alaro app.',
+      'Paid installation is available in limited PIN codes.',
+      'Need help with installation or setup? Email us at support@alaroworld.com',
+    ],
+  },
 ] as const;
 
 /** Product information, collapsed by default. */
-function Accordion() {
+function Accordion({onWarranty}: {onWarranty: () => void}) {
   const [open, setOpen] = useState<string | null>(null);
   return (
     <div className="pd-acc">
@@ -735,6 +907,28 @@ function Accordion() {
                       </div>
                     ))}
                   </dl>
+                ) : a.id === 'war' ? (
+                  <p className="acc-warranty">
+                    {a.items[0]}{' '}
+                    <button type="button" onClick={onWarranty}>
+                      See warranty terms
+                    </button>
+                  </p>
+                ) : a.id === 'support' ? (
+                  <ul>
+                    {a.items.map((item, index) => (
+                      <li key={item}>
+                        {index === 2 ? (
+                          <>
+                            Need help with installation or setup? Email us at{' '}
+                            <a href="mailto:support@alaroworld.com">support@alaroworld.com</a>
+                          </>
+                        ) : (
+                          item
+                        )}
+                      </li>
+                    ))}
+                  </ul>
                 ) : (
                   <ul>
                     {a.items.map((t) => (

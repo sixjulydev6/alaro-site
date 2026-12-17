@@ -36,11 +36,13 @@ export function Places() {
         <div className="pp-pl-row" id="pp-pl-row">
           <figure className="pl-card pl-film">
             <video className="pl-vid" muted loop playsInline preload="none" poster="/videos/pp-topdown.jpg" data-src="/videos/pp-topdown.mp4" aria-label="The Alaro Indoor Cam on a wooden shelf, filmed from above as the camera glides past" />
+            <span className="pl-tag">On Table / Shelf</span>
           </figure>
           {" "}
           <div className="pl-card pl-col">
             <figure className="pl-pic">
-              <SiteImage src="/images/pp-pl-access.webp" alt="An Alaro Indoor Cam mounted on a wall beside a window, in warm evening light" loading="lazy" />
+              <SiteImage src="/images/pp-pl-access.webp" alt="An Alaro Indoor Cam mounted on the ceiling beside a window, in warm evening light" loading="lazy" />
+              <span className="pl-tag">On the Ceiling</span>
             </figure>
             {" "}
             <div className="pl-copy">
@@ -49,7 +51,7 @@ export function Places() {
               </h3>
               {" "}
               <p>
-                Alaro sees more than motion. It knows what moved and who it was: a familiar face, a new visitor or the dog. Day or night, you hear about what’s worth knowing.
+                Alaro doesn’t just notice that something moved. It works out what moved: a person, a pet, a curtain in the breeze. So at 2 PM or 2 AM, you hear about what counts, not a door swinging open, a passing shadow or a bird outside the window.
               </p>
             </div>
           </div>
@@ -59,14 +61,7 @@ export function Places() {
             {" "}
             <SiteImage className="pl-night" src="/images/pp-dn-night.webp" alt="The same Alaro Indoor Cam on the same wall at night" loading="lazy" />
             {" "}
-            <span className="pl-tag" aria-hidden="true">
-              <i className="t-day">
-                Day
-              </i>
-              <i className="t-night">
-                Night
-              </i>
-            </span>
+            <span className="pl-tag">On the Wall</span>
           </figure>
         </div>
       </section>

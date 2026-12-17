@@ -41,16 +41,13 @@ export function Privacy() {
               </i>
               <div>
                 <b>
-                  End-to-end encryption
+                  Encrypted
                 </b>
               </div>
             </li>
             <li>
               <i>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M2.5 12s3.4-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.4 6.5-9.5 6.5S2.5 12 2.5 12Z" />
-                  <path d="M3 3l18 18" />
-                </svg>
+                <img src="/images/alaro-eye.svg" alt="" />
               </i>
               <div>
                 <b>

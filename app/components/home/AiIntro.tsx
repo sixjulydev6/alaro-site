@@ -94,7 +94,7 @@ export function AiIntro() {
           {" "}
           <div className="aii-tile t-milo" data-st="idle">
             <p className="sr-only">
-              A man types: What’s Milo doing at home? Has he been playing? alaro says Milo has been playing with his toy for about 20 minutes.
+              A man asks: What’s Milo doing at home? Did he try running out? alaro says Milo woke up at 2:40 PM, has been playing with his toys since, and didn’t go out.
             </p>
             {" "}
             <SiteImage className="v-s" src="/images/aii-milo.jpg" alt="" loading="lazy" decoding="async" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function AiIntro() {
             {" "}
             <video className="v-b" muted playsInline preload="metadata" src="/videos/pet-follow.mp4" aria-hidden="true" />
             {" "}
-            <div className="aii-q" aria-hidden="true" data-q="What’s Milo doing at home? Has he been playing?">
+            <div className="aii-q" aria-hidden="true" data-q="What’s Milo doing at home? Did he try running out?">
               <span className="aii-qt" />
               <i className="aii-caret" />
             </div>
@@ -128,7 +128,7 @@ export function AiIntro() {
                     </small>
                   </p>
                   <p className="kf-ans">
-                    Milo has been playing with his toy for about 20 minutes.
+                    Milo woke up at 2:40 PM and has been playing with his toys since, no he didn’t go out.
                   </p>
                 </div>
               </div>
@@ -182,14 +182,14 @@ export function AiIntro() {
         <div className="aii-grid aii-biz" aria-label="alaro for business">
           <div className="aii-tile t-raju" data-st="idle">
             <p className="sr-only">
-              A shopkeeper asks out loud: Rajesh ne aaj dukaan kab kholi? (When did Rajesh open the shop today?) alaro shows Rajesh opening the shop door: Rajesh ne aaj subah 9:02 baje dukaan kholi. (Rajesh opened the shop at 9:02 this morning.)
+              A shopkeeper asks who was at the counter this afternoon. alaro replies: Ramu was there from 12 to 4 PM and stepped out for 3 minutes at 2:15.
             </p>
             {" "}
             <video className="v-a" muted playsInline preload="metadata" poster="/videos/uc-ask.jpg" src="/videos/uc-ask.mp4" aria-hidden="true" style={{"objectPosition": "50% 35%"}} />
             {" "}
             <SiteImage className="v-b" src="/images/uc-rajesh.jpg" alt="" loading="lazy" aria-hidden="true" />
             {" "}
-            <div className="aii-q is-voice" aria-hidden="true" data-q="Rajesh ne aaj dukaan kab kholi?">
+            <div className="aii-q is-voice" aria-hidden="true" data-q="Who was at the counter this afternoon?">
               <i className="aii-mic">
                 <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                   <rect x="9" y="3" width="6" height="11" rx="3" />
@@ -219,14 +219,14 @@ export function AiIntro() {
                 <div>
                   <p className="kf-meta">
                     <span>
-                      Shop door
+                      Counter
                     </span>
                     <small>
-                      Today, 9:02 AM
+                      4:00 PM
                     </small>
                   </p>
                   <p className="kf-ans">
-                    Rajesh ne aaj subah 9:02 baje dukaan kholi.
+                    Ramu, from 12 to 4 PM. He stepped out for 3 minutes at 2:15.
                   </p>
                 </div>
               </div>
@@ -236,14 +236,14 @@ export function AiIntro() {
           <div className="aii-side">
             <div className="aii-tile t-shop" data-st="idle">
               <p className="sr-only">
-                A shopkeeper types: Kal 1 se 2 baje ke beech me kitne customers aaye the? (How many customers came in yesterday between 1 and 2?) alaro shows the shop floor: 14 customers came in between 1 and 2 PM.
+                A shopkeeper types: How many customers came in between 3:30 PM and 4:30 PM? alaro replies: 14 customers came in between 3:30 PM and 4:30 PM.
               </p>
               {" "}
               <SiteImage className="v-a" src="/images/biz-shop-ask.webp" alt="" loading="lazy" aria-hidden="true" />
               {" "}
               <SiteImage className="v-b" src="/images/biz-shop-ans.webp" alt="" loading="lazy" aria-hidden="true" />
               {" "}
-              <div className="aii-q" aria-hidden="true" data-q="Kal 1 se 2 baje ke beech me kitne customers aaye the?">
+              <div className="aii-q" aria-hidden="true" data-q="How many customers came in between 3:30 PM and 4:30 PM?">
                 <span className="aii-qt" />
                 <i className="aii-caret" />
               </div>
@@ -261,14 +261,14 @@ export function AiIntro() {
                   <div>
                     <p className="kf-meta">
                       <span>
-                        Shop floor · Yesterday
+                        Shop
                       </span>
                       <small>
-                        1–2 PM
+                        4:30 PM
                       </small>
                     </p>
                     <p className="kf-ans">
-                      14 customers came in
+                      14 customers came in between 3:30 PM and 4:30 PM.
                     </p>
                   </div>
                 </div>

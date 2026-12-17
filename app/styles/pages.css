@@ -104,6 +104,13 @@ html.on-product #p-fx { overflow-x: clip; }
 .so-note span { flex: none; white-space: nowrap; display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: 999px; background: #FE424B; color: #ffffff; font-size: 11px; font-weight: 500; letter-spacing: .02em; }
 .so-hide { display: none !important; }
 .so-row { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.v1c-buyrow .so-row { flex-wrap: nowrap; align-items: flex-start; gap: 14px; }
+.so-stock-message { display: grid; justify-items: start; gap: 0; flex: 0 1 270px; width: 270px; max-width: 270px; margin: 0; color: rgb(255 255 255 / .64); font: 400 12px/16.8px "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; letter-spacing: .2px; }
+.so-stock-label { display: inline-flex; align-items: center; height: 18px; margin: -4px 0 4px; padding: 0 7px; border-radius: 999px; background: #FE424B; color: #ffffff; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 10px; font-weight: 500; line-height: 18px; letter-spacing: .2px; white-space: nowrap; }
+.so-stock-copy { display: block; }
+@media (max-width: 420px) {
+  .v1c-buyrow .so-row { flex-wrap: wrap; }
+}
 .so-row.so-block { display: flex; width: 100%; } .so-row.so-block > * { flex: 1 1 0; width: auto !important; min-width: 0; }
 .so-row[hidden] { display: none !important; }
 .so-row .so-bell { gap: 8px; }
@@ -278,8 +285,9 @@ html.on-product #p-fx { overflow-x: clip; }
 /* For Family / For Business: the storefront's <main> has 10px side padding (for the homepage layout), but the original
    pages had none (their sections carry their own 10px margin). Cancel it around the ported sections only, so the
    colour picker and FAQ between them keep the homepage spacing. */
-.v2 main.fam-page > .fam,
-.v2 main.biz-page > .biz { margin-inline: calc(-1 * max(10px, env(safe-area-inset-left, 0px))) calc(-1 * max(10px, env(safe-area-inset-right, 0px))); }
+.v2 main.fam-page > .fam { margin-inline: calc(-1 * max(10px, env(safe-area-inset-left, 0px))) calc(-1 * max(10px, env(safe-area-inset-right, 0px))); }
+.v2 main.biz-page { padding: 10px; }
+.v2 main.biz-page > .biz { margin-inline: 0; }
 
 /* For Family / For Business story cards: the open card keeps the same flex-basis as the others and only grows, so the
    width animates the whole way (flex-basis to "auto" can't be animated, which made the card jump before expanding) */
@@ -540,3 +548,104 @@ html.on-product #p-fx { overflow-x: clip; }
 #p-why.why-cart .why-price .why-a .why-c { padding-left: 34px; }
 #p-why.why-cart .why-price .why-o .why-c { padding-left: 34px; }
 @media (max-width: 640px) { #p-why.why-cart .why-price :is(.why-a, .why-o) .why-c { padding-left: 0; } }
+
+/* For Business: the four-column pricing comparison from the supplied plan reference. */
+#p-plans.plans-business { padding-inline: clamp(16px, 4vw, 40px); font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; }
+#p-plans.plans-business .business-plan-card { max-width: 1040px; border: 1px solid #ECEAE6; border-radius: 24px; overflow: hidden; }
+#p-plans.plans-business .business-plan-app { max-width: 1040px; margin: 26.818px auto 0; padding: 14px 32px 14px 31.694px; background: #FAF6F0; border-color: #ECEAE6; color: #111111; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 14px; }
+#p-plans.plans-business .business-plan-head,
+#p-plans.plans-business .business-plan-row { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(3, minmax(0, 1fr)); }
+#p-plans.plans-business .business-plan-head { min-height: 300px; }
+#p-plans.plans-business .business-plan-intro,
+#p-plans.plans-business .business-plan-tier { min-width: 0; box-sizing: border-box; padding: 28px; }
+#p-plans.plans-business .business-plan-intro { padding: 40px 26.8px; }
+#p-plans.plans-business .business-plan-tier { display: flex; flex-direction: column; border-left: 1px solid #ECEAE6; }
+#p-plans.plans-business .business-plan-free { padding: 28px; }
+#p-plans.plans-business .business-plan-premium { background: #FDF4EE; }
+#p-plans.plans-business .business-plan-intro h2 { margin: 0; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 24px; font-weight: 400; font-style: normal; line-height: 27.6px; letter-spacing: -.72px; }
+#p-plans.plans-business .business-plan-intro > p { margin: 12px 0 16px; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 400; font-style: normal; line-height: 21px; letter-spacing: .2px; color: #6B655D; }
+#p-plans.plans-business .business-plan-offer { display: grid; gap: 7px; margin: 0; padding: 14px 14px 14px 34px; border-radius: 14px; background: #F8F5F0; color: #6B655D; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 400; font-style: normal; line-height: 18.2px; letter-spacing: .2px; list-style: none; }
+#p-plans.plans-business .business-plan-offer li { position: relative; }
+#p-plans.plans-business .business-plan-offer li::before { content: ""; position: absolute; left: -20px; top: .2em; width: 9px; height: 7px; background: url("/images/orange-checkmark.svg") center / contain no-repeat; }
+#p-plans.plans-business .business-plan-name { display: flex; min-height: 22px; align-items: center; gap: 8px; font-size: 16px; font-weight: 500; font-style: normal; line-height: 20px; letter-spacing: -.24px; }
+#p-plans.plans-business .business-plan-name .plan-tag { padding: 3px 8px; font-size: 11px; }
+#p-plans.plans-business .business-plan-annual { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; color: #8A847C; font-size: 12px; line-height: 1.2; text-transform: uppercase; }
+#p-plans.plans-business .business-plan-annual > span { flex-shrink: 0; }
+#p-plans.plans-business .business-plan-annual small { padding: 4px 8px; border-radius: 99px; background: #E1F7EA; color: #188044; font-size: 10px; text-transform: none; white-space: nowrap; }
+#p-plans.plans-business .business-plan-annual-price { display: flex; align-items: baseline; gap: 5px; margin-top: 8px; white-space: nowrap; }
+#p-plans.plans-business .business-plan-annual-price b { font-size: 21px; font-weight: 500; }
+#p-plans.plans-business .business-plan-annual-price span,
+#p-plans.plans-business .business-plan-year-price { color: #8A847C; font-size: 13px; }
+#p-plans.plans-business .business-plan-year-price { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 0; }
+#p-plans.plans-business .business-plan-year-price s,
+#p-plans.plans-business .business-plan-month s { color: #A7A199; }
+#p-plans.plans-business .business-plan-month { display: grid; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #ECEAE6; color: #8A847C; font-size: 12px; line-height: 1.2; text-transform: uppercase; }
+#p-plans.plans-business .business-plan-month p { display: flex; align-items: baseline; gap: 5px; margin: 0; white-space: nowrap; }
+#p-plans.plans-business .business-plan-month b { color: #111; font-size: 18px; font-weight: 500; }
+#p-plans.plans-business .business-plan-month p > span { color: #8A847C; font-size: 13px; text-transform: none; }
+#p-plans.plans-business .business-plan-month s { margin-left: 3px; font-size: 12px; }
+#p-plans.plans-business .business-plan-free-price { margin-top: 16px; color: #111111; font-size: 24px; font-weight: 500; font-style: normal; line-height: 21.6px; letter-spacing: -.36px; }
+#p-plans.plans-business .business-plan-no-sub { margin: 4px 0 0; color: #85827A; font-size: 12px; font-weight: 400; font-style: normal; line-height: 16.8px; letter-spacing: .2px; }
+#p-plans.plans-business .business-plan-cta { display: flex; min-height: 42px; align-items: center; justify-content: center; box-sizing: border-box; margin-top: auto; padding: 0 14px; border: 1px solid #555; border-radius: 999px; color: #111111; font-size: 14px; font-weight: 500; font-style: normal; line-height: 21px; letter-spacing: .2px; text-decoration: none; white-space: nowrap; }
+#p-plans.plans-business .business-plan-free .business-plan-cta { width: 100%; }
+#p-plans.plans-business :is(.business-plan-free, .business-plan-standard) .business-plan-cta { transition: background-color .18s ease, color .18s ease, border-color .18s ease; }
+#p-plans.plans-business :is(.business-plan-free, .business-plan-standard) .business-plan-cta:hover,
+#p-plans.plans-business :is(.business-plan-free, .business-plan-standard) .business-plan-cta:focus-visible { border-color: #111111; background: #111111; color: #ffffff; }
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-name { min-height: 28px; font-size: 16px; font-weight: 500; font-style: normal; line-height: 20px; letter-spacing: -.24px; }
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-annual { min-height: 20px; color: #85827A; font-size: 11px; font-weight: 500; font-style: normal; line-height: 16.5px; letter-spacing: .66px; }
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-annual-price b,
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-month b { color: #111111; font-size: 18px; font-weight: 500; font-style: normal; line-height: 21.6px; letter-spacing: -.36px; }
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-annual-price span,
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-month p > span { color: #85827A; font-size: 16px; font-weight: 400; font-style: normal; line-height: 19.5px; letter-spacing: -.13px; }
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-year-price { min-height: 16.8px; color: #85827A; font-size: 12px; font-weight: 400; font-style: normal; line-height: 16.8px; letter-spacing: .2px; }
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-year-price s,
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-month s { color: #85827A; font-size: 12px; font-weight: 400; font-style: normal; line-height: 16.8px; letter-spacing: .2px; }
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-month > span { color: #85827A; font-size: 11px; font-weight: 500; font-style: normal; line-height: 16.5px; letter-spacing: .66px; text-transform: uppercase; }
+#p-plans.plans-business :is(.business-plan-standard, .business-plan-premium) .business-plan-cta { font-size: 14px; font-weight: 500; font-style: normal; line-height: 21px; letter-spacing: .2px; }
+#p-plans.plans-business .business-plan-cta.is-premium { border-color: #FF6400; background: #FF6400; color: #fff; }
+#p-plans.plans-business .business-plan-cta.is-premium { transition: background-color .18s ease, border-color .18s ease; }
+#p-plans.plans-business .business-plan-cta.is-premium:hover,
+#p-plans.plans-business .business-plan-cta.is-premium:focus-visible { border-color: #E85A00; background: #E85A00; }
+#p-plans.plans-business .business-plan-group-head { display: grid; grid-template-columns: 1fr; border-top: 1px solid #ECEAE6; background: #F8F5F0; }
+#p-plans.plans-business .business-plan-group-head [role="rowheader"] { display: flex; min-height: 40px; box-sizing: border-box; align-items: center; gap: 10px; padding: 0 28px; color: #5C5249; font-size: 12px; font-weight: 500; font-style: normal; line-height: 16.2px; letter-spacing: .72px; text-transform: uppercase; }
+#p-plans.plans-business .business-plan-group-head svg { width: 16px; height: 16px; flex: none; }
+#p-plans.plans-business .business-plan-row { min-height: 44px; border-top: 1px solid #F1EEE9; }
+#p-plans.plans-business .business-plan-row > * { display: flex; min-width: 0; box-sizing: border-box; align-items: center; padding: 10px 28px; font-size: 14px; line-height: 1.35; }
+#p-plans.plans-business .business-plan-row > * { transition: background-color .16s ease; }
+#p-plans.plans-business .business-plan-row:hover > *,
+#p-plans.plans-business .business-plan-row:focus-within > * { background: #F5F2EE; }
+#p-plans.plans-business .business-plan-row > :not(:first-child) { justify-content: center; border-left: 1px solid #F1EEE9; text-align: center; }
+#p-plans.plans-business .business-plan-label { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; }
+#p-plans.plans-business .business-plan-label { color: #2A2420; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 400; font-style: normal; line-height: 18.9px; letter-spacing: .2px; }
+#p-plans.plans-business .business-plan-label small,
+#p-plans.plans-business .business-plan-value small { color: #85827A; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 12px; font-weight: 400; font-style: normal; line-height: 16.2px; letter-spacing: .2px; }
+#p-plans.plans-business .business-plan-value { display: grid; gap: 2px; }
+#p-plans.plans-business .business-plan-value b { color: #111111; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 14px; font-weight: 400; font-style: normal; line-height: 18.9px; letter-spacing: .2px; text-align: center; }
+#p-plans.plans-business .business-plan-value small { color: #8A847C; font-size: 12px; line-height: 1.3; }
+#p-plans.plans-business .business-plan-check { display: block; width: 12px; height: 9px; object-fit: contain; }
+#p-plans.plans-business .business-plan-dash { color: #C6C1BA; }
+#p-plans.plans-business .business-plan-note { max-width: none; margin: 14px 125px 0; color: #85827A; font-family: "Open Sauce Two", "Helvetica Neue", Arial, sans-serif; font-size: 13px; font-weight: 400; font-style: normal; line-height: 19.5px; letter-spacing: .2px; text-align: center; }
+#p-plans.plans-business .business-plan-app .plan-phone { width: 108px; height: 148px; margin: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+#p-plans.plans-business .business-plan-app .plan-mobile-wrap { position: relative; display: block; width: 108px; height: 148px; }
+#p-plans.plans-business .business-plan-app .plan-mobile-icon { position: absolute; top: 0; left: 0; display: block; width: 108px; height: 178px; max-width: none; object-fit: fill; }
+#p-plans.plans-business .business-plan-app .plan-mobile-brand { position: absolute; top: 101px; left: 50%; width: 40%; height: auto; transform: translateX(-50%); }
+
+@media (max-width: 760px) {
+  #p-plans.plans-business { padding-inline: 12px; }
+  #p-plans.plans-business .business-plan-card { overflow-x: auto; }
+  #p-plans.plans-business .business-plan-app { margin: 26.818px 0 0; padding: 14px 12px; }
+  #p-plans.plans-business .business-plan-head,
+  #p-plans.plans-business .business-plan-row,
+  #p-plans.plans-business .business-plan-group-head { min-width: 920px; }
+  #p-plans.plans-business .business-plan-intro,
+  #p-plans.plans-business .business-plan-tier { padding: 20px; }
+  #p-plans.plans-business .business-plan-intro { padding: 36px 12px; }
+  #p-plans.plans-business .business-plan-offer { gap: 5px; padding: 12px 10px 12px 30px; font-size: 13px; }
+  #p-plans.plans-business .business-plan-group-head [role="rowheader"] { padding-inline: 20px; }
+  #p-plans.plans-business .business-plan-row > * { padding-inline: 20px; }
+  #p-plans.plans-business .business-plan-note { margin: 14px 12px 0; font-size: 13px; line-height: 19.5px; }
+  #p-plans.plans-business .business-plan-app .plan-phone,
+  #p-plans.plans-business .business-plan-app .plan-mobile-wrap { width: 74px; height: 102px; }
+  #p-plans.plans-business .business-plan-app .plan-mobile-icon { width: 74px; height: 122px; }
+  #p-plans.plans-business .business-plan-app .plan-mobile-brand { top: 69px; }
+}

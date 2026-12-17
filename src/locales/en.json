@@ -1,0 +1,718 @@
+{
+  "navigation": {
+    "homeLinkLabel": "alaro home",
+    "mainNavigationLabel": "Main",
+    "links": [
+      "Product",
+      "For Family",
+      "For Business",
+      "Our Story",
+      "Contact"
+    ],
+    "preOrder": "Pre-order",
+    "preOrderCartAriaLabelSingular": "Pre-order, {count} item in cart",
+    "preOrderCartAriaLabelPlural": "Pre-order, {count} items in cart",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "languageSelector": {
+      "ariaLabel": "Language",
+      "temporaryLabel": "Temp",
+      "english": "English",
+      "hindi": "Hindi"
+    }
+  },
+  "sections": {
+    "hero": {
+      "copy": [
+        "Become a smarter",
+        "business owner.",
+        "Blocklist",
+        "Someone on your blocklist just walked in.",
+        "Footage Search",
+        "Can you tell me who was at",
+        "the counter between 2–5 PM?",
+        "Priya was at the counter between 2–5 PM."
+      ],
+      "imageAlt": [
+        "alaro on a shop counter while the shopkeeper serves a customer and a woman browses the shelves"
+      ],
+      "accessibleLabels": [
+        "Hero slides",
+        "Slide 1 of 2: Attendance",
+        "Slide 2 of 2: Footage search"
+      ],
+      "placeholders": [],
+      "dataCopy": [],
+      "languageCopy": {
+        "heading": "Become a smarter<br>business owner.",
+        "attendanceNotification": {
+          "label": "Attendance",
+          "message": "Ravi just checked in at 9:20 AM."
+        },
+        "footfallNotification": {
+          "label": "Footfall",
+          "message": "How many customers<br>walked in today?"
+        },
+        "customerCountNotification": "5 customers walked in today."
+      }
+    },
+    "hiddenHero": {
+      "copy": [
+        "See your shop",
+        "from everywhere",
+        "Know what’s happening in your shop, even when you’re away.",
+        "See your shop",
+        "from everywhere",
+        "Scroll"
+      ],
+      "imageAlt": [
+        "alaro on a shop counter between jars of snacks"
+      ],
+      "accessibleLabels": [],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "askAlaro": {
+      "copy": [
+        "Ask alaro",
+        "Ask in your native language. Alaro finds and takes you straight to the moment.",
+        "हिंदी, English, मराठी, தமிழ், ಕನ್ನಡ, ગુજરાતી",
+        "Sound",
+        "When",
+        "did",
+        "Rajesh",
+        "open",
+        "the",
+        "shop?",
+        "today?",
+        "Today, 9:02 AM",
+        "Rajesh opened the shop at 9:02 AM today.",
+        "A shopkeeper at his counter asks the alaro app, in Hindi: Rajesh ne aaj dukaan kab kholi? (When did Rajesh open the shop today?) alaro shows Rajesh walking in through the shop door: Rajesh ne aaj subah 9:02 baje dukaan kholi. (Rajesh opened the shop at 9:02 this morning.)"
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [
+        "Turn sound on"
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "shopMoments": {
+      "copy": [
+        "Run your business",
+        "smarter and safer",
+        "Attendance",
+        "Customers",
+        "Night alarm",
+        "Blocklist",
+        "Team’s attendance,",
+        "with a single click.",
+        "Whether you’re at the bank or still at home, you’ll see when your staff arrived. No sign-in sheet, and no checking up by phone.",
+        "Staff recognition: everyone, by name",
+        "Check-in time: who came in when",
+        "Monthly summary: the whole month’s attendance in one place",
+        "Scanning faces",
+        "0/4",
+        "Morning shift",
+        "9:30 AM",
+        "Café door",
+        "9:02 AM",
+        "Imran opened the café.",
+        "At the counter since 9:05 AM.",
+        "See check-ins",
+        "Your regular customer walks in, and you know.",
+        "Save your regular customers once. Each time they visit, Alaro lets you know, along with when they last came by.",
+        "Save from a clip: add a customer from any clip",
+        "Notes and tags: keep your own notes on each customer",
+        "Visit updates: a message every time they come in",
+        "Add a customer",
+        "Regular",
+        "Tuesdays",
+        "Personal updates",
+        "Saved",
+        "Shop door",
+        "11:12 AM",
+        "Meera just walked in.",
+        "Last visit: 6 days ago.",
+        "Shop closed.",
+        "Night alarm on.",
+        "Set your closing time once. If someone unknown comes in after that, your phone rings loud, with the clip.",
+        "Closing hours: set once",
+        "Phone alarm: loud enough to wake you",
+        "Clip: see what happened, right there",
+        "Alarm set",
+        "Shop closed",
+        "2:1",
+        "3",
+        "4",
+        "AM",
+        "Someone is in your shop",
+        "After hours · 2:14 AM",
+        "Sound the siren",
+        "View live",
+        "A WhatsApp message goes out too.",
+        "Know when a blocklisted person walks in.",
+        "Find them in a clip, tap their face and add them to your blocklist. If they come back, you’ll know.",
+        "Add from a clip: one tap to add them",
+        "Entry update: as soon as they walk in",
+        "Private list: only you see it",
+        "Blocklist",
+        "3 people",
+        "Added from a clip",
+        "12 Nov · Shop door",
+        "Added from a clip",
+        "28 Oct · Counter",
+        "Added from a clip",
+        "3 Oct · Shop door",
+        "Blocklist · Shop door",
+        "4:40 PM",
+        "Someone on your blocklist just walked in.",
+        "View clip"
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [
+        "Shop moments",
+        "Attendance",
+        "Customers",
+        "Night alarm",
+        "Blocklist"
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "animatedMoments": {
+      "copy": [
+        "Find the moment, not the footage",
+        "A wall of everyday business moments in pill shapes. The view zooms into one moment, a question is typed, Alaro answers, then the view pulls back and moves to the next."
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [
+        "Pause animation"
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "liveView": {
+      "copy": [
+        "11:30 PM looks as clear",
+        "as 11:30 AM.",
+        "With IR night vision, the live view stays sharp after the lights go out.",
+        "IR Night Vision",
+        "Clear visibility, even in low light.",
+        "LIVE · Billing counter",
+        "9:05 AM",
+        "Live footage of the billing counter through one day, from a busy morning to night vision after closing, shown on a phone.",
+        "Your privacy, built in.",
+        "Your shop stays yours alone, from the very first clip.",
+        "Data stored in India",
+        "Encrypted",
+        "One-tap privacy mode",
+        "You control access"
+      ],
+      "imageAlt": [
+        "The Alaro Indoor Cam on a side table"
+      ],
+      "accessibleLabels": [],
+      "placeholders": [],
+      "dataCopy": [
+        "9:05 AM",
+        "11:20 AM",
+        "1:45 PM",
+        "3:10 PM",
+        "5:30 PM",
+        "7:15 PM",
+        "9:40 PM",
+        "11:55 PM"
+      ]
+    },
+    "dayTimeline": {
+      "copy": [
+        "Your business,",
+        "always in one view",
+        "Shelves arranged, counter ready",
+        "9:00 AM",
+        "Opening",
+        "See how your day begins, from opening up to getting ready for customers.",
+        "Customer at the counter",
+        "Front counter, 11:40 AM",
+        "A familiar face is back.",
+        "Front counter, 12:46 PM",
+        "The lunch rush has started",
+        "Back counter, 1:30 PM",
+        "Customers",
+        "Find important customer moments without searching through hours of footage.",
+        "Quiet hours",
+        "Restocking",
+        "At the counter",
+        "A regular",
+        "New stock in",
+        "Quiet hours",
+        "Restocking",
+        "At the counter",
+        "Keep a track of your warehouse.",
+        "Know when a delivery arrived, who received it and when they finished, all in one place. No calls, no waiting, no guessing.",
+        "9:45",
+        "75",
+        "ALARO",
+        "My Store",
+        "Today",
+        "This week",
+        "Today",
+        "Opened at 9:02 AM",
+        "Busy at the counter",
+        "Shelves restocked",
+        "Closed up at 9:41 PM",
+        "Closing",
+        "Revisit the day’s activity and see how everything wrapped up."
+      ],
+      "imageAlt": [
+        "A shopkeeper on a library ladder arranging tins on the top shelves of his store"
+      ],
+      "accessibleLabels": [
+        "Previous card",
+        "Next card"
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "appFeatures": {
+      "copy": [
+        "Running your business,",
+        "now even easier.",
+        "Smart app features that make it easy to keep a watch in your absence.",
+        "9:41",
+        "Bengaluru",
+        "24°",
+        "Sunny",
+        "H:28° L:19°",
+        "TUESDAY",
+        "17",
+        "No more events today",
+        "TUE",
+        "17",
+        "Calendar",
+        "Photos",
+        "Camera",
+        "Mail",
+        "Clock",
+        "Weather",
+        "Maps",
+        "Notes",
+        "Reminders",
+        "Files",
+        "Calculator",
+        "Settings",
+        "Live",
+        "Watch on float",
+        "Keep a live view floating on your screen while you use other apps.",
+        "Example alaro alerts for a business: Movement after closing at Shop 1, 1:42 AM, one person near the counter; 8 of 9 staff are in, Suresh hasn’t arrived yet and Ramesh came in at 9:48 AM; Mr. Kapoor just walked in, one of your important customers, entrance camera, 6:15 PM.",
+        "Shop 1 · Movement after closing",
+        "1:42 AM",
+        "One person near the counter",
+        "Your phone will keep ringing, even on silent, until you respond.",
+        "Shop 1 · 1:42 AM",
+        "Attendance",
+        "9:48 AM",
+        "8 of 9 staff are in",
+        "Suresh hasn’t arrived yet. Ramesh came in at 9:48 AM.",
+        "Entrance camera",
+        "6:15 PM",
+        "Mr. Kapoor just walked in",
+        "One of your important customers.",
+        "Smart Descriptive Alerts",
+        "Get clear alerts about after-hours activity, staff attendance and important customer visits, so you never miss what matters.",
+        "Morning Regulars",
+        "Every weekday",
+        "Team Moments",
+        "Lunch hours",
+        "Busy Evenings",
+        "Festive season",
+        "Day Well Done",
+        "Closing time",
+        "Your Daily Recap",
+        "Alaro automatically picks the key moments of your day, so you don’t scrub 24 hours of footage.",
+        "Camera off",
+        "Privacy mode",
+        "Privacy mode",
+        "Turn the camera off any time you want, with a single tap."
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "installation": {
+      "copy": [
+        "Easily Install",
+        "Anywhere",
+        "Easily Install Anywhere",
+        "Stand Alaro on the counter or a shelf, mount it on a wall, or position it on the ceiling. Choose the setup that suits your shop, café or office.",
+        "On a counter or shelf",
+        "On a wall",
+        "On the ceiling"
+      ],
+      "imageAlt": [
+        "Alaro Indoor Cam on a wooden café counter beside a potted plant, with the pastry display behind",
+        "Alaro Indoor Cam mounted on a warm-lit café wall under a trailing plant",
+        "Alaro Indoor Cam mounted on a café ceiling, beside a pendant lamp and the menu board"
+      ],
+      "accessibleLabels": [],
+      "placeholders": [],
+      "dataCopy": []
+    },
+    "testimonials": {
+      "copy": [
+        "What business owners say.",
+        "A general store owner",
+        "Sample testimonial",
+        "I can see the shop opened on time without calling anyone.",
+        "Store",
+        "A kirana owner",
+        "Sample testimonial",
+        "When something needs me, Alaro tells me what happened, not just that something moved.",
+        "Kirana",
+        "A supermarket owner",
+        "Sample testimonial",
+        "At night I go through the day’s moments in a few minutes.",
+        "Supermarket",
+        "A store manager",
+        "Sample testimonial",
+        "On restocking days I can keep an eye on the floor from the godown.",
+        "Manager"
+      ],
+      "imageAlt": [],
+      "accessibleLabels": [
+        "A general store owner",
+        "A kirana owner",
+        "A supermarket owner",
+        "A store manager"
+      ],
+      "placeholders": [],
+      "dataCopy": []
+    }
+  },
+  "animatedOverlays": {
+    "everydayBusinessQuestions": [
+      {
+        "question": "When did we open today?",
+        "answer": "Opened at 9:02 AM",
+        "detail": "Front door · sign turned to Open"
+      },
+      {
+        "question": "Show me customers at the counter this morning.",
+        "answer": "4 moments at the counter",
+        "detail": "Latest at 11:40 AM · front counter"
+      },
+      {
+        "question": "Who stopped by after lunch?",
+        "answer": "A familiar face stopped by",
+        "detail": "2:15 PM · front counter"
+      },
+      {
+        "question": "Was the store quiet this afternoon?",
+        "answer": "Quiet from 3:00 to 4:30 PM",
+        "detail": "Top shelves restocked"
+      },
+      {
+        "question": "How did the day wrap up?",
+        "answer": "Closed up at 9:41 PM",
+        "detail": "Counter cleared · all quiet since"
+      }
+    ],
+    "animatedStatusLabels": [
+      "Scanning faces",
+      "Alarm set",
+      "Alarm ringing"
+    ],
+    "customerVisitTemplate": "{name} is here.",
+    "staffNames": [
+      "Arjun",
+      "Ravi",
+      "Divya"
+    ],
+    "customerName": "Sunitha"
+  },
+  "colourPicker": {
+    "heading": "Every colour is a vibe. Pick yours.",
+    "preOrderHeading": "Pre-order yours. Pick a colour.",
+    "priceLabel": "MRP {amount}",
+    "perCameraPriceTemplate": "{amount} each",
+    "taxIncluded": "Inclusive of 18% GST",
+    "includedDescription": "Includes the camera, power adapter, mount and a quick-start card. The app is free.",
+    "preOrderIncludedDescription": "Camera, power adapter, mount and quick-start card included.",
+    "colourLabel": "Colour",
+    "colourGroupLabel": "Colour",
+    "quantityLabel": "Quantity",
+    "cameraQuantityLabel": "How many cameras",
+    "quantityOptionTemplate": "Qty {quantity}",
+    "buyNow": "Buy now",
+    "preOrder": "Pre-order",
+    "notifyMe": "Notify me",
+    "outOfStock": "Out of stock",
+    "outOfStockTemplate": "We’re not sure when {colour} will be back. White is available if you’d like to order now.",
+    "imageDescriptions": [
+      "from the front, against a blue sky",
+      "from the side",
+      "from a high angle, under a soft band of light"
+    ]
+  },
+  "businessPlans": {
+    "heading": "Plans for your business",
+    "description": "Flexible plans, priced per camera.",
+    "offers": [
+      "Launch special · up to 50% off",
+      "30 days of Premium free on every new camera",
+      "Launch price locked for 1 year"
+    ],
+    "planNames": [
+      "Free",
+      "Standard",
+      "Premium"
+    ],
+    "premiumTag": "More features",
+    "freePrice": "₹0",
+    "noSubscription": "No subscription",
+    "getApp": "Get the app",
+    "annualPlan": "Annual plan",
+    "renewalsFree": "2 renewals free",
+    "period": "/ 28 days",
+    "plan28Day": "28-day plan",
+    "getStandard": "Get Standard",
+    "getPremium": "Get Premium",
+    "annualPrices": {
+      "standard": "₹126",
+      "premium": "₹295"
+    },
+    "yearPrices": {
+      "standard": "₹1,639/yr",
+      "standardWas": "₹2,739",
+      "premium": "₹3,839/yr",
+      "premiumWas": "₹6,589"
+    },
+    "periodPrices": {
+      "standard": "₹149",
+      "standardWas": "₹249",
+      "premium": "₹349",
+      "premiumWas": "₹599"
+    },
+    "featureCopy": [
+      "Included in every plan",
+      "Live stream",
+      "2 viewers",
+      "4 viewers",
+      "8 viewers",
+      "Motion / person alerts",
+      "Basic: “Person detected” on every walk-in → Smart: “Ramesh opened the shop” · 3 staff in, 42 customers since 10 AM",
+      "Basic",
+      "alerts on every person",
+      "Named",
+      "hourly or daily summaries",
+      "Smart",
+      "hourly or daily summaries",
+      "Two-way audio",
+      "Auto track",
+      "Camera follows moving subjects",
+      "Cloud storage",
+      "Event history",
+      "24 hours",
+      "snapshots only",
+      "28 days",
+      "full event video",
+      "60 days",
+      "full event video",
+      "Saved clips",
+      "Kept permanently on cloud",
+      "2 GB",
+      "20 GB",
+      "Staff & customer tracking",
+      "Face-ID staff attendance",
+      "Per store",
+      "Up to 8 staff",
+      "Up to 25 staff",
+      "Daily arrivals & departures log",
+      "Shop opening time tracking",
+      "Footfall count",
+      "Daily customers",
+      "Footfall insights",
+      "Peak hours, trends, week-on-week",
+      "VIP & blacklist alerts",
+      "Security",
+      "Night intrusion call",
+      "Camera obstruction alert",
+      "Owner Tools",
+      "Multi-store view",
+      "Smart Tools",
+      "Just Ask Alaro",
+      "AI chat",
+      "Last 60 days",
+      "of footage",
+      "Day in Stories",
+      "recap of the day",
+      "Basic",
+      "key moments of the day",
+      "Full",
+      "AI-written story",
+      "Android TV support",
+      "Float",
+      "mini player"
+    ],
+    "includedAlt": "Included",
+    "notIncludedLabel": "Not included"
+  },
+  "faq": {
+    "heading": "Frequently asked questions",
+    "helpPrompt": "Still have questions? find answers in our ",
+    "helpCenterLink": "help center.",
+    "mockItems": [
+      {
+        "question": "Do I need to be technical to set it up?",
+        "answer": "Not at all. Plug it in, scan the code in the app, and you’re done. If you’d like a hand, we can set it up with you over a call."
+      },
+      {
+        "question": "What does “ask in plain words” mean?",
+        "answer": "You can type something like “Show me the moments that made me smile this week” and alaro finds the clips and answers back."
+      },
+      {
+        "question": "Does it work on 5GHz Wi-Fi?",
+        "answer": "Yes. alaro works on 2.4GHz and 5GHz, and connects on the faster band for a steadier live view."
+      },
+      {
+        "question": "Can I fix it to a wall?",
+        "answer": "Yes. It stands on a shelf or table, or fixes flat to the wall with the plate in the box. Bracket and soffit mounts are coming as add-ons."
+      },
+      {
+        "question": "When will my pre-order ship?",
+        "answer": "We will email you with a date before it leaves, and shipping is free on every order."
+      },
+      {
+        "question": "What if it isn’t right for me?",
+        "answer": "There is a 7 day replacement, and a 1 year warranty."
+      }
+    ]
+  },
+  "businessFaq": {
+    "heading": "Frequently asked questions",
+    "helpPrompt": "Still have questions? Find answers in our ",
+    "helpCenterLink": "help center.",
+    "items": [
+      {
+        "question": "Is Alaro for businesses?",
+        "answer": "Yes. Alaro helps shop owners and small teams stay connected to their space, with alerts about what happened and answers when they ask. It is not made for tracking staff or productivity."
+      },
+      {
+        "question": "How many cameras do I need?",
+        "answer": "It depends on the areas you want to keep an eye on. Start with the camera count that suits your space, and choose a plan for each camera."
+      },
+      {
+        "question": "Where can I install it?",
+        "answer": "Place Alaro on a counter or shelf, mount it on a wall, or position it on the ceiling. Choose the setup that suits your shop, café or office."
+      },
+      {
+        "question": "Can more than one person view the camera?",
+        "answer": "Yes. You can share access with the people who need to stay connected to your business."
+      },
+      {
+        "question": "Will I get a GST invoice?",
+        "answer": "Your GST invoice details will be shared with you after your order is placed."
+      },
+      {
+        "question": "Is there a monthly plan?",
+        "answer": "Alaro offers plans for businesses, priced per camera. You can review the available plans and billing details before you order."
+      },
+      {
+        "question": "What payment methods do you accept?",
+        "answer": "The payment methods available for your order will be shown securely at checkout."
+      }
+    ]
+  },
+  "floatingPriceBar": {
+    "regionLabel": "Pre-order alaro",
+    "taxIncluded": "Inclusive of GST",
+    "preOrder": "Pre-order",
+    "notifyMe": "Notify me"
+  },
+  "footer": {
+    "brandLabel": "alaro",
+    "tagline": "Thoughtful intelligence for the moments that matter.",
+    "navigationLabel": "Footer",
+    "columns": [
+      {
+        "title": "Product",
+        "links": [
+          "Alaro Camera",
+          "For Family",
+          "For Business"
+        ]
+      },
+      {
+        "title": "Explore",
+        "links": [
+          "Our Story",
+          "Journal",
+          "FAQs",
+          "Contact",
+          "Cart"
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          "Privacy Policy",
+          "Terms and Conditions",
+          "Warranty & Returns"
+        ]
+      }
+    ],
+    "copyrightTemplate": "© {year} Alaro. All rights reserved."
+  },
+  "warrantyAndReturnsModal": {
+    "closeLabel": "Close",
+    "productLabel": "Alaro Camera",
+    "heading": "Warranty & Returns",
+    "description": "What’s covered, and what to do if something isn’t right.",
+    "draftNotice": "Sample terms for review. Final policy to be confirmed.",
+    "sections": [
+      {
+        "title": "Warranty coverage",
+        "lead": "1-year product warranty on your Alaro Camera, from the date of delivery.",
+        "items": [
+          "Covered: manufacturing defects in the camera, power adapter and mount, including faults with the lens, motor, microphone, speaker and Wi-Fi.",
+          "Not covered: physical or water damage, misuse, unauthorised repairs or modifications, and normal wear such as scratches.",
+          "To raise a claim, contact support with your order number and a short video or photo of the issue. We aim to respond within 2 business days."
+        ]
+      },
+      {
+        "title": "Replacement policy",
+        "lead": "7-day replacement from the date of delivery.",
+        "items": [
+          "If your camera arrives damaged, has a fault or is missing a part, we’ll send a replacement unit at no extra cost.",
+          "The camera should be in its original box with all accessories, and free of physical damage."
+        ]
+      },
+      {
+        "title": "Returns",
+        "lead": "Return window: 7 days from the date of delivery.",
+        "items": [
+          "Items should be unused, in their original packaging, with all accessories and the invoice included.",
+          "Refunds go back to your original payment method within 5–7 business days of the return passing inspection."
+        ]
+      }
+    ],
+    "helpPrompt": "Need help with an order or a claim?",
+    "contactSupport": "Contact Support"
+  },
+  "backInStockModal": {
+    "closeLabel": "Close",
+    "headingTemplate": "Get notified about {colour}",
+    "descriptionTemplate": "{colour} is sold out right now. Leave your mobile number and we’ll message you when it’s back in stock.",
+    "mobileNumberLabel": "Mobile number",
+    "countryCodeLabel": "Country code",
+    "mobileNumberPlaceholder": "98765 43210",
+    "invalidIndianNumber": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+    "invalidNumber": "Enter a valid mobile number.",
+    "notifyMe": "Notify me",
+    "privacyNote": "We’ll only use this number to tell you about this colour.",
+    "successHeading": "You’re on the list",
+    "successDescription": "We’ll notify you when this colour is back in stock.",
+    "done": "Done"
+  }
+}

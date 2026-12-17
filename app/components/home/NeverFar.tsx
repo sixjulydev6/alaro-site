@@ -19,14 +19,15 @@ export function NeverFar() {
             from home.
           </span>
           <span className="nf-t2">
-            Quietly there,
+            Always there,
             <br />
-            always noticing.
+            where you need it.
           </span>
         </h2>
         {" "}
         <p className="nf-p2">
-          alaro sits in a corner of the room and notices the little things, like a cuddle on the sofa, so they are there whenever you want to look back.
+          Alaro sits in a corner of room and notices the small and special moments, like a cuddle on the sofa, and notifies you of it so you can look back at it whenever you want.
+
         </p>
         <p className="nf-p1">
           Out for coffee or across town, ask alaro and the moment comes back to you in seconds.
@@ -63,7 +64,7 @@ export function NeverFar() {
               </i>
               <div>
                 <p className="kf-meta">
-                  <span>Moment found</span>
+                  <span>Special moment alert</span>
                   <small>2min</small>
                 </p>
                 <p className="kf-ans">Mom cuddling with Mira</p>
@@ -76,7 +77,7 @@ export function NeverFar() {
         </div>
       </div>
       <p className="sr-only nf-p2">
-        An alaro camera sits in the corner of a living room. It notices a mother cuddling her daughter Mira on the sofa and saves the moment, shown as a note: Moment found, Mom cuddling with Mira.
+        An alaro camera sits in the corner of a living room. It notices a mother cuddling her daughter Mira on the sofa and saves the moment, shown as a note: Special moment alert, Mom cuddling with Mira.
       </p>
       {" "}
       <div className="nf-stage" aria-hidden="true">

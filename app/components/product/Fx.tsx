@@ -3,11 +3,11 @@
 import {useRef} from 'react';
 import {SiteImage} from '~/components/SiteImage';
 import {useDomBehaviour} from '~/lib/useDomBehaviour';
-import initFx from './behaviours/fx';
+import initFx, {initCartFx} from './behaviours/fx';
 
-export function Fx() {
+export function Fx({manual = false}: {manual?: boolean} = {}) {
   const ref = useRef<HTMLElement>(null);
-  useDomBehaviour(ref, initFx, 'Fx');
+  useDomBehaviour(ref, manual ? initCartFx : initFx, 'Fx');
   return (
     <section ref={ref} className="pp-fx" id="p-fx" aria-labelledby="pp-fx-h">
       <div className="fx-in">
@@ -233,7 +233,7 @@ export function Fx() {
                   355° pan, 75° tilt
                 </h3>
                 <p>
-                  Around 110° field of view, turning to follow along so key moments don’t get missed.
+                  Around 110° field of view, with auto track that turns to follow people and pets across the room.
                 </p>
                 <i className="fx-bar">
                   <i />

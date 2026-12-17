@@ -175,10 +175,10 @@ export function EveryMoment() {
               {" "}
               <div className="ak-txt">
                 <h3>
-                  The Saturday you’d have forgotten.
+                  The moment you’d have missed.
                 </h3>
                 <p>
-                  Papa built with building blocks. Dadi told a story, the dog stole a sock. Everyone was in the room and nobody was holding a phone. Alaro saves the best of it, so you’re not the one filming.
+                  Papa built with building blocks. Dadi told a story, the dog stole a sock. Everyone was in the room and nobody was holding a phone. Alaro automatically saves the best of it, so you’re not the one filming.
                 </p>
               </div>
             </li>
@@ -499,7 +499,7 @@ export function EveryMoment() {
                   24 hours, in a few stories.
                 </h3>
                 <p>
-                  Alaro turns each day into short stories, so you don’t scroll through the whole day. Tap one to watch, then tap on to the next.
+                  Alaro automatically turns each day into short stories, so you don’t scroll through the whole day. Tap one to watch, then tap on to the next.
                 </p>
               </div>
             </li>

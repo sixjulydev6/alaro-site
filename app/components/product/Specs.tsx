@@ -35,6 +35,12 @@ const BOX_ICONS: Record<string, ReactNode> = {
       <circle cx="16" cy="16" r="2" />
     </>,
   ),
+  guide: svg(
+    <>
+      <path d="M12 6.5c-1.6-1.4-3.5-2-6-2H4v13h2c2.5 0 4.4.6 6 2 1.6-1.4 3.5-2 6-2h2v-13h-2c-2.5 0-4.4.6-6 2Z" />
+      <path d="M12 6.5v13" />
+    </>,
+  ),
 };
 
 /**
@@ -83,8 +89,14 @@ export function Specs({specs, inTheBox}: {specs: SpecGroup[]; inTheBox: InTheBox
               <h3>{g.title}</h3>
               <ul>
                 {g.rows.map((r) => (
-                  <li key={r.label}>
-                    <span>{r.label}:</span> {r.value}
+                  <li key={`${r.label}-${r.value}`}>
+                    {r.label ? (
+                      <>
+                        <span>{r.label}:</span> {r.value}
+                      </>
+                    ) : (
+                      r.value
+                    )}
                   </li>
                 ))}
               </ul>
@@ -109,8 +121,8 @@ export function Specs({specs, inTheBox}: {specs: SpecGroup[]; inTheBox: InTheBox
               ),
             ],
             [
-              'Set up',
-              'Complete the camera setup in the alaro app.',
+              'Alaro app setup',
+              'Complete the setup in the app & setup your preferences.',
               svg(
                 <>
                   <rect x="7" y="2.5" width="10" height="19" rx="2.5" />
@@ -121,7 +133,7 @@ export function Specs({specs, inTheBox}: {specs: SpecGroup[]; inTheBox: InTheBox
             ],
             [
               'Start using',
-              'Explore the camera and its features.',
+              'Explore the camera and its intelligent features.',
               svg(
                 <>
                   <path d="M17.3 8.0L16.6 7.7 15.5 7.6 15.1 7.4 14.9 7.1 14.8 5.9 14.5 5.2 13.8 4.5 13.0 4.0 12.0 3.8 11.0 4.0 10.2 4.5 9.5 5.2 11.3 9.1 12.0 8.5 13.4 9.8ZM6.7 13.0L7.4 13.3 8.5 13.4 8.9 13.6 9.1 13.9 9.2 15.1 9.5 15.8 10.2 16.5 11.0 17.0 12.0 17.2 13.0 17.0 13.8 16.5 14.5 15.8 12.7 11.9 12.0 12.5 10.6 11.2Z" />

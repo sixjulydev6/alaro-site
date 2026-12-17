@@ -5,7 +5,23 @@ import type {FaqItem} from '~/lib/product-content';
  * FAQ accordion (markup and behaviour of shared/blog-faq-footer.js): one open at a time, arrow keys move between
  * questions. Items come from Shopify (faq metaobjects / product metafield), with the mock copy as fallback.
  */
-export function Faq({items, id, idPrefix, start = 1}: {items: FaqItem[]; id: string; idPrefix: string; start?: number}) {
+export function Faq({
+  items,
+  id,
+  idPrefix,
+  start = 1,
+  heading = 'Frequently asked questions',
+  helpPrompt = 'Still have questions? find answers in our ',
+  helpCenterLink = 'help center.',
+}: {
+  items: FaqItem[];
+  id: string;
+  idPrefix: string;
+  start?: number;
+  heading?: string;
+  helpPrompt?: string;
+  helpCenterLink?: string;
+}) {
   const [open, setOpen] = useState(0);
   const list = useRef<HTMLUListElement>(null);
 
@@ -24,7 +40,7 @@ export function Faq({items, id, idPrefix, start = 1}: {items: FaqItem[]; id: str
     <section className="fp-fq fp-scope" id={id} aria-labelledby={titleId}>
       <div className="fp-fq-in">
         <h2 className="fp-h2" id={titleId}>
-          Frequently asked questions
+          {heading}
         </h2>
         <ul className="fp-fq-list" ref={list} onKeyDown={onKey}>
           {items.map((item, k) => {
@@ -55,8 +71,8 @@ export function Faq({items, id, idPrefix, start = 1}: {items: FaqItem[]; id: str
           })}
         </ul>
         <p className="fp-fq-help">
-          {'Still have questions? find answers in our '}
-          <a href={`#${id}`}>help center.</a>
+          {helpPrompt}
+          <a href={`#${id}`}>{helpCenterLink}</a>
         </p>
       </div>
     </section>

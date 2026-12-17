@@ -6,6 +6,14 @@ import type {DomScope} from '~/lib/dom-scope';
 import {pageScrollTo} from '~/lib/page-scroll';
 
 export default function initFx(dom: DomScope) {
+  setupFx(dom, false);
+}
+
+export function initCartFx(dom: DomScope) {
+  setupFx(dom, true);
+}
+
+function setupFx(dom: DomScope, manual: boolean) {
   const {document, window} = dom;
   {
     /* ---- from s42_L9853.js ---- */
@@ -25,8 +33,13 @@ export default function initFx(dom: DomScope) {
         part = 0,
         seen = false,
         raf = 0,
-        cnt = 0;
+        cnt = 0,
+        progressElapsed = 0,
+        progressStarted = 0;
       const keys = i => items[i].dataset.v.split(',');
+      const setProgress = (i, progress) => {
+        items[i].querySelector('.fx-bar i').style.setProperty('--pr', Math.min(1, Math.max(0, progress)));
+      };
       const pan = media.querySelector('.fx-o-pan'),
         dPan = pan.querySelector('.fx-dot-pan'),
         dTilt = pan.querySelector('.fx-dot-tilt'),
@@ -34,6 +47,11 @@ export default function initFx(dom: DomScope) {
       function show(i, p = 0) {
         cur = i;
         part = p;
+        if (manual) {
+          progressElapsed = 0;
+          progressStarted = seen ? performance.now() : 0;
+          setProgress(i, 0);
+        }
         const ks = keys(i),
           k = ks[p];
         items.forEach((li, j) => li.classList.toggle('on', j === i));
@@ -83,6 +101,10 @@ export default function initFx(dom: DomScope) {
       const run = () => Math.max(1, sec.offsetHeight - innerHeight);
       const top = () => sec.getBoundingClientRect().top + scrollY;
       items.forEach((li, i) => dom.on(li.querySelector('button'), 'click', () => {
+        if (manual) {
+          show(i, 0);
+          return;
+        }
         pageScrollTo(top() + run() * (i + .08) / N);
       }));
       function fromScroll() {
@@ -91,13 +113,27 @@ export default function initFx(dom: DomScope) {
         if (i !== cur) show(i, 0);
         items.forEach((li, j) => li.querySelector('.fx-bar i').style.setProperty('--pr', j < i ? 1 : j > i ? 0 : (p * N - i).toFixed(4)));
       }
-      dom.on(window, 'scroll', fromScroll, {
-        passive: true
-      });
-      dom.on(window, 'resize', fromScroll);
+      if (manual) {
+        show(0, 0);
+      } else {
+        dom.on(window, 'scroll', fromScroll, {
+          passive: true
+        });
+        dom.on(window, 'resize', fromScroll);
+      }
       function tick(now) {
         raf = 0;
         if (!seen) return;
+        if (manual) {
+          const v = vids[keys(cur)[part]];
+          const duration = v.tagName === 'VIDEO' ? v.duration : Number(v.dataset.dur);
+          const progress = v.tagName === 'VIDEO' && Number.isFinite(duration) && duration > 0
+            ? v.currentTime / duration
+            : duration > 0
+              ? (progressElapsed + (progressStarted ? now - progressStarted : 0)) / (duration * 1000)
+              : 0;
+          setProgress(cur, progress);
+        }
         if (keys(cur)[part] === 'pan') {
           const W = media.clientWidth,
             H = media.clientHeight,
@@ -129,6 +165,13 @@ export default function initFx(dom: DomScope) {
       }
       new dom.IntersectionObserver(es => {
         seen = es[0].isIntersecting;
+        if (manual) {
+          if (seen) progressStarted = performance.now();
+          else if (progressStarted) {
+            progressElapsed += performance.now() - progressStarted;
+            progressStarted = 0;
+          }
+        }
         const v = cur >= 0 && vids[keys(cur)[part]];
         if (seen) {
           if (v && v.play && !reduce.matches && v.ended === false && v.paused) {
@@ -140,7 +183,7 @@ export default function initFx(dom: DomScope) {
       }, {
         threshold: .2
       }).observe(media);
-      fromScroll();
+      if (!manual) fromScroll();
     })();
   }
 }

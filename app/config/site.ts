@@ -54,7 +54,7 @@ export const FOOTER_COLUMNS: Array<{
   {
     title: 'Product',
     links: [
-      {label: 'Alaro Indoor Cam', to: PRODUCT_PATH},
+      {label: 'Alaro Camera', to: PRODUCT_PATH},
       {label: 'For Family', to: '/for-family', feature: 'forFamily'},
       {label: 'For Business', to: '/for-business', feature: 'forBusiness'},
     ],

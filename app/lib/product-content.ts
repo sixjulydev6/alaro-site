@@ -46,6 +46,20 @@ function parseJson<T>(m: MetafieldLike): T | null {
   }
 }
 
+function storageBeforeAudio(specs: SpecGroup[]): SpecGroup[] {
+  const storageIndex = specs.findIndex((group) => group.id === 'storage' || group.title.toLowerCase() === 'storage');
+  const audioIndex = specs.findIndex((group) => group.id === 'audio' || group.title.toLowerCase() === 'audio');
+
+  if (storageIndex > audioIndex && audioIndex !== -1) {
+    const reordered = [...specs];
+    const [storage] = reordered.splice(storageIndex, 1);
+    reordered.splice(audioIndex, 0, storage);
+    return reordered;
+  }
+
+  return specs;
+}
+
 export function faqFromMetaobjects(nodes: MetaobjectLike[] | null | undefined): FaqItem[] {
   const list = (nodes ?? [])
     .map(fieldsOf)
@@ -68,7 +82,7 @@ export function productContent(product: {
   faq?: {references?: {nodes: MetaobjectLike[]} | null} | null;
 }) {
   return {
-    specs: parseJson<SpecGroup[]>(product.specs) ?? MOCK_SPECS,
+    specs: storageBeforeAudio(parseJson<SpecGroup[]>(product.specs) ?? MOCK_SPECS),
     inTheBox: parseJson<InTheBoxItem[]>(product.inTheBox) ?? MOCK_IN_THE_BOX,
     faq: faqFromMetaobjects(product.faq?.references?.nodes),
   };

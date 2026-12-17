@@ -11,7 +11,6 @@ import {ProductHero} from '~/components/product/ProductHero';
 import {Places} from '~/components/product/Places';
 import {Wide} from '~/components/product/Wide';
 import {Privacy} from '~/components/product/Privacy';
-import {Plans} from '~/components/product/Plans';
 import {WhyAlaro} from '~/components/product/WhyAlaro';
 import {Fx} from '~/components/product/Fx';
 import {Specs} from '~/components/product/Specs';
@@ -99,7 +98,6 @@ export default function ProductPage() {
         <Fx />
         <Privacy />
         <Wide />
-        <Plans />
         <WhyAlaro product={product} />
         <ColourBuy product={product} mode="product" />
         <Specs specs={content.specs} inTheBox={content.inTheBox} />
