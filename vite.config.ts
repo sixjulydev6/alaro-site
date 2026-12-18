@@ -30,6 +30,7 @@ export default defineConfig(({isSsrBuild}) => ({
         : undefined,
   },
   ssr: {
+    noExternal: isVercelTarget ? ['gsap'] : undefined,
     optimizeDeps: {
       /**
        * Include dependencies here if they throw CJS<>ESM errors.
