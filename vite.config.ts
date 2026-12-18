@@ -4,8 +4,14 @@ import {hydrogen} from '@shopify/hydrogen/vite';
 import {oxygen} from '@shopify/mini-oxygen/vite';
 import {reactRouter} from '@react-router/dev/vite';
 
-export default defineConfig({
-  plugins: [hydrogen(), oxygen(), reactRouter()],
+const isVercelTarget = process.env.HYDROGEN_TARGET === 'vercel';
+
+export default defineConfig(({isSsrBuild}) => ({
+  plugins: [
+    hydrogen(),
+    ...(!isVercelTarget ? [oxygen()] : []),
+    reactRouter(),
+  ],
   resolve: {
     alias: {
       // Vite's native tsconfig path resolver does not cover JavaScript
@@ -18,6 +24,10 @@ export default defineConfig({
     // Allow a strict Content-Security-Policy
     // without inlining assets as base64:
     assetsInlineLimit: 0,
+    rollupOptions:
+      isSsrBuild && isVercelTarget
+        ? {input: './vercel.server.ts'}
+        : undefined,
   },
   ssr: {
     optimizeDeps: {
@@ -41,4 +51,4 @@ export default defineConfig({
   server: {
     allowedHosts: ['.tryhydrogen.dev'],
   },
-});
+}));

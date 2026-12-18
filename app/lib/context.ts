@@ -24,13 +24,14 @@ declare global {
 }
 
 /**
- * Creates Hydrogen context for React Router 7.9.x
+ * Creates Hydrogen context for React Router 7.16.x
  * Returns HydrogenRouterContextProvider with hybrid access patterns
  * */
 export async function createHydrogenRouterContext(
   request: Request,
   env: Env,
-  executionContext: ExecutionContext,
+  executionContext: Pick<ExecutionContext, 'waitUntil'>,
+  cacheOverride?: Cache,
 ) {
   /**
    * Open a cache instance in the worker and a custom session instance.
@@ -41,7 +42,7 @@ export async function createHydrogenRouterContext(
 
   const waitUntil = executionContext.waitUntil.bind(executionContext);
   const [cache, session] = await Promise.all([
-    caches.open('hydrogen'),
+    cacheOverride ?? caches.open('hydrogen'),
     AppSession.init(request, [env.SESSION_SECRET]),
   ]);
 

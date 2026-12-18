@@ -6,5 +6,6 @@ node_modules
 /.mf
 .env
 .shopify
+/.vercel
 .react-router
 tsconfig.tsbuildinfo

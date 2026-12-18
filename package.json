@@ -5,16 +5,20 @@
   "version": "2026.4.8",
   "type": "module",
   "scripts": {
-    "build": "shopify hydrogen build --codegen",
-    "dev": "shopify hydrogen dev --codegen",
-    "preview": "shopify hydrogen preview --build",
+    "build": "HYDROGEN_TARGET=vercel shopify hydrogen codegen && HYDROGEN_TARGET=vercel react-router build",
+    "build:oxygen": "HYDROGEN_TARGET=oxygen shopify hydrogen build --codegen",
+    "dev": "HYDROGEN_TARGET=oxygen shopify hydrogen dev --codegen",
+    "preview": "HYDROGEN_TARGET=oxygen shopify hydrogen preview --build",
     "lint": "eslint --no-error-on-unmatched-pattern .",
     "typecheck": "react-router typegen && tsc --noEmit",
     "codegen": "shopify hydrogen codegen && react-router typegen"
   },
   "prettier": "@shopify/prettier-config",
   "dependencies": {
+    "@react-router/node": "7.16.0",
     "@shopify/hydrogen": "2026.4.7",
+    "@vercel/functions": "^4.0.4",
+    "@vercel/react-router": "^1.3.10",
     "graphql": "^16.10.0",
     "graphql-tag": "^2.12.6",
     "gsap": "^3.12.5",

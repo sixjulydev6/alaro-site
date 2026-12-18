@@ -18,6 +18,17 @@ npm run build        # production build
 npm run typecheck    # TypeScript
 ```
 
+## Deploy to Vercel
+
+The Vercel React Router preset builds the client assets and SSR functions. Keep the
+Vercel Output Directory setting on its framework default; do not set it to `build`,
+`dist`, or `dist/client`. The server functions use Vercel's Node.js runtime (Node 22
+or 24, as allowed by `package.json`). Configure the storefront and session variables
+listed below in the Vercel project's Environment Variables.
+
+`npm run build:oxygen` remains available for an Oxygen-targeted Hydrogen build. The
+development and preview scripts continue to use Oxygen locally.
+
 Pages: `/` (homepage), `/products/alaro-indoor-cam` (product), `/pre-order`, `/for-family`, `/for-business`, `/our-story`. The cart is a drawer (nav **Cart**, or `/cart`).
 
 ## Switch to the real store
